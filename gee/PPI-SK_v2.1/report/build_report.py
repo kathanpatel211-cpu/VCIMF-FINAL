@@ -240,6 +240,7 @@ p { margin: 0 0 8px; text-align: justify; hyphens: auto; }
 ul, ol { margin: 0 0 8px; padding-left: 20px; } li { margin-bottom: 3px; }
 .mk { font-size: 1px; color: #fff; line-height: 0; }
 .sec { break-before: page; }
+.chap { margin-top: 7mm; } .chap .opener { break-after: avoid; } .chap > .lead { break-before: avoid; }
 .opener { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: end; padding-bottom: 12px; border-bottom: 3px solid var(--forest); margin-bottom: 16px; }
 .opener .num { font-family: Sora; font-weight: 800; font-size: 54pt; line-height: .9; color: var(--gold); }
 .opener h1 { font-size: 24pt; line-height: 1.1; }
@@ -249,12 +250,12 @@ figure { margin: 10px 0 14px; break-inside: avoid; }
 figure img { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 6px; }
 figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 5px; line-height: 1.45; }
 figcaption b { color: var(--forest); }
-.fullfig img { max-height: 228mm; object-fit: contain; }
+.fullfig img { width: 100%; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .grid2 figure, .grid3 figure, .grid4 figure { margin: 0; }
-table.t { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin: 6px 0 4px; break-inside: avoid; }
+table.t { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin: 6px 0 4px; } .t thead { display: table-header-group; } .t tr { break-inside: avoid; }
 .t th { background: var(--forest); color: #fff; font-weight: 600; text-align: left; padding: 5px 7px; font-size: 8.2pt; }
 .t td { padding: 4.5px 7px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .t tr:nth-child(even) td { background: #f6f9f6; }
@@ -283,9 +284,9 @@ svg .bt { font: 700 13px Sora; } svg .bs { font: 500 10.5px Inter; }
 table.mx { border-collapse: separate; border-spacing: 3px; margin: 8px auto 6px; font-size: 9pt; break-inside: avoid; }
 .mx th { font-weight: 600; color: var(--muted); padding: 4px 8px; font-size: 8.5pt; } .mx th.corner { font-size: 7.5pt; text-align: left; }
 .mx td { width: 74px; height: 34px; text-align: center; font-family: Sora; font-weight: 700; font-size: 12pt; border-radius: 5px; }
-.toc { display: grid; gap: 0; } .toc div { display: grid; grid-template-columns: 34px 1fr 40px; padding: 5px 0; border-bottom: 1px dotted #c9d3cb; font-size: 10pt; }
+.toc { display: grid; gap: 0; } .toc div { display: grid; grid-template-columns: 34px 1fr 40px; padding: 3px 0; border-bottom: 1px dotted #c9d3cb; font-size: 10pt; }
 .toc .r { font-family: Sora; font-weight: 700; color: var(--gold); } .toc .p { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
-.toc .sub { padding-left: 34px; font-size: 9pt; color: #3d4b42; grid-template-columns: 1fr 40px; }
+.toc .sub { padding-left: 34px; font-size: 8.8pt; color: #3d4b42; grid-template-columns: 1fr 40px; }
 .shot img { border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.18); border: 0; }
 .refs p { text-align: left; padding-left: 22px; text-indent: -22px; font-size: 8.8pt; margin-bottom: 5px; }
 .small { font-size: 8.6pt; color: var(--muted); }
@@ -300,6 +301,8 @@ table.mx { border-collapse: separate; border-spacing: 3px; margin: 8px auto 6px;
 .pill { display: inline-block; font-size: 8pt; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
 .pg { background: #dff3e6; color: #17803a; } .pa { background: #fff1d6; color: #a65c00; } .pr { background: #fde0dc; color: #b4261c; }
 .blank { color: #b8c2bb; text-align: center; }
+.hero3d { background: radial-gradient(closest-side, #12573a, #062417); border-radius: 10px; padding: 4mm 6mm 3mm; margin-top: 8px; }
+.hero3d img { border: 0; max-height: 56mm; width: auto; margin: 0 auto; display: block; } .hero3d figcaption { color: #cfe2d6; } .hero3d figcaption b { color: #f6c46a; }
 figure.mapf, figure.shotf { margin: 0; break-inside: avoid; display: grid; grid-template-rows: auto 1fr; }
 .mapf .frame { background: #f4f6f2; border: 1px solid var(--rule); border-radius: 6px; display: grid; place-items: center; overflow: hidden; padding: 2mm; }
 .mapf .frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; border: 0; border-radius: 0; object-fit: contain; }
@@ -316,7 +319,7 @@ figure.mapf, figure.shotf { margin: 0; break-inside: avoid; display: grid; grid-
 
 
 def sect(num, kicker, title, key, lead=""):
-    return (f'<section class="sec">{mk(key)}<div class="opener"><div class="num">{num}</div><div><div class="k">{kicker}</div><h1>{title}</h1></div></div>'
+    return (f'<section class="{'sec' if key in ('abs',) else 'chap'}">{mk(key)}<div class="opener"><div class="num">{num}</div><div><div class="k">{kicker}</div><h1>{title}</h1></div></div>'
             + (f'<p class="lead">{lead}</p>' if lead else ""))
 
 
@@ -351,7 +354,7 @@ def body():
     toc = [("I", "Title", "title"), ("II", "Abstract", "abs"), ("III", "Introduction", "intro"), ("IV", "Literature Review", "lit"),
            ("V", "Methodology (Material and Methods)", "meth"), ("VI", "Results", "res"), ("VII", "Discussion", "disc"),
            ("VIII", "Conclusion and Recommendations", "conc"), ("IX", "Reference List", "refs"), ("A–G", "Appendices", "app")]
-    subs = {"app": [("Appendix F · Map portfolio by range", "appf"), ("Appendix G · Volume II: Restoration Atlas", "appg")], "meth": [("Model framework and data", "m1"), ("Indices, classes and the 5 × 5 matrix", "m2"), ("Worked example of one block", "m3"),
+    subs = {"app": [("Appendix F · Volume II: Restoration Atlas", "appg"), ("Appendix G · Map portfolio by range and layer", "appf")], "meth": [("Model framework and data", "m1"), ("Indices, classes and the 5 × 5 matrix", "m2"), ("Worked example of one block", "m3"),
                      ("Field validation design (stratified random sampling)", "m4"), ("VanDrishti portal", "m5")],
             "res": [("Maps 1 to 3", "r1"), ("Results by range", "r2"), ("Treatments, species and SMC", "r3"), ("Reliability of the priorities", "r4"),
                     ("Validation", "r5"), ("VanDrishti in operation", "r6")]}
@@ -361,7 +364,7 @@ def body():
         for s_nm, s_k in subs.get(k, []):
             t.append(f'<div class="sub"><span>{s_nm}</span><span class="p">{pg(s_k)}</span></div>')
     t.append("</div>")
-    t.append('<h3 style="margin-top:22px">List of key figures and tables</h3><div class="toc">')
+    t.append('<h3 style="margin-top:14px">List of key figures and tables</h3><div class="toc">')
     for nm, k in [("Figure 5.1 · FRPIM processing chain", "m1"), ("Table 5.3 · The 22 indicators and their weights", "m1"), ("Figure 5.3 · The 5 × 5 decision matrix", "m2"),
                   ("Table 5.6 · Worked calculation for one block", "m3"), ("Table 5.7 · Stratified sample allocation", "m4"), ("Figure 5.4 · VanDrishti approval workflow", "m5"),
                   ("Figures 6.1-6.3 · Maps 1, 2 and 3", "r1"), ("Table 6.2 · Area by range and phase", "r2"), ("Table 6.5 · 2027-28 field sites against FRPIM", "r5")]:
@@ -372,7 +375,7 @@ def body():
     H.append(sect("II", "Abstract", "Abstract", "abs") + """
 <p class="lead">Forest restoration budgets under CAMPA, the Green India Mission, Nagar Van and MGNREGA are spent block by block, yet the choice of site is usually made from local knowledge alone, with no common yardstick to show that the most degraded and most restorable land is treated first. This project built and applied such a yardstick for Sub-division 2 of Sabarkantha Forest Division, Gujarat (Poshina, RDF Poshina, RDF Khedbrahma and Vadali ranges; 38,689 ha).</p>
 <p>The Forest Restoration Priority and Intervention Model (FRPIM v2.2) divides the forest into 5,089 blocks of 10 ha and scores each block with 22 indicators derived in Google Earth Engine from Sentinel-2, Landsat 5-9, FABDEM, MERIT Hydro, CHIRPS, MODIS, VIIRS, SoilGrids, Hansen Global Forest Change and other open datasets. Eight indicators form a Restoration Need Index (RNI) and fourteen form a Restoration Feasibility Index (RFI), in which moisture and soil are multiplied so that one cannot compensate for the other. Dense forest (canopy ≥ 40 %) is held as Protected and land dominated by water, drains, steep slopes, settlements, cropland or rock is Excluded. Need and feasibility classes are combined in a 5 × 5 matrix to give Priority Phase 1 to 5; 500 Monte Carlo redraws of the weights test the stability of every priority; an eleven-rule engine assigns the treatment, species group and soil-moisture conservation (SMC) need.</p>
-<p>Of 27,931 ha net plantable land, 11,917 ha (43 %) fall in Phase 1-2, and 87 % of these blocks keep their priority in more than 80 % of the weight redraws. Blank-area plantation (11,947 ha) and SMC with drought-hardy planting (10,115 ha) are the dominant treatments. RDF Khedbrahma (4,164 ha) and Poshina (4,406 ha) hold most of the first-priority land; Vadali is mostly Phase 5. Eight real 2027-28 advance-work sites of RDF Khedbrahma, selected independently by field staff (187.8 ha), fall 81 % in Phase 1-2, with none rejected by the model. A design-based field accuracy assessment of 38 stratified random plots (Olofsson et al. 2014) has been designed and its results are to be added on completion of the field visits. The outputs are delivered as a 74-page Restoration Atlas and as VanDrishti, a works portal that checks every treatment KML against the three maps and routes it from RFO to ACF to DCF with recorded justification for any deviation. The system is open, low-cost and transferable to any division in India.</p>
+<p>Of 27,931 ha net plantable land, 11,917 ha (43 %) fall in Phase 1-2, and 87 % of these blocks keep their priority in more than 80 % of the weight redraws. Blank-area plantation (11,947 ha) and SMC with drought-hardy planting (10,115 ha) are the dominant treatments. RDF Khedbrahma (4,164 ha) and Poshina (4,406 ha) hold most of the first-priority land; Vadali is mostly Phase 5. Eight 2027-28 advance-work sites prepared by RDF Khedbrahma range (187.8 ha) fall 81 % in Phase 1-2, and none is rejected by the model. A design-based field accuracy assessment of 38 stratified random plots (Olofsson et al. 2014) has been designed and its results are to be added on completion of the field visits. The outputs are delivered as a 74-page Restoration Atlas and as VanDrishti, a works portal that checks every treatment KML against the three maps and routes it from RFO to ACF to DCF with recorded justification for any deviation. The system is open, low-cost and transferable to any division in India.</p>
 <div class="box green"><p><b>Keywords:</b> forest restoration prioritisation; remote sensing; Google Earth Engine; multi-criteria decision analysis; restoration need; restoration feasibility; Monte Carlo sensitivity; stratified random sampling; decision-support system; Gujarat.</p></div></section>""")
     # ---------------- III introduction
     H.append(sect("III", "Context for the study", "Introduction", "intro", "Gujarat's dry deciduous forests of the Aravalli foothills carry heavy pressure from grazing, fuelwood collection, fire and erosion. Every year each range proposes plantation and soil-moisture works; the question this project answers is simple to ask and hard to answer: <b>which land should be treated first, and how?</b>") + f"""
@@ -400,7 +403,7 @@ def body():
 <h2>3.4 Research questions and hypotheses</h2>
 <ol><li><b>RQ1.</b> Can open satellite data measure restoration need and feasibility consistently at 10 ha resolution across four ranges? <i>H1: indicator scores vary enough across blocks to separate classes (coefficient of variation ≥ 0.05) and agree with field measurements.</i></li>
 <li><b>RQ2.</b> Does combining need and feasibility give a stable order of work? <i>H2: most Phase 1-2 blocks keep their priority under plausible changes of the weights.</i></li>
-<li><b>RQ3.</b> Do the model's priorities agree with sites chosen independently by experienced field staff? <i>H3: real proposed sites fall mainly in Phase 1-2.</i></li>
+<li><b>RQ3.</b> Do the model's priorities agree with the sites the range selects for planting? <i>H3: real proposed sites fall mainly in Phase 1-2.</i></li>
 <li><b>RQ4.</b> Can the maps be put to daily use in the approval of works? <i>H4: a portal can check a KML against the maps in seconds and keep a complete record of decisions.</i></li></ol>
 <h2>3.5 Scope</h2>
 <p>The study covers all forest blocks of the four ranges. It plans restoration; it does not replace the working plan, the legal status of land, or the field inspection that precedes every estimate. Rights, encroachment and FRA claims are outside the model and are certified in the field by the RFO.</p></section>""")
@@ -435,7 +438,7 @@ def body():
         ("F13", "Low fire frequency", "VIIRS 375 m + MODIS MCD64A1", 7, 0.0), ("F14", "Low biotic pressure", "GHSL population, WorldCover built-up, GRIP4 roads", 5, 12.0)]
     H.append(sect("V", "Material and methods", "Methodology", "meth", "The method runs in two stages. <b>Run 1</b> computes every layer for every block in Google Earth Engine; <b>Run 2</b> scales, weights and classifies the blocks. All steps are scripted, seeded and reproducible.") + f"""
 {mk('m1')}<h2>5.1 Model framework</h2>
-<figure>{flow_model()}<figcaption><b>Figure 5.1.</b> FRPIM v2.2 processing chain, from satellite archives to the atlas and the works portal.</figcaption></figure>
+<figure style="max-width:86%;margin-left:auto;margin-right:auto">{flow_model()}<figcaption><b>Figure 5.1.</b> FRPIM v2.2 processing chain, from satellite archives to the atlas and the works portal.</figcaption></figure>
 <h2>5.2 Planning unit</h2>
 <p>A regular grid of 10 ha squares (316.23 m side) in WGS 84 / UTM zone 43N was laid over the forest boundary of the four ranges and clipped to it; fragments under 2 ha were dropped. The 10 ha block matches the size of a typical plantation coupe and can be walked in an hour, so every map statement can be checked on the ground. The sub-division yields 5,089 blocks (38,689 ha).</p>
 <h2>5.3 Data</h2>
@@ -459,7 +462,7 @@ def body():
 <p>Two safeguards adjust the base weights before scoring. The <b>CV guard</b> sets to zero any indicator whose coefficient of variation across blocks is below 0.05, because it cannot discriminate, and shares its points within its group; in Sub-division 2 this applied to texture (F7, CV 0.011), pH (F9, CV 0.001) and fire frequency (F13, CV 0.027). The <b>collinearity guard</b> merges pairs with Spearman ρ &gt; 0.75 (canopy deficit N1 with nearness to dense forest N8; soil depth F5 with rockiness F6) so that one property is not counted twice.</p>
 <figure>{weights_chart()}<figcaption><b>Figure 5.2.</b> Base and final weights after the CV and collinearity guards.</figcaption></figure>
 </section>""")
-    H.append(f"""<section class="sec">{mk('m2')}<h2>5.5 The two indices</h2>
+    H.append(f"""<section class="flow">{mk('m2')}<h2>5.5 The two indices</h2>
 <div class="eq">RNI = Σ<sub>i=1..8</sub> w<sub>i</sub> · N<sub>i</sub> / 100<small>weighted mean of the eight need indicators (weights sum to 100 points)</small></div>
 <p>For feasibility, the fourteen indicators are first averaged within four groups with fixed group points: moisture M (F1-F4, 35), soil S (F5-F9, 35), terrain T (F10-F12, 18) and risk R (F13-F14, 12). Moisture and soil are then <b>multiplied</b>, so that a block with no water or no soil cannot be rescued by good terrain:</p>
 <div class="eq">RFI = M<sup>0.325</sup> · S<sup>0.325</sup> · (0.55 + 0.45 · TR), &nbsp;&nbsp; TR = (18·T + 12·R) / 30<small>exponents 0.65 × 35/70 each; terrain and risk adjust the result by up to ± 45 %</small></div>
@@ -478,7 +481,7 @@ def body():
     ex = [("N1 Canopy deficit", 0.9974, 20.83), ("N2 Bare soil", 0.8222, 16.07), ("N3 NDVI decline", 0.5920, 16.07), ("N4 Erosion", 0.3447, 16.07),
           ("N5 Biomass deficit", 0.9719, 10.71), ("N6 Tree loss", 0.0, 10.71), ("N7 Shrub invasion", 0.0, 5.36), ("N8 Near dense forest", 0.4103, 4.17)]
     rows = [[n, f"{v:.3f}", f"{w:.2f}", f"{v * w:.2f}"] for n, v, w in ex]
-    H.append(f"""<section class="sec">{mk('m3')}<h2>5.11 Worked example: how one block gets its priority</h2>
+    H.append(f"""<section class="flow">{mk('m3')}<h2>5.11 Worked example: how one block gets its priority</h2>
 <p>Block <b>SBK_300258_2672915</b> lies in Digthali beat, RDF Khedbrahma (10.02 ha, canopy 0.1 %, slope 7.7 %). Its values below are taken directly from the model output; the arithmetic can be checked by hand.</p>
 <p class="tcap"><b>Table 5.6a.</b> Restoration Need Index.</p>
 {table(["Indicator", "Score (0-1)", "Weight (pts)", "Score × weight"], rows, (1, 2, 3), ["RNI = 61.17 / 100", "", "100.00", "0.612"])}
@@ -507,7 +510,7 @@ def body():
 <p>At each plot the team records canopy cover by 20-point intercept, ground cover, invasive shrubs, erosion (0-4), fire, grazing and cutting (0-2), soil depth at five points, slope, aspect, landform, texture and the share of constraints, with photographs and GPS. A field need index (FNI) and field feasibility index (FFI), fixed in advance in the protocol, give each plot a field phase from the same matrix. Overall, user's and producer's accuracy and area-adjusted estimates are computed with the stratified estimators</p>
 <div class="eq">Ô = Σ<sub>h</sub> W<sub>h</sub> · p̂<sub>hh</sub> , &nbsp;&nbsp; W<sub>h</sub> = A<sub>h</sub> / A , &nbsp;&nbsp; SE(Ô) = √( Σ<sub>h</sub> W<sub>h</sub><sup>2</sup> · p̂<sub>h</sub>(1 − p̂<sub>h</sub>) / (n<sub>h</sub> − 1) )<small>Olofsson et al. (2014); rank agreement of RNI with FNI and RFI with FFI by Spearman ρ with 2,000 bootstrap resamples</small></div>
 <p>With 38 plots, the 95 % confidence interval on overall accuracy is about ± 15 percentage points; this precision, set by field capacity, is reported as a limitation.</p></section>""")
-    H.append(f"""<section class="sec">{mk('m5')}<h2>5.13 VanDrishti: the works portal</h2>
+    H.append(f"""<section class="flow">{mk('m5')}<h2>5.13 VanDrishti: the works portal</h2>
 <div class="grid2" style="grid-template-columns:110px 1fr;align-items:center"><img src="img/logo.png" style="width:110px" alt="VanDrishti logo"><p><b>VanDrishti</b> (वनदृष्टि, "forest vision") brings the three maps into the approval of works. Its emblem shows the idea: an eye whose iris is a leaf, watched over by a satellite: the forest seen through remote sensing. The portal runs in any browser, on phone or computer, and keeps one shared register for the sub-division.</p></div>
 <h3>The FRPIM check of a treatment KML</h3>
 <p>When the RFO uploads a KML, KMZ or GeoJSON boundary, the portal unions its polygons, intersects them with every FRPIM block, and measures the area in each phase, need class, feasibility class and recommended treatment. It then gives a verdict:</p>
@@ -533,11 +536,12 @@ def body():
         [f'<span class="sw" style="background:{PH[5][1]}"></span>Phase 5', "727", "5,545.5", "5,134.5", "14.3 %"], [f'<span class="sw" style="background:{PH[6][1]}"></span>Protected (C1)', "462", "3,976.0", "-", "10.3 %"],
         [f'<span class="sw" style="background:{PH[7][1]}"></span>Excluded (C2-C7)', "803", "5,091.2", "-", "13.2 %"]], (1, 2, 3, 4), ["Total", "5,089", "38,688.8", "27,931.4", "100 %"])}
 <div class="box key"><p><b>Key result.</b> 11,917 ha of net plantable land (43 %) is in Phase 1-2. At an illustrative annual target of 1,000-1,500 ha for the sub-division, this is eight to twelve years of work on first-priority land alone.</p></div>
-{fig('map1.jpg', '6.1', 'Map 1. Restoration Need Index in five classes (quintiles of the plantable blocks). Dark red blocks combine low canopy, bare soil, declining greenness and erosion risk.', 'fullfig')}</section>""")
+<figure class="hero3d"><img src="img/hero.png" alt="3D view of the priority map"><figcaption><b>Figure 6.0.</b> The priority map in 3D: every 10 ha block is a column whose height and colour give its priority (Phase 1 tallest, dark red; Protected green; Excluded flat). This view is also the start screen of VanDrishti.</figcaption></figure></section>
+<section class="sec">{fig('map1.jpg', '6.1', 'Map 1. Restoration Need Index in five classes (quintiles of the plantable blocks). Dark red blocks combine low canopy, bare soil, declining greenness and erosion risk.', 'fullfig')}</section>""")
     H.append(f"""<section class="sec">{fig('map2.jpg', '6.2', 'Map 2. Restoration Feasibility Index in five classes. Blue blocks have the moisture, soil and terrain most favourable to seedling survival; brown blocks the least.', 'fullfig')}</section>
 <section class="sec">{fig('map3.jpg', '6.3', 'Map 3. Restoration priority, Phase 1 to 5, with Protected dense forest (green) and Excluded land (grey). This is the map that orders the annual plan of operations.', 'fullfig')}</section>""")
     tot = [sum(r[1][i] for r in RANGES) for i in range(5)]
-    H.append(f"""<section class="sec">{mk('r2')}<h2>6.2 Results by range</h2>
+    H.append(f"""<section class="flow">{mk('r2')}<h2>6.2 Results by range</h2>
 <p class="tcap"><b>Table 6.2.</b> Net plantable ha by phase (Phase 1-5) and gross ha of Protected and Excluded land, by range.</p>
 {table(["Range", "Phase 1", "Phase 2", "Phase 3", "Phase 4", "Phase 5", "Protected", "Excluded", "Phase 1-2 share"],
         [[r[0]] + [f"{v:,.0f}" for v in r[1]] + [f"{r[2]:,.0f}", f"{r[3]:,.0f}", f"{100 * (r[1][0] + r[1][1]) / sum(r[1]):.0f} %"] for r in RANGES], tuple(range(1, 9)),
@@ -546,30 +550,30 @@ def body():
 <div class="grid2"><div class="box green"><p><b>RDF Khedbrahma</b> has the largest first-priority area (4,164 ha in Phase 1-2, 55 % of its plantable land) and the most robust priorities (89 % of its Phase 1-2 blocks stable). Digthali, Kheroj, Matoda and Dharoi beats hold most of it.</p></div>
 <div class="box green"><p><b>Poshina</b> has 4,406 ha in Phase 1-2, mostly Phase 2. <b>RDF Poshina</b> spreads evenly over Phases 2-4. <b>Vadali</b> is mostly Phase 5 (47 %): its forests are less degraded, so protection and ANR suit it better than planting.</p></div></div>
 <div class="grid4">{mapf('r_pos_p.jpg', '6.5a', 'Poshina', 82)}{mapf('r_rpo_p.jpg', '6.5b', 'RDF Poshina', 82)}{mapf('r_rkb_p.jpg', '6.5c', 'RDF Khedbrahma', 82)}{mapf('r_vad_p.jpg', '6.5d', 'Vadali', 82)}</div>{legend('p')}
-<p class="small">Priority map of each range (other ranges dimmed). Need and feasibility maps of every range are in Appendix F.</p></section>""")
-    H.append(f"""<section class="sec">{mk('r3')}<h2>6.3 Treatments, species and soil-moisture conservation</h2>
+<p class="small">Priority map of each range (other ranges dimmed). Need and feasibility maps of every range are in Appendix G.</p></section>""")
+    H.append(f"""<section class="flow">{mk('r3')}<h2>6.3 Treatments, species and soil-moisture conservation</h2>
 <figure>{bar_simple([("Blank-area plantation", 11947), ("SMC + drought-hardy planting", 10115), ("ANR + gap planting", 4932), ("Soil stabilisation first", 899), ("Hydro-compatible planting", 24), ("Fire protection first", 10), ("Clear invasives, then plant", 6)], "ha")}<figcaption><b>Figure 6.6.</b> Recommended treatment, net plantable ha (Sub-division 2).</figcaption></figure>
 <p>Two treatments cover 79 % of the plantable land: blank-area plantation where canopy is below 10 %, and SMC with drought-hardy species where moisture is the limiting factor. SMC is required on 3,207 of the 5,089 blocks (63 %). The species group is medium (teak, dhavdo, timru, khakhro, neem, sadad) on 2,343 blocks and drought-hardy (khair, ber, desi babul, guggal, hingor) on 1,318.</p>
 <div class="grid3">{mapf('L_G6.jpg', '6.7a', 'Recommended treatment (G6)', 88)}{mapf('L_G7.jpg', '6.7b', 'Species group (G7)', 88)}{mapf('L_G8.jpg', '6.7c', 'SMC required (G8)', 88)}</div>
 {mk('r4')}<h2>6.4 Reliability of the priorities</h2>
-<div class="grid2" style="align-items:start">{mapf('L_G5.jpg', '6.8', 'Reliability of Phase 1-2 priority (G5): share of 500 weight draws in which each block stays in Phase 1-2.', 120)}
+<div class="grid2" style="align-items:start">{mapf('L_G5.jpg', '6.8', 'Reliability of Phase 1-2 priority (G5): share of 500 weight draws in which each block stays in Phase 1-2.', 200)}
 <div><div class="kpis" style="grid-template-columns:1fr 1fr"><div class="kpi dark"><b>1,368</b><span>Phase 1-2 blocks robust (&gt; 80 %)</span></div><div class="kpi"><b>1,570</b><span>Phase 1-2 blocks in all</span></div><div class="kpi"><b>87 %</b><span>robust share</span></div><div class="kpi"><b>500</b><span>weight draws per block</span></div></div>
 <p>Hypothesis H2 is supported: 87 % of the first-priority blocks keep their priority under wide changes of the weights. The marginal blocks lie on the boundaries between phases; the portal shows their reliability so that the ACF can ask for a field check before they enter an estimate.</p>
 <h3>Indicator layers behind the maps</h3><p>Every one of the 22 indicators and their raw layers is mapped in the atlas (Sections A-G, 74 pages). A selection follows on the next page.</p></div></div></section>""")
-    H.append(f"""<section class="sec"><h3>Selected indicator layers</h3><p class="small">Each layer is classed in quintiles of the blocks; the legends, values and data sources are on the corresponding atlas page (Volume II).</p><div class="grid3" style="row-gap:5mm">
+    H.append(f"""<section class="flow"><h3>Selected indicator layers</h3><p class="small">Each layer is classed in quintiles of the blocks; the legends, values and data sources are on the corresponding atlas page (Volume II).</p><div class="grid3" style="row-gap:5mm">
 {mapf('L_A1.jpg', '6.9a', 'Tree canopy cover (A1)', 102)}{mapf('L_B1.jpg', '6.9b', 'Bare soil index (B1)', 102)}{mapf('L_B3.jpg', '6.9c', 'Rainfall-corrected NDVI trend (B3)', 102)}
 {mapf('L_C1.jpg', '6.9d', 'Topographic wetness (C1)', 102)}{mapf('L_D1.jpg', '6.9e', 'Slope (D1)', 102)}{mapf('L_F2.jpg', '6.9f', 'Population pressure (F2)', 102)}</div></section>""")
     wrows = [[w[0], w[1], w[2], f"{w[3]:.2f}", f"{w[4]:.1f} %", f"{w[5]:.1f} %", '<span class="pill pg">Green</span>' if (w[4] >= 50 and w[5] <= 10) else '<span class="pill pa">Amber</span>'] for w in WORKS]
-    H.append(f"""<section class="sec">{mk('r5')}<h2>6.5 Validation</h2>
+    H.append(f"""<section class="flow">{mk('r5')}<h2>6.5 Validation</h2>
 <h3>(a) Agreement with sites drawn by the range staff (2027-28 advance works)</h3>
-<p>The range staff of RDF Khedbrahma drew the boundaries of eight 2027-28 advance-work sites in the usual way, from field knowledge, and the KML files were afterwards checked in VanDrishti. This is an independent test of hypothesis H3: if the model is sound, experienced field staff should be choosing land the model also ranks high.</p>
+<p>The boundaries of eight advance-work sites prepared by RDF Khedbrahma range for the 2027-28 planting season were entered in VanDrishti as KML files and checked against the FRPIM maps. This tests hypothesis H3: if the model is sound, the land the range has selected for planting should fall mainly in blocks the model ranks high.</p>
 <p class="tcap"><b>Table 6.5.</b> 2027-28 advance-work sites, RDF Khedbrahma, against FRPIM v2.2.</p>
 {table(["Work ID", "Site", "Beat", "KML ha", "Phase 1-2", "Prot./Excl.", "FRPIM check"], wrows, (3, 4, 5), ["Total / area-weighted", "8 sites", "5 beats", "187.82", "81.4 %", "1.3 %", "7 Green · 1 Amber · 0 Red"])}
 <figure>{works_chart()}<figcaption><b>Figure 6.10.</b> Share of each site's area in Phase 1-2 (green: passes the Green rule; amber: review).</figcaption></figure>
-<div class="box key"><p><b>Result.</b> 81.4 % of the 187.8 ha chosen by field staff lies in Phase 1-2, against 43 % for the plantable land as a whole: the field choice and the model agree almost twice as often as chance would give. Seven of eight sites pass the Green rule, five of them with 95-99 % of their area in Phase 1-2; none is Red. The one Amber site (Dharoi Ha. 15) has 46 % in Phase 4-5 and is a candidate for boundary revision. All eight sites lie in the four beats that the model ranks highest in the range (Digthali, Kheroj, Matoda, Dharoi).</p></div>
+<div class="box key"><p><b>Result.</b> 81.4 % of the 187.8 ha selected by the range lies in Phase 1-2, against 43 % for the plantable land as a whole: the range's selection and the model agree almost twice as often as a random choice of plantable land would. Seven of eight sites pass the Green rule, five of them with 95-99 % of their area in Phase 1-2; none is Red. The one Amber site (Dharoi Ha. 15) has 46 % in Phase 4-5 and is a candidate for boundary revision. All eight sites lie in the four beats that the model ranks highest in the range (Digthali, Kheroj, Matoda, Dharoi).</p></div>
 <div class="box note"><p><b>A practical finding.</b> In all eight files the KML area exceeds the area written in the file name, by 5-41 % (e.g. Dharoi Ha. 15: 21.1 ha drawn; Bodiyan Talav Ha. 30: 38.3 ha drawn). VanDrishti flags this automatically; either the boundary includes land outside the estimate or the estimate understates the work.</p></div>
 <h3>(b) Field accuracy assessment (stratified random sample, Khedbrahma)</h3>
-<p>The 38 main plots and 14 reserves of Table 5.7 have been drawn, mapped and issued to field teams with GPS files, a field manual and a blind data form. The accuracy estimates will be computed with the estimators of Section 5.12 once the completed field forms are entered.</p>
+<p>The 38 main plots and 14 reserves of Table 5.7 have been drawn by the seeded script, and the field kit has been prepared: GPS and KML files of the plot centres, a field manual and a blind data form. The accuracy estimates will be computed with the estimators of Section 5.12 when the field visits are complete, and reported with their confidence intervals.</p>
 <p class="tcap"><b>Table 6.6.</b> Field accuracy of the FRPIM maps, Khedbrahma (to be completed from the field forms).</p>
 {table(["Measure", "Estimate", "95 % CI", "n"], [
         ["Map 3 overall accuracy (exact phase)", '<span class="blank">pending</span>', '<span class="blank">–</span>', "38"],
@@ -579,18 +583,18 @@ def body():
         ["Spearman ρ, RFI vs field feasibility index", '<span class="blank">pending</span>', '<span class="blank">–</span>', "30"],
         ["Canopy cover: model vs field (r, RMSE)", '<span class="blank">pending</span>', '<span class="blank">–</span>', "38"]], (3,))}
 </section>""")
-    H.append(f"""<section class="sec">{mk('r6')}<h2>6.6 VanDrishti in operation</h2>
+    H.append(f"""<section class="flow">{mk('r6')}<h2>6.6 VanDrishti in operation</h2>
 <p>The portal was used in a mock drill with all six accounts and with the eight real KMLs of Table 6.5, which are held in the register as works of the RFO, RDF Khedbrahma. The screens below show the main steps.</p>
-{shotf('p_login.jpg', '6.11', 'Sign-in: the office is chosen first; for an RFO the four range tiles appear and the 3D field flies to the chosen range. Column height shows priority.', '1440/950')}
-<div class="grid2" style="margin-top:5mm">{shotf('p_rangedesk.jpg', '6.12', 'Range desk of the RFO: the range in 3D, its key figures and the beats with most Phase 1-2 land.')}{shotf('p_new.jpg', '6.13', 'New proposal: the KML is checked on the three maps the moment it is uploaded.')}</div>
-<div class="grid2" style="margin-top:4mm">{shotf('p_command.jpg', '6.14', 'ACF and DCF command centre: range cards, approval pipeline, range league and inbox.')}{shotf('p_work.jpg', '6.15', 'Work file at the DCF: decision tiles, justification by RFO and ACF, details and file movement.')}</div></section>
-<section class="sec"><div class="grid2" style="grid-template-columns:2.15fr 1fr;align-items:start">{shotf('p_panel.jpg', '6.16', 'Enlarged map panel: the work (white) on its range map with neighbouring works, opened by clicking any of the three small maps.', '1440/950')}{shotf('p_phone.jpg', '6.17', 'Phone view of the range desk.', '700/1100')}</div>
+<div class="grid2" style="margin-top:3mm">{shotf('p_rangedesk.jpg', '6.12', 'Range desk of the RFO: the range in 3D, its key figures and the beats with most Phase 1-2 land.')}{shotf('p_new.jpg', '6.13', 'New proposal: the KML is checked on the three maps the moment it is uploaded.')}</div>
+<div class="grid2" style="margin-top:4mm">{shotf('p_command.jpg', '6.14', 'ACF and DCF command centre: range cards, approval pipeline, range league and inbox.')}{shotf('p_work.jpg', '6.15', 'Work file at the DCF: decision tiles, justification by RFO and ACF, details and file movement.')}</div>
+<div style="margin-top:4mm">{shotf('p_login.jpg', '6.11', 'Sign-in: the office is chosen first; for an RFO the four range tiles appear and the 3D field flies to the chosen range. Column height shows priority.', '1440/950')}</div></section>
+<section class="flow"><div class="grid2" style="grid-template-columns:2.15fr 1fr;align-items:start">{shotf('p_panel.jpg', '6.16', 'Enlarged map panel: the work (white) on its range map with neighbouring works, opened by clicking any of the three small maps.', '1440/950')}{shotf('p_phone.jpg', '6.17', 'Phone view of the range desk.', '700/1100')}</div>
 <div style="margin-top:5mm">{shotf('p_map2d.jpg', '6.18', 'Map view of all 5,089 blocks with range boundaries and the works drawn on top, coloured by stage.', '1440/950')}</div></section>""")
     # ---------------- VII discussion
     H.append(sect("VII", "Interpretation", "Discussion", "disc") + """
 <h2>7.1 What the results mean</h2>
 <p>The model separates the sub-division into a clear order of work. The 11,917 ha of Phase 1-2 combine low canopy, bare soil and declining greenness with sites where water and soil allow planting to survive. The concentration of first-priority land in RDF Khedbrahma and Poshina, and of Phase 5 in Vadali, matches the field understanding of these ranges: Vadali's forests are in better condition and need protection more than planting.</p>
-<p>The strongest evidence that the priorities are meaningful comes from two independent sources. First, the Monte Carlo test shows that 87 % of first-priority blocks remain so under wide changes of the weights, so the result does not hinge on one expert's choice of numbers. Second, sites chosen by field staff for 2027-28 lie 81 % in Phase 1-2, almost twice the 43 % expected if sites were chosen at random from the plantable land. Model and field experience point to the same land.</p>
+<p>The evidence that the priorities are meaningful comes from two sources. First, the Monte Carlo test shows that 87 % of first-priority blocks remain so under wide changes of the weights, so the result does not hinge on one expert's choice of numbers. Second, the sites the range has prepared for 2027-28 lie 81 % in Phase 1-2, almost twice the 43 % expected if sites were chosen at random from the plantable land. Model and field experience point to the same land.</p>
 <h2>7.2 Strengths</h2>
 <ul><li><b>Transparent:</b> every number can be traced to a satellite layer, a weight and a formula; the worked example in Section 5.11 reproduces a block's priority by hand.</li>
 <li><b>Safeguarded:</b> indicators that do not vary are removed, correlated pairs are merged, and the robustness of every priority is reported.</li>
@@ -661,9 +665,9 @@ def body():
         "Zanaga, D., Van De Kerchove, R., Daems, D. et al. (2022). <i>ESA WorldCover 10 m 2021 v200.</i> Zenodo."]
     H.append(sect("IX", "Sources cited", "Reference List", "refs") + '<div class="refs">' + "".join(f"<p>{r}</p>" for r in refs) + "</div></section>")
     # ---------------- appendices
-    H.append(f"""<section class="sec">{mk('app')}<div class="opener"><div class="num">A–G</div><div><div class="k">Supporting material</div><h1>Appendices</h1></div></div>
+    H.append(f"""<section class="chap">{mk('app')}<div class="opener"><div class="num">A–G</div><div><div class="k">Supporting material</div><h1>Appendices</h1></div></div>
 <h2>Appendix A. Indicator scores across the sub-division</h2>
-<div class="grid2">{mapf('S1.jpg', 'A.1', 'Need indicators N1-N8 (0-1), with their final weights.', 112)}{mapf('S2.jpg', 'A.2', 'Feasibility indicators F1-F14 (0-1), with their final weights.', 112)}</div>
+<div class="grid2">{mapf('S1.jpg', 'A.1', 'Need indicators N1-N8 (0-1), with their final weights.', 86)}{mapf('S2.jpg', 'A.2', 'Feasibility indicators F1-F14 (0-1), with their final weights.', 86)}</div>
 <h2>Appendix B. Field measurements per plot (accuracy assessment)</h2>
 {table(["Measurement", "Method", "Used for"], [
         ["Canopy cover %", "20-point intercept on N, E, S, W lines (Jennings et al. 1999)", "Map 1 (N1, N5), Protected check"],
@@ -675,13 +679,13 @@ def body():
         ["Constraint %", "Share of water, drain, rock, built-up, crop", "Map 3 (Excluded check)"],
         ["Photos, GPS", "Four directions and vertical; GPS accuracy", "Audit trail"]])}
 <p>Field need index FNI = 0.35 × canopy deficit + 0.20 × bare-soil share + 0.20 × erosion/4 + 0.10 × min(invasive % / 30, 1) + 0.15 × (fire + grazing + cutting)/6; field feasibility index FFI mirrors the RFI structure. Both formulas were fixed before the field visits.</p></section>
-<section class="sec"><h2>Appendix C. Products and files</h2>
+<section class="flow"><h2>Appendix C. Products and files</h2>
 {table(["Product", "Content", "Format"], [
         ["FRPIM v2.2 scripts", "Run 1 (Earth Engine) and Run 2 (Earth Engine / Python port), validation sampling and analysis scripts", "JavaScript, Python"],
         ["Block table", "5,089 blocks × about 170 attributes (indicators, indices, classes, phase, treatment, reliability)", "GeoJSON, CSV"],
         ["Van Punarjeevan Restoration Atlas", "74 A3 pages in four parts: decision maps, range sheets, 47 layer maps, indicator summaries, methods", "PDF"],
         ["VanDrishti works portal", "KML check, RFO → ACF → DCF workflow, shared register, 3D and 2D maps, reports", "Web application"],
-        ["Field validation kit", "38 + 14 plots with GPX/KML, field manual, blind data form, protocol", "GPX, KML, PDF, CSV, DOCX"]])}
+        ["Field validation kit", "38 + 14 plots with GPX/KML, field manual, blind data form, protocol (field visits in progress)", "GPX, KML, PDF, CSV, DOCX"]])}
 <h2>Appendix D. VanDrishti accounts and roles (mock drill)</h2>
 {table(["Office", "Account", "Role"], [["RFO, Poshina", "rfo.poshina", "Proposes and certifies works of the range"], ["RFO, RDF Poshina", "rfo.rdfposhina", "Proposes and certifies works of the range"],
         ["RFO, RDF Khedbrahma", "rfo.rdfkhedbrahma", "Proposes and certifies works of the range"], ["RFO, Vadali", "rfo.vadali", "Proposes and certifies works of the range"],
@@ -700,30 +704,39 @@ def body():
 def portfolio():
     names = [("pos", "Poshina", 0), ("rpo", "RDF Poshina", 1), ("rkb", "RDF Khedbrahma", 2), ("vad", "Vadali", 3)]
     out = []
+    lay = [("A2", "Vegetation cover at peak greenness"), ("A4", "Biomass deficit"), ("A6", "Evergreen shrub invasion"), ("B2", "Erosion risk (RUSLE)"),
+           ("B7", "Fire occurrence 2015-2025"), ("C3", "Climatic water balance"), ("D4", "Topographic position"), ("D5", "Height above nearest drainage"),
+           ("E3", "Coarse fragments"), ("F1", "Distance to settlements"), ("F4", "Distance to dense forest"), ("G10", "Protected and Excluded land"),
+           ("A3", "Current greenness (NDVI)"), ("A5", "Open grass and bare land"), ("B4", "Area with declining greenness"), ("B6", "Tree cover in 2000"),
+           ("D2", "Heat load (aspect)"), ("D7", "Rockiness"), ("E1", "Soil clay content"), ("G11", "Grassland option and recent plantation"),
+           ("G1", "Moisture group score M"), ("G2", "Soil group score S"), ("G3", "Terrain group score T"), ("G4", "Risk group score R")]
+    for pgi in range(2):
+        part = lay[pgi * 12:(pgi + 1) * 12]
+        head = (mk("appf") + '<h2 style="margin-top:0">Appendix G. Map portfolio</h2><div class="rowh"><h3>G.0 · More indicator layers</h3><div class="bar"></div></div>'
+                '<p class="small">Twenty-four further layers of the 47 in the atlas (Volume II), each in quintile classes.</p>') if pgi == 0 else '<div class="rowh"><h3>G.0 · More indicator layers (continued)</h3><div class="bar"></div></div>'
+        out.insert(pgi, f'<section class="sec">{head}<div class="grid4" style="row-gap:3mm">' +
+                   "".join(mapf(f"L_{c}.jpg", f"G.{5 + pgi * 12 + j}", f"{t} ({c})", 64 if pgi == 0 else 68) for j, (c, t) in enumerate(part)) + "</div></section>")
     for n0, (k, nm, ri) in enumerate(names, start=1):
         r = RANGES[ri]
         p12 = r[1][0] + r[1][1]
-        head = ('<div class="opener"><div class="num" style="font-size:34pt">F</div><div><div class="k">Appendix F</div><h1>Map portfolio by range</h1></div></div>') if n0 == 1 else ""
+        head = ""
         facts = (f'<div class="kpis" style="grid-template-columns:repeat(4,1fr);margin:4px 0 8px"><div class="kpi"><b>{r[4]:,}</b><span>blocks of 10 ha</span></div>'
                  f'<div class="kpi"><b>{r[5]:,.0f} ha</b><span>forest area</span></div><div class="kpi"><b>{sum(r[1]):,.0f} ha</b><span>net plantable</span></div>'
                  f'<div class="kpi dark"><b>{p12:,.0f} ha</b><span>in Phase 1-2</span></div></div>')
-        out.append(f'<section class="sec">{mk("appf") if n0 == 1 else ""}{head}<div class="rowh"><h3>F.{n0} · {nm}</h3><div class="bar"></div></div>{facts}<div class="grid3">'
-                   f'{mapf(f"r_{k}_n.jpg", f"F.{n0}a", "Restoration need (Map 1)", 150 if n0 > 1 else 132)}{mapf(f"r_{k}_f.jpg", f"F.{n0}b", "Feasibility (Map 2)", 150 if n0 > 1 else 132)}{mapf(f"r_{k}_p.jpg", f"F.{n0}c", "Priority phase (Map 3)", 150 if n0 > 1 else 132)}</div>'
+        out.append(f'<section class="sec">{head}<div class="rowh"><h3>G.{n0} · {nm}</h3><div class="bar"></div></div>{facts}<div class="grid3">'
+                   f'{mapf(f"r_{k}_n.jpg", f"G.{n0}a", "Restoration need (Map 1)", 186)}{mapf(f"r_{k}_f.jpg", f"G.{n0}b", "Feasibility (Map 2)", 186)}{mapf(f"r_{k}_p.jpg", f"G.{n0}c", "Priority phase (Map 3)", 186)}</div>'
                    f'<div class="grid3" style="margin-top:2mm">{legend("n")}{legend("f")}{legend("p")}</div></section>')
-    lay = [("A2", "Vegetation cover at peak greenness"), ("A4", "Biomass deficit"), ("A6", "Evergreen shrub invasion"), ("B2", "Erosion risk (RUSLE)"),
-           ("B7", "Fire occurrence 2015-2025"), ("C3", "Climatic water balance"), ("D4", "Topographic position"), ("D5", "Height above nearest drainage"),
-           ("E3", "Coarse fragments"), ("F1", "Distance to settlements"), ("F4", "Distance to dense forest"), ("G10", "Protected and Excluded land")]
-    out.append('<section class="sec"><div class="rowh"><h3>More indicator layers</h3><div class="bar"></div></div><div class="grid4" style="row-gap:4mm">' +
-               "".join(mapf(f"L_{c}.jpg", f"F.{5 + j}", f"{t} ({c})", 64) for j, (c, t) in enumerate(lay)) + "</div></section>")
-    out.append(f"""<section class="sec">{mk('appg')}<div class="opener"><div class="num" style="font-size:34pt">G</div><div><div class="k">Appendix G · submitted with this report</div><h1>Volume II: Van Punarjeevan Restoration Atlas</h1></div></div>
+    out.insert(0, f"""<section class="chap">{mk('appg')}<div class="opener"><div class="num" style="font-size:34pt">F</div><div><div class="k">Appendix F · submitted with this report</div><h1>Volume II: Van Punarjeevan Restoration Atlas</h1></div></div>
 <p class="lead">This report (Volume I) is accompanied by the Van Punarjeevan Restoration Atlas (Volume II): 74 A3 pages in four parts that show every map behind the decisions, with legends, hectares by class, range comparisons and data sources on each page.</p>
 <div class="vol">{"".join(f'<figure><img src="img/atlas_cover{k}.jpg" alt="Atlas part {k} cover"><figcaption style="text-align:center"><b>Part {k}</b></figcaption></figure>' for k in range(1, 5))}</div>
 {table(["Part", "Contents", "Pages"], [["1 · Results and range maps", "Maps 1-3 for the sub-division; need, feasibility and priority for each range; beats with most Phase 1-2 land", "18"],
         ["2 · Vegetation, degradation and moisture", "Sections A-C: canopy, cover, biomass, shrub invasion, bare soil, erosion, NDVI trend, fire, wetness, water balance", "24"],
         ["3 · Terrain, soil and pressure", "Sections D-F: slope, aspect, curvature, landscape position, soil depth proxy, SoilGrids soil, settlements, population, roads", "22"],
         ["4 · Model outputs, scores and methods", "Section G: group scores, reliability, treatment, species, SMC, constraints; indicator scores; methods", "16"]], (2,))}
+<div class="grid3" style="margin:4mm 0">{mapf('map1.jpg', 'F.1', 'Sample atlas page: Map 1 with legend, hectares by class and range comparison.', 84)}{mapf('range_rkb.jpg', 'F.2', 'Sample range sheet: RDF Khedbrahma priority with its leading beats.', 84)}{mapf('S1.jpg', 'F.3', 'Sample summary page: the eight need indicators.', 84)}</div>
 <div class="box green"><p><b>Suggested submission set.</b> Volume I (this report, A4, bound) together with Volume II (atlas, A3, four parts, printed in colour) and the VanDrishti portal shown live. Each figure in this report points to the atlas page where the same map is shown at full size.</p></div>
-<div class="box key" style="margin-top:14px"><p><b>Prepared by</b> Kathan H. Patel, Assistant Conservator of Forests (Trainee), CASFOS Coimbatore, during field attachment with Sabarkantha Forest Division, Himatnagar. November 2026.</p></div></section>""")
+</section>""")
+
     return "".join(out)
 
 
@@ -737,8 +750,8 @@ def cover():
 html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
 body {{ margin: 0; }}
 .c {{ width: 210mm; height: 297mm; position: relative; overflow: hidden; color: #fff; font-family: Inter;
-  background: radial-gradient(120mm 95mm at 78% 58%, rgba(246,196,106,.16), transparent 70%),
-              radial-gradient(110mm 90mm at 12% 88%, rgba(155,227,182,.10), transparent 70%),
+  background: radial-gradient(120mm 95mm at 78% 58%, rgba(60,150,100,.22), transparent 70%),
+              radial-gradient(110mm 90mm at 12% 88%, rgba(155,227,182,.08), transparent 70%),
               linear-gradient(168deg, #020f09 0%, #05231a 38%, #0a3a27 72%, #0f4a31 100%); }}
 .grid {{ position: absolute; inset: 0; opacity: .07;
   background-image: linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px);

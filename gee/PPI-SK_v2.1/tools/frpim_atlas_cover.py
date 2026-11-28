@@ -142,7 +142,7 @@ def gradient_bg(fig, stops, glow, gx=0.66, gy=0.40):
         fig.add_artist(plt.Line2D([k, k + 0.6], [0, 1], color="white", alpha=0.025, lw=0.6))
 
 
-def draw_field(fig, rect, blocks, style, glow, seed=7):
+def draw_field(fig, rect, blocks, style, glow, seed=7, floaters=True):
     pts = np.array([[g.centroid.x, g.centroid.y] for g, _ in blocks])
     proj = Proj(pts)
     hmax = 2.6                                        # km at full height (vertical exaggeration)
@@ -192,6 +192,8 @@ def draw_field(fig, rect, blocks, style, glow, seed=7):
                 f = 0.62 if base[b_, 0] - base[a_, 0] > 0 else 0.80
                 fl_p.append([base[a_], base[b_], topf[b_], topf[a_]]); fl_c.append(shade(col, f) + (al,))
         fl_p.append(list(topf)); fl_c.append(to_rgb(col) + (al,))
+    if not floaters:
+        fl_p, fl_c = [], []
     fc = PolyCollection(fl_p, facecolors=fl_c, edgecolors=[(1, 1, 1, 0.35)] * len(fl_c), linewidths=0.3)
     fc.set_rasterized(True); ax.add_collection(fc)
     allp = np.vstack([np.array(q) for q in polys])
