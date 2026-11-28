@@ -196,6 +196,25 @@ def matrix_html():
     return "".join(h)
 
 
+LEG = {"p": [(PH[k][1], PH[k][0]) for k in range(1, 8)],
+       "n": [("#fff3b0", "Very low"), ("#fcc45c", "Low"), ("#f9844a", "Moderate"), ("#e63946", "High"), ("#9d0208", "Very high"), (PH[6][1], "Protected"), (PH[7][1], "Excluded")],
+       "f": [("#a0522d", "Very low"), ("#e0b36a", "Low"), ("#d9f0e3", "Moderate"), ("#56c1a7", "High"), ("#1f78c8", "Very high"), (PH[6][1], "Protected"), (PH[7][1], "Excluded")]}
+
+
+def legend(kind):
+    return '<div class="leg">' + "".join(f'<span><i style="background:{c}"></i>{t}</span>' for c, t in LEG[kind]) + "</div>"
+
+
+def mapf(src, num, cap, h=95):
+    return (f'<figure class="mapf"><div class="frame" style="height:{h}mm"><img src="img/{src}" alt="{cap}"></div>'
+            f'<figcaption><b>Figure {num}.</b> {cap}</figcaption></figure>')
+
+
+def shotf(src, num, cap, ratio="16/10", pos="top"):
+    return (f'<figure class="shotf"><div class="sframe" style="aspect-ratio:{ratio}"><img src="img/{src}" alt="{cap}" style="object-position:{pos}"></div>'
+            f'<figcaption><b>Figure {num}.</b> {cap}</figcaption></figure>')
+
+
 def fig(src, num, cap, cls="", alt=""):
     return f'<figure class="{cls}"><img src="img/{src}" alt="{alt or cap}"><figcaption><b>Figure {num}.</b> {cap}</figcaption></figure>'
 
@@ -281,6 +300,18 @@ table.mx { border-collapse: separate; border-spacing: 3px; margin: 8px auto 6px;
 .pill { display: inline-block; font-size: 8pt; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
 .pg { background: #dff3e6; color: #17803a; } .pa { background: #fff1d6; color: #a65c00; } .pr { background: #fde0dc; color: #b4261c; }
 .blank { color: #b8c2bb; text-align: center; }
+figure.mapf, figure.shotf { margin: 0; break-inside: avoid; display: grid; grid-template-rows: auto 1fr; }
+.mapf .frame { background: #f4f6f2; border: 1px solid var(--rule); border-radius: 6px; display: grid; place-items: center; overflow: hidden; padding: 2mm; }
+.mapf .frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; border: 0; border-radius: 0; object-fit: contain; }
+.shotf .sframe { width: 100%; overflow: hidden; border-radius: 8px; box-shadow: 0 3px 12px rgba(0,0,0,.18); background: #050d09; }
+.shotf .sframe img { width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; display: block; }
+.mapf figcaption, .shotf figcaption { min-height: 9mm; }
+.leg { display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: center; font-size: 8pt; color: var(--muted); margin: 4px 0 10px; }
+.leg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.15); }
+.rowh { display: grid; grid-template-columns: auto 1fr; gap: 6mm; align-items: center; margin: 8px 0 2px; }
+.rowh h3 { margin: 0; } .rowh .bar { height: 3px; background: linear-gradient(90deg, var(--gold), transparent); }
+.vol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; margin: 6mm 0; }
+.vol figure { margin: 0; } .vol img { width: 100%; border-radius: 4px; box-shadow: 0 6px 16px rgba(0,0,0,.28); border: 0; }
 """
 
 
@@ -314,13 +345,13 @@ def body():
 <div class="kpi"><b>27,931 ha</b><span>net plantable area ranked</span></div><div class="kpi dark"><b>11,917 ha</b><span>in Phase 1-2: the first priority</span></div>
 <div class="kpi"><b>87 %</b><span>of Phase 1-2 blocks stable in &gt; 80 % of 500 test runs</span></div><div class="kpi"><b>4</b><span>ranges, one consistent method</span></div>
 <div class="kpi"><b>81 %</b><span>of 187.8 ha of 2027-28 field sites fall in Phase 1-2</span></div><div class="kpi dark"><b>3</b><span>products: model, atlas, works portal</span></div></div>
-<div class="grid3">{fig('map1.jpg', 'A', 'Map 1 · Restoration need')}{fig('map2.jpg', 'B', 'Map 2 · Feasibility')}{fig('map3.jpg', 'C', 'Map 3 · Priority phase')}</div>
+<div class="grid3">{mapf('mo_M1.jpg', 'A', 'Map 1 · Restoration need', 92)}{mapf('mo_M2.jpg', 'B', 'Map 2 · Feasibility', 92)}{mapf('mo_M3.jpg', 'C', 'Map 3 · Priority phase', 92)}</div>{legend('p')}
 <div class="box key"><p><b>What the project delivers.</b> A transparent, reproducible model (FRPIM v2.2) built on free satellite data in Google Earth Engine; a 74-page printed atlas of every map behind each decision; and VanDrishti, a works portal in which the RFO uploads a treatment KML from the phone, sees at once where it falls on the three maps, and moves the file to the ACF and the DCF with every step on record. The model informs; the officers decide.</p></div></section>""")
     # ---------------- contents
     toc = [("I", "Title", "title"), ("II", "Abstract", "abs"), ("III", "Introduction", "intro"), ("IV", "Literature Review", "lit"),
            ("V", "Methodology (Material and Methods)", "meth"), ("VI", "Results", "res"), ("VII", "Discussion", "disc"),
-           ("VIII", "Conclusion and Recommendations", "conc"), ("IX", "Reference List", "refs"), ("A–E", "Appendices", "app")]
-    subs = {"meth": [("Model framework and data", "m1"), ("Indices, classes and the 5 × 5 matrix", "m2"), ("Worked example of one block", "m3"),
+           ("VIII", "Conclusion and Recommendations", "conc"), ("IX", "Reference List", "refs"), ("A–G", "Appendices", "app")]
+    subs = {"app": [("Appendix F · Map portfolio by range", "appf"), ("Appendix G · Volume II: Restoration Atlas", "appg")], "meth": [("Model framework and data", "m1"), ("Indices, classes and the 5 × 5 matrix", "m2"), ("Worked example of one block", "m3"),
                      ("Field validation design (stratified random sampling)", "m4"), ("VanDrishti portal", "m5")],
             "res": [("Maps 1 to 3", "r1"), ("Results by range", "r2"), ("Treatments, species and SMC", "r3"), ("Reliability of the priorities", "r4"),
                     ("Validation", "r5"), ("VanDrishti in operation", "r6")]}
@@ -353,7 +384,7 @@ def body():
 <p>Sub-division 2 of Sabarkantha Forest Division (headquarters Himatnagar) lies in the Aravalli foothills of north-east Gujarat, along the Rajasthan border, between about 23.7° and 24.5° N and 72.8° and 73.3° E. It comprises four ranges: Poshina, RDF Poshina, RDF Khedbrahma and Vadali. The forests are dry deciduous (teak, khair, dhavdo, timru and their associates) on rocky hills with shallow, stony soils, in the upper catchment of the Sabarmati and its tributaries. Rainfall is monsoonal and erratic; the dry season lasts about eight months.</p>
 {table(["Range", "Blocks", "Forest area (ha)"], [[r[0], f"{r[4]:,}", f"{r[5]:,.0f}"] for r in RANGES], (1, 2), ["Sub-division 2", "5,089", "38,689"])}
 <p class="small">Area: blocks of the 10 ha grid clipped to the forest boundary of the four ranges (division shapefile, 2026).</p></div>
-{fig('range_rkb.jpg', '3.1', 'Sub-division 2: RDF Khedbrahma range on the priority map (Map 3), one of the four range sheets of the atlas.', 'shot')}</div>
+{mapf('mo_M3.jpg', '3.1', 'Sub-division 2: the four ranges (dashed boundaries) on the priority map.', 118)}</div>
 <h2>3.3 Key terms and definitions</h2>
 {table(["Term", "Meaning in this report"], [
         ["Block", "A 10 ha planning unit (316.23 m square, WGS 84 / UTM 43N) clipped to the forest boundary; blocks of 2 ha or more are kept."],
@@ -514,20 +545,20 @@ def body():
 <figure>{bar_range_phase()}<figcaption><b>Figure 6.4.</b> Area of each range by priority class (thousand ha).</figcaption></figure>
 <div class="grid2"><div class="box green"><p><b>RDF Khedbrahma</b> has the largest first-priority area (4,164 ha in Phase 1-2, 55 % of its plantable land) and the most robust priorities (89 % of its Phase 1-2 blocks stable). Digthali, Kheroj, Matoda and Dharoi beats hold most of it.</p></div>
 <div class="box green"><p><b>Poshina</b> has 4,406 ha in Phase 1-2, mostly Phase 2. <b>RDF Poshina</b> spreads evenly over Phases 2-4. <b>Vadali</b> is mostly Phase 5 (47 %): its forests are less degraded, so protection and ANR suit it better than planting.</p></div></div>
-<div class="grid4">{fig('range_pos.jpg', '6.5a', 'Poshina')}{fig('range_rpo.jpg', '6.5b', 'RDF Poshina')}{fig('range_rkb.jpg', '6.5c', 'RDF Khedbrahma')}{fig('range_vad.jpg', '6.5d', 'Vadali')}</div>
-<p class="small">Range sheets from the atlas: priority map with legend, area chart and the beats holding most Phase 1-2 land.</p></section>""")
+<div class="grid4">{mapf('r_pos_p.jpg', '6.5a', 'Poshina', 82)}{mapf('r_rpo_p.jpg', '6.5b', 'RDF Poshina', 82)}{mapf('r_rkb_p.jpg', '6.5c', 'RDF Khedbrahma', 82)}{mapf('r_vad_p.jpg', '6.5d', 'Vadali', 82)}</div>{legend('p')}
+<p class="small">Priority map of each range (other ranges dimmed). Need and feasibility maps of every range are in Appendix F.</p></section>""")
     H.append(f"""<section class="sec">{mk('r3')}<h2>6.3 Treatments, species and soil-moisture conservation</h2>
 <figure>{bar_simple([("Blank-area plantation", 11947), ("SMC + drought-hardy planting", 10115), ("ANR + gap planting", 4932), ("Soil stabilisation first", 899), ("Hydro-compatible planting", 24), ("Fire protection first", 10), ("Clear invasives, then plant", 6)], "ha")}<figcaption><b>Figure 6.6.</b> Recommended treatment, net plantable ha (Sub-division 2).</figcaption></figure>
 <p>Two treatments cover 79 % of the plantable land: blank-area plantation where canopy is below 10 %, and SMC with drought-hardy species where moisture is the limiting factor. SMC is required on 3,207 of the 5,089 blocks (63 %). The species group is medium (teak, dhavdo, timru, khakhro, neem, sadad) on 2,343 blocks and drought-hardy (khair, ber, desi babul, guggal, hingor) on 1,318.</p>
-<div class="grid3">{fig('L_G6.jpg', '6.7a', 'Recommended treatment (G6)')}{fig('L_G7.jpg', '6.7b', 'Species group (G7)')}{fig('L_G8.jpg', '6.7c', 'SMC required (G8)')}</div>
+<div class="grid3">{mapf('L_G6.jpg', '6.7a', 'Recommended treatment (G6)', 88)}{mapf('L_G7.jpg', '6.7b', 'Species group (G7)', 88)}{mapf('L_G8.jpg', '6.7c', 'SMC required (G8)', 88)}</div>
 {mk('r4')}<h2>6.4 Reliability of the priorities</h2>
-<div class="grid2" style="align-items:start">{fig('L_G5.jpg', '6.8', 'Reliability of Phase 1-2 priority (G5): share of 500 weight draws in which each block stays in Phase 1-2.')}
+<div class="grid2" style="align-items:start">{mapf('L_G5.jpg', '6.8', 'Reliability of Phase 1-2 priority (G5): share of 500 weight draws in which each block stays in Phase 1-2.', 120)}
 <div><div class="kpis" style="grid-template-columns:1fr 1fr"><div class="kpi dark"><b>1,368</b><span>Phase 1-2 blocks robust (&gt; 80 %)</span></div><div class="kpi"><b>1,570</b><span>Phase 1-2 blocks in all</span></div><div class="kpi"><b>87 %</b><span>robust share</span></div><div class="kpi"><b>500</b><span>weight draws per block</span></div></div>
 <p>Hypothesis H2 is supported: 87 % of the first-priority blocks keep their priority under wide changes of the weights. The marginal blocks lie on the boundaries between phases; the portal shows their reliability so that the ACF can ask for a field check before they enter an estimate.</p>
 <h3>Indicator layers behind the maps</h3><p>Every one of the 22 indicators and their raw layers is mapped in the atlas (Sections A-G, 74 pages). A selection follows on the next page.</p></div></div></section>""")
-    H.append(f"""<section class="sec"><h3>Selected indicator layers</h3><div class="grid3">
-{fig('L_A1.jpg', '6.9a', 'Tree canopy cover (A1)')}{fig('L_B1.jpg', '6.9b', 'Bare soil index (B1)')}{fig('L_B3.jpg', '6.9c', 'Rainfall-corrected NDVI trend (B3)')}
-{fig('L_C1.jpg', '6.9d', 'Topographic wetness (C1)')}{fig('L_D1.jpg', '6.9e', 'Slope (D1)')}{fig('L_F2.jpg', '6.9f', 'Population pressure (F2)')}</div></section>""")
+    H.append(f"""<section class="sec"><h3>Selected indicator layers</h3><p class="small">Each layer is classed in quintiles of the blocks; the legends, values and data sources are on the corresponding atlas page (Volume II).</p><div class="grid3" style="row-gap:5mm">
+{mapf('L_A1.jpg', '6.9a', 'Tree canopy cover (A1)', 102)}{mapf('L_B1.jpg', '6.9b', 'Bare soil index (B1)', 102)}{mapf('L_B3.jpg', '6.9c', 'Rainfall-corrected NDVI trend (B3)', 102)}
+{mapf('L_C1.jpg', '6.9d', 'Topographic wetness (C1)', 102)}{mapf('L_D1.jpg', '6.9e', 'Slope (D1)', 102)}{mapf('L_F2.jpg', '6.9f', 'Population pressure (F2)', 102)}</div></section>""")
     wrows = [[w[0], w[1], w[2], f"{w[3]:.2f}", f"{w[4]:.1f} %", f"{w[5]:.1f} %", '<span class="pill pg">Green</span>' if (w[4] >= 50 and w[5] <= 10) else '<span class="pill pa">Amber</span>'] for w in WORKS]
     H.append(f"""<section class="sec">{mk('r5')}<h2>6.5 Validation</h2>
 <h3>(a) Agreement with sites drawn by the range staff (2027-28 advance works)</h3>
@@ -550,10 +581,11 @@ def body():
 </section>""")
     H.append(f"""<section class="sec">{mk('r6')}<h2>6.6 VanDrishti in operation</h2>
 <p>The portal was used in a mock drill with all six accounts and with the eight real KMLs of Table 6.5, which are held in the register as works of the RFO, RDF Khedbrahma. The screens below show the main steps.</p>
-{fig('p_login.jpg', '6.11', 'Sign-in: the office is chosen first; for an RFO the four range tiles appear and the 3D field flies to the chosen range. Column height shows priority.', 'shot')}
-<div class="grid2">{fig('p_rangedesk.jpg', '6.12', 'Range desk of the RFO: the range in 3D, its key figures and the beats with most Phase 1-2 land.', 'shot')}{fig('p_new.jpg', '6.13', 'New proposal: the KML is checked on the three maps the moment it is uploaded.', 'shot')}</div>
-<div class="grid2">{fig('p_command.jpg', '6.14', 'ACF and DCF command centre: four range cards, pipeline, range league and inbox.', 'shot')}{fig('p_work.jpg', '6.15', 'Work file at the DCF: decision tiles, justification by RFO and ACF, details and file movement.', 'shot')}</div>
-<div class="grid2" style="grid-template-columns:2.2fr 1fr">{fig('p_panel.jpg', '6.16', 'Enlarged map panel: the work (white) on its range map with neighbouring works, opened by clicking any of the three small maps.', 'shot')}{fig('p_phone.jpg', '6.17', 'Phone view of the range desk.', 'shot')}</div></section>""")
+{shotf('p_login.jpg', '6.11', 'Sign-in: the office is chosen first; for an RFO the four range tiles appear and the 3D field flies to the chosen range. Column height shows priority.', '1440/950')}
+<div class="grid2" style="margin-top:5mm">{shotf('p_rangedesk.jpg', '6.12', 'Range desk of the RFO: the range in 3D, its key figures and the beats with most Phase 1-2 land.')}{shotf('p_new.jpg', '6.13', 'New proposal: the KML is checked on the three maps the moment it is uploaded.')}</div>
+<div class="grid2" style="margin-top:4mm">{shotf('p_command.jpg', '6.14', 'ACF and DCF command centre: range cards, approval pipeline, range league and inbox.')}{shotf('p_work.jpg', '6.15', 'Work file at the DCF: decision tiles, justification by RFO and ACF, details and file movement.')}</div></section>
+<section class="sec"><div class="grid2" style="grid-template-columns:2.15fr 1fr;align-items:start">{shotf('p_panel.jpg', '6.16', 'Enlarged map panel: the work (white) on its range map with neighbouring works, opened by clicking any of the three small maps.', '1440/950')}{shotf('p_phone.jpg', '6.17', 'Phone view of the range desk.', '700/1100')}</div>
+<div style="margin-top:5mm">{shotf('p_map2d.jpg', '6.18', 'Map view of all 5,089 blocks with range boundaries and the works drawn on top, coloured by stage.', '1440/950')}</div></section>""")
     # ---------------- VII discussion
     H.append(sect("VII", "Interpretation", "Discussion", "disc") + """
 <h2>7.1 What the results mean</h2>
@@ -629,9 +661,9 @@ def body():
         "Zanaga, D., Van De Kerchove, R., Daems, D. et al. (2022). <i>ESA WorldCover 10 m 2021 v200.</i> Zenodo."]
     H.append(sect("IX", "Sources cited", "Reference List", "refs") + '<div class="refs">' + "".join(f"<p>{r}</p>" for r in refs) + "</div></section>")
     # ---------------- appendices
-    H.append(f"""<section class="sec">{mk('app')}<div class="opener"><div class="num">A–E</div><div><div class="k">Supporting material</div><h1>Appendices</h1></div></div>
+    H.append(f"""<section class="sec">{mk('app')}<div class="opener"><div class="num">A–G</div><div><div class="k">Supporting material</div><h1>Appendices</h1></div></div>
 <h2>Appendix A. Indicator scores across the sub-division</h2>
-<div class="grid2">{fig('S1.jpg', 'A.1', 'Need indicators N1-N8 (0-1), with their final weights.')}{fig('S2.jpg', 'A.2', 'Feasibility indicators F1-F14 (0-1), with their final weights.')}</div>
+<div class="grid2">{mapf('S1.jpg', 'A.1', 'Need indicators N1-N8 (0-1), with their final weights.', 112)}{mapf('S2.jpg', 'A.2', 'Feasibility indicators F1-F14 (0-1), with their final weights.', 112)}</div>
 <h2>Appendix B. Field measurements per plot (accuracy assessment)</h2>
 {table(["Measurement", "Method", "Used for"], [
         ["Canopy cover %", "20-point intercept on N, E, S, W lines (Jennings et al. 1999)", "Map 1 (N1, N5), Protected check"],
@@ -661,8 +693,38 @@ def body():
         ["FRPIM", "Forest Restoration Priority and Intervention Model"], ["GEE", "Google Earth Engine"], ["HAND", "Height above nearest drainage"], ["KML / KMZ", "Keyhole Markup Language (zipped)"],
         ["NDVI", "Normalised Difference Vegetation Index"], ["RESTREND", "Residual trend of NDVI after rainfall"], ["RFI / RNI / RPS", "Feasibility index / Need index / Priority score"],
         ["RUSLE", "Revised Universal Soil Loss Equation"], ["SMC", "Soil-moisture conservation"]])}
-<div class="box green" style="margin-top:18px"><p><b>Prepared by</b> Kathan H. Patel, Assistant Conservator of Forests (Trainee), CASFOS Coimbatore, during field attachment with Sabarkantha Forest Division, Himatnagar. November 2026.</p></div></section>""")
+</section>{portfolio()}""")
     return "".join(H)
+
+
+def portfolio():
+    names = [("pos", "Poshina", 0), ("rpo", "RDF Poshina", 1), ("rkb", "RDF Khedbrahma", 2), ("vad", "Vadali", 3)]
+    out = []
+    for n0, (k, nm, ri) in enumerate(names, start=1):
+        r = RANGES[ri]
+        p12 = r[1][0] + r[1][1]
+        head = ('<div class="opener"><div class="num" style="font-size:34pt">F</div><div><div class="k">Appendix F</div><h1>Map portfolio by range</h1></div></div>') if n0 == 1 else ""
+        facts = (f'<div class="kpis" style="grid-template-columns:repeat(4,1fr);margin:4px 0 8px"><div class="kpi"><b>{r[4]:,}</b><span>blocks of 10 ha</span></div>'
+                 f'<div class="kpi"><b>{r[5]:,.0f} ha</b><span>forest area</span></div><div class="kpi"><b>{sum(r[1]):,.0f} ha</b><span>net plantable</span></div>'
+                 f'<div class="kpi dark"><b>{p12:,.0f} ha</b><span>in Phase 1-2</span></div></div>')
+        out.append(f'<section class="sec">{mk("appf") if n0 == 1 else ""}{head}<div class="rowh"><h3>F.{n0} · {nm}</h3><div class="bar"></div></div>{facts}<div class="grid3">'
+                   f'{mapf(f"r_{k}_n.jpg", f"F.{n0}a", "Restoration need (Map 1)", 150 if n0 > 1 else 132)}{mapf(f"r_{k}_f.jpg", f"F.{n0}b", "Feasibility (Map 2)", 150 if n0 > 1 else 132)}{mapf(f"r_{k}_p.jpg", f"F.{n0}c", "Priority phase (Map 3)", 150 if n0 > 1 else 132)}</div>'
+                   f'<div class="grid3" style="margin-top:2mm">{legend("n")}{legend("f")}{legend("p")}</div></section>')
+    lay = [("A2", "Vegetation cover at peak greenness"), ("A4", "Biomass deficit"), ("A6", "Evergreen shrub invasion"), ("B2", "Erosion risk (RUSLE)"),
+           ("B7", "Fire occurrence 2015-2025"), ("C3", "Climatic water balance"), ("D4", "Topographic position"), ("D5", "Height above nearest drainage"),
+           ("E3", "Coarse fragments"), ("F1", "Distance to settlements"), ("F4", "Distance to dense forest"), ("G10", "Protected and Excluded land")]
+    out.append('<section class="sec"><div class="rowh"><h3>More indicator layers</h3><div class="bar"></div></div><div class="grid4" style="row-gap:4mm">' +
+               "".join(mapf(f"L_{c}.jpg", f"F.{5 + j}", f"{t} ({c})", 64) for j, (c, t) in enumerate(lay)) + "</div></section>")
+    out.append(f"""<section class="sec">{mk('appg')}<div class="opener"><div class="num" style="font-size:34pt">G</div><div><div class="k">Appendix G · submitted with this report</div><h1>Volume II: Van Punarjeevan Restoration Atlas</h1></div></div>
+<p class="lead">This report (Volume I) is accompanied by the Van Punarjeevan Restoration Atlas (Volume II): 74 A3 pages in four parts that show every map behind the decisions, with legends, hectares by class, range comparisons and data sources on each page.</p>
+<div class="vol">{"".join(f'<figure><img src="img/atlas_cover{k}.jpg" alt="Atlas part {k} cover"><figcaption style="text-align:center"><b>Part {k}</b></figcaption></figure>' for k in range(1, 5))}</div>
+{table(["Part", "Contents", "Pages"], [["1 · Results and range maps", "Maps 1-3 for the sub-division; need, feasibility and priority for each range; beats with most Phase 1-2 land", "18"],
+        ["2 · Vegetation, degradation and moisture", "Sections A-C: canopy, cover, biomass, shrub invasion, bare soil, erosion, NDVI trend, fire, wetness, water balance", "24"],
+        ["3 · Terrain, soil and pressure", "Sections D-F: slope, aspect, curvature, landscape position, soil depth proxy, SoilGrids soil, settlements, population, roads", "22"],
+        ["4 · Model outputs, scores and methods", "Section G: group scores, reliability, treatment, species, SMC, constraints; indicator scores; methods", "16"]], (2,))}
+<div class="box green"><p><b>Suggested submission set.</b> Volume I (this report, A4, bound) together with Volume II (atlas, A3, four parts, printed in colour) and the VanDrishti portal shown live. Each figure in this report points to the atlas page where the same map is shown at full size.</p></div>
+<div class="box key" style="margin-top:14px"><p><b>Prepared by</b> Kathan H. Patel, Assistant Conservator of Forests (Trainee), CASFOS Coimbatore, during field attachment with Sabarkantha Forest Division, Himatnagar. November 2026.</p></div></section>""")
+    return "".join(out)
 
 
 def cover():
@@ -675,34 +737,59 @@ def cover():
 html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
 body {{ margin: 0; }}
 .c {{ width: 210mm; height: 297mm; position: relative; overflow: hidden; color: #fff; font-family: Inter;
-  background: radial-gradient(130mm 110mm at 75% 62%, rgba(244,96,54,.30), transparent 70%), linear-gradient(170deg, #03140d 0%, #0b3a26 55%, #12573a 100%); }}
-.hero {{ position: absolute; left: -8mm; right: -14mm; top: 112mm; }}
-.hero img {{ width: 100%; }}
+  background: radial-gradient(120mm 95mm at 78% 58%, rgba(246,196,106,.16), transparent 70%),
+              radial-gradient(110mm 90mm at 12% 88%, rgba(155,227,182,.10), transparent 70%),
+              linear-gradient(168deg, #020f09 0%, #05231a 38%, #0a3a27 72%, #0f4a31 100%); }}
+.grid {{ position: absolute; inset: 0; opacity: .07;
+  background-image: linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px);
+  background-size: 9mm 9mm; -webkit-mask-image: linear-gradient(180deg, transparent 30%, #000 60%, transparent 95%); }}
+.hero {{ position: absolute; left: 52mm; width: 168mm; top: 104mm; }}
+.hero img {{ width: 100%; display: block; filter: drop-shadow(0 6mm 8mm rgba(0,0,0,.45)); }}
 .top {{ position: absolute; left: 16mm; right: 16mm; top: 14mm; display: flex; justify-content: space-between; align-items: flex-start; }}
 .k {{ font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; color: #f6c46a; font-weight: 700; }}
 .k2 {{ font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #cfe2d6; margin-top: 3px; }}
 .badge {{ width: 30mm; height: 30mm; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 1.2mm rgba(246,196,106,.9), 0 6mm 14mm rgba(0,0,0,.45); }}
 .badge img {{ width: 26mm; }}
 .t {{ position: absolute; left: 16mm; right: 16mm; top: 42mm; }}
-.t .lbl {{ font-size: 9pt; color: #f6c46a; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }}
+.t .lbl {{ font-size: 8.5pt; color: #f6c46a; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }}
 .t h1 {{ font-family: Sora; font-weight: 800; font-size: 29pt; line-height: 1.06; margin: 4mm 0 0; letter-spacing: -.02em; }}
 .t h1 span {{ color: #9be3b6; }}
-.t p {{ font-size: 10.5pt; color: #cfe2d6; margin: 4mm 0 0; max-width: 150mm; line-height: 1.5; }}
+.t p {{ font-size: 10.3pt; color: #cfe2d6; margin: 4mm 0 0; max-width: 150mm; line-height: 1.5; }}
 .chips {{ display: flex; gap: 2.5mm; margin-top: 5mm; flex-wrap: wrap; }}
-.chips span {{ font-size: 8pt; font-weight: 700; border: 1px solid rgba(255,255,255,.3); border-radius: 99px; padding: 1.2mm 3.5mm; background: rgba(0,0,0,.25); }}
-.bot {{ position: absolute; left: 0; right: 0; bottom: 0; padding: 7mm 16mm 9mm; background: linear-gradient(0deg, rgba(2,12,8,.96), rgba(2,12,8,.75) 70%, transparent); display: grid; grid-template-columns: 1fr auto; gap: 8mm; align-items: end; }}
+.chips span {{ font-size: 8pt; font-weight: 700; border: 1px solid rgba(255,255,255,.28); border-radius: 99px; padding: 1.2mm 3.5mm; background: rgba(0,0,0,.22); }}
+.print {{ position: absolute; left: 13mm; top: 118mm; width: 54mm; padding: 2.6mm 2.6mm 9mm; background: #fbfbf7; transform: rotate(-5deg);
+  box-shadow: 0 1.5mm 2mm rgba(0,0,0,.35), 0 9mm 18mm rgba(0,0,0,.55); border-radius: .8mm; }}
+.print .ph {{ position: relative; background: #eef1ec; height: 112mm; display: grid; place-items: center; overflow: hidden; }}
+.print .ph img {{ height: 108mm; width: auto; display: block; }}
+.print .ph::after {{ content: ""; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,0) 32%, rgba(0,0,0,0) 62%, rgba(0,0,0,.14) 100%); }}
+.print .cap {{ position: absolute; left: 0; right: 0; bottom: 2.4mm; text-align: center; font: 700 7.5pt Inter; color: #0f3d2a; letter-spacing: .04em; }}
+.tape {{ position: absolute; width: 18mm; height: 6mm; background: rgba(246,196,106,.55); top: -3mm; left: 18mm; transform: rotate(3deg); }}
+svg.link {{ position: absolute; inset: 0; width: 210mm; height: 297mm; }}
+.note {{ position: absolute; left: 92mm; top: 244mm; font: 600 8pt Inter; color: #f6c46a; letter-spacing: .03em; }}
+.note small {{ display: block; color: #cfe2d6; font-weight: 500; margin-top: 1mm; }}
+.bot {{ position: absolute; left: 0; right: 0; bottom: 0; padding: 9mm 16mm 9mm; background: linear-gradient(0deg, rgba(2,14,9,.97), rgba(2,14,9,.82) 62%, transparent);
+  display: grid; grid-template-columns: 1fr auto; gap: 8mm; align-items: end; }}
 .bot .tag {{ font-family: Sora; font-weight: 600; font-size: 13pt; color: #f6c46a; }}
 .bot .by {{ font-size: 9pt; color: #e6f0ea; margin-top: 2mm; line-height: 1.5; }} .bot .by b {{ font-family: Sora; font-size: 11pt; color: #fff; }}
 .bot .r {{ text-align: right; font-size: 8.5pt; color: #cfe2d6; line-height: 1.6; }}
+.bot .r b {{ color: #fff; font-family: Sora; font-size: 9.5pt; }}
 </style></head><body><div class="c">
+<div class="grid"></div>
 <div class="hero"><img src="img/hero.png" alt=""></div>
-<div class="top"><div><div class="k">Project Report</div><div class="k2">Gujarat Forest Department · Sabarkantha Forest Division, Himatnagar</div></div><div class="badge"><img src="img/logo.png" alt="VanDrishti"></div></div>
+<svg class="link" viewBox="0 0 210 297" preserveAspectRatio="none">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f6c46a"/></marker></defs>
+  <path d="M66 124 C 92 120, 112 128, 128 142" fill="none" stroke="#f6c46a" stroke-width=".45" stroke-dasharray="1.6 1.4" marker-end="url(#a)"/>
+  <path d="M70 226 C 98 222, 118 212, 136 200" fill="none" stroke="#f6c46a" stroke-width=".45" stroke-dasharray="1.6 1.4" marker-end="url(#a)"/>
+</svg>
+<div class="print"><div class="tape"></div><div class="ph"><img src="img/mo_M3.jpg" alt="2D priority map"></div><div class="cap">2D BLOCK MAP · MAP 3</div></div>
+<div class="note">Each 10 ha block rises as a column<small>2D priority map → 3D field: column height = priority</small></div>
+<div class="top"><div><div class="k">Project Report · Volume I</div><div class="k2">Gujarat Forest Department · Sabarkantha Forest Division, Himatnagar</div></div><div class="badge"><img src="img/logo.png" alt="VanDrishti"></div></div>
 <div class="t"><div class="lbl">Sub-division 2 · Poshina · RDF Poshina · RDF Khedbrahma · Vadali</div>
 <h1>Satellite-Guided<br>Forest Restoration <span>Planning</span></h1>
 <p>FRPIM v2.2 model · Van Punarjeevan Restoration Atlas · VanDrishti works portal: a block-level decision-support system ranking 38,689 ha of forest by restoration need, feasibility and priority.</p>
 <div class="chips"><span>5,089 blocks of 10 ha</span><span>22 satellite indicators</span><span>11,917 ha first priority</span><span>RFO → ACF → DCF</span></div></div>
 <div class="bot"><div><div class="tag">Right land. Right treatment. Right order.</div><div class="by"><b>Kathan H. Patel</b><br>Assistant Conservator of Forests (Trainee) · CASFOS, Coimbatore</div></div>
-<div class="r">November 2026<br>3D view: priority phase of every block<br>(column height = priority)</div></div>
+<div class="r"><b>November 2026</b><br>With Volume II: Van Punarjeevan<br>Restoration Atlas (74 A3 pages)</div></div>
 </div></body></html>"""
 
 
