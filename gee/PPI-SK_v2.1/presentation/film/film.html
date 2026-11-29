@@ -1,0 +1,397 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>VanDrishti launch film</title>
+<style>
+@font-face { font-family: Sora; src: url(fonts/Sora_300Light.ttf); font-weight: 300; }
+@font-face { font-family: Sora; src: url(fonts/Sora_600SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: Sora; src: url(fonts/Sora_700Bold.ttf); font-weight: 700; }
+@font-face { font-family: Sora; src: url(fonts/Sora_800ExtraBold.ttf); font-weight: 800; }
+@font-face { font-family: Inter; src: url(fonts/Inter_400Regular.ttf); font-weight: 400; }
+@font-face { font-family: Inter; src: url(fonts/Inter_500Medium.ttf); font-weight: 500; }
+@font-face { font-family: Inter; src: url(fonts/Inter_600SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: Inter; src: url(fonts/Inter_700Bold.ttf); font-weight: 700; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+body { font-family: Inter, sans-serif; color: #eef6f0; -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; }
+.layer { position: absolute; inset: 0; }
+#bg { background: radial-gradient(1200px 800px at 70% 40%, #0d3b27 0%, #051a10 55%, #010805 100%); }
+#glow { background: radial-gradient(700px 500px at var(--gx, 70%) var(--gy, 40%), rgba(60, 170, 110, .22), transparent 70%); }
+#three { position: absolute; inset: 0; }
+.scene { position: absolute; inset: 0; opacity: 0; }
+.k { font: 600 22px Inter; letter-spacing: .32em; text-transform: uppercase; color: #f6c46a; }
+.h1 { font: 800 112px/1.0 Sora; letter-spacing: -.03em; }
+.h2 { font: 700 72px/1.05 Sora; letter-spacing: -.02em; white-space: nowrap; }
+.h3 { font: 600 44px/1.15 Sora; letter-spacing: -.01em; }
+.lead { font: 400 30px/1.45 Inter; color: #cfe2d6; }
+.gold { color: #f6c46a; } .mint { color: #9be3b6; } .red { color: #ff5a6b; } .blue { color: #6fb6ff; }
+.ch { display: inline-block; will-change: transform, opacity, filter; white-space: pre; }
+.card { position: absolute; border-radius: 22px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); background: #f3f5f1; }
+.card img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.shot { position: absolute; border-radius: 16px; overflow: hidden; background: #050d09; box-shadow: 0 50px 120px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.12); }
+.shot .bar { height: 34px; background: #0e1f17; display: flex; align-items: center; gap: 9px; padding-left: 16px; }
+.shot .bar i { width: 11px; height: 11px; border-radius: 50%; background: #2e4a3c; display: block; }
+.shot .bar span { margin-left: 18px; font: 500 14px Inter; color: #7f9a8a; letter-spacing: .04em; }
+.shot img { width: 100%; display: block; }
+.chip { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 14px 24px; border-radius: 999px; background: rgba(6, 22, 15, .86); border: 1px solid rgba(246,196,106,.5); font: 600 26px Inter; color: #fff; backdrop-filter: blur(6px); white-space: nowrap; }
+.chip b { color: #f6c46a; font-weight: 700; }
+.pill { display: inline-block; padding: 8px 22px; border-radius: 999px; font: 800 26px Sora; color: #fff; }
+.num { font: 800 180px/0.95 Sora; letter-spacing: -.04em; color: #fff; }
+.rule { height: 3px; background: linear-gradient(90deg, #f6c46a, transparent); }
+#grain { position: absolute; inset: 0; mix-blend-mode: overlay; opacity: .16; pointer-events: none; }
+#vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.62) 100%); }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+#fade { position: absolute; inset: 0; background: #000; opacity: 1; pointer-events: none; }
+#hud { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+#hud .tl { position: absolute; left: 64px; top: 52px; font: 600 15px Inter; letter-spacing: .3em; color: rgba(207,226,214,.7); }
+#hud .br { position: absolute; right: 64px; bottom: 48px; font: 600 15px Inter; letter-spacing: .3em; color: rgba(207,226,214,.7); }
+#hud .bl { position: absolute; left: 64px; bottom: 48px; display: flex; gap: 10px; align-items: center; }
+#hud .bl i { width: 34px; height: 3px; background: rgba(255,255,255,.18); display: block; border-radius: 2px; }
+#hud .bl i.on { background: #f6c46a; }
+.cell { position: absolute; width: 132px; height: 92px; border-radius: 12px; display: grid; place-items: center; font: 800 44px Sora; }
+.bars .row { position: absolute; left: 0; height: 40px; display: flex; align-items: center; gap: 18px; }
+.bars .lab { width: 330px; text-align: right; font: 500 22px Inter; color: #cfe2d6; }
+.bars .bar { height: 30px; border-radius: 6px; }
+.bars .v { font: 700 22px Inter; color: #fff; }
+.node { position: absolute; width: 170px; height: 64px; border-radius: 16px; display: grid; place-items: center; font: 800 30px Sora; color: #fff; border: 2px solid rgba(255,255,255,.2); }
+.orbit { position: absolute; border: 2px dashed rgba(143, 208, 255, .45); border-radius: 50%; }
+</style></head>
+<body><div id="stage">
+<div id="bg" class="layer"></div><div id="glow" class="layer"></div>
+<canvas id="stars" class="layer" width="1920" height="1080"></canvas>
+<canvas id="three" width="1920" height="1080"></canvas>
+
+<!-- S1: three questions -->
+<div class="scene" id="s1">
+  <div class="k" id="s1k" style="position:absolute;left:0;right:0;top:300px;text-align:center">Gujarat Forest Department · Sabarkantha Forest Division</div>
+  <div class="h3" id="s1a" style="position:absolute;left:0;right:0;top:370px;text-align:center;color:#cfe2d6">Every year, every range faces three questions</div>
+  <div class="h1" id="s1b" style="position:absolute;left:0;right:0;top:500px;text-align:center">Which land?</div>
+  <div class="h1" id="s1c" style="position:absolute;left:0;right:0;top:500px;text-align:center" class="mint">What treatment?</div>
+  <div class="h1" id="s1d" style="position:absolute;left:0;right:0;top:500px;text-align:center">In what order?</div>
+</div>
+<!-- S2: sub-division -->
+<div class="scene" id="s2">
+  <div class="card" id="s2map" style="left:1180px;top:90px;width:430px;height:900px;background:#eef1ec"><img src="a/mo_M3.jpg"></div>
+  <div style="position:absolute;left:150px;top:230px;width:900px">
+    <div class="k" id="s2k">Sub-division 2 · Sabarkantha</div>
+    <div class="h2" id="s2t" style="margin-top:26px">38,689 hectares of forest.</div><div class="h2" id="s2t2">Four ranges.</div>
+    <div id="s2r" style="margin-top:56px;display:grid;gap:22px"></div>
+  </div>
+</div>
+<!-- S3: FRPIM title over 3D -->
+<div class="scene" id="s3">
+  <div id="s3t" style="position:absolute;left:0;right:0;top:340px;text-align:center">
+    <div class="k">Introducing</div>
+    <div style="font:800 220px/1 Sora;letter-spacing:-.04em;margin-top:18px">FRPIM</div>
+    <div class="lead" style="margin-top:18px;font-size:34px">Forest Restoration Priority &amp; Intervention Model</div>
+  </div>
+  <div id="s3c" style="position:absolute;left:110px;bottom:150px"></div>
+</div>
+<!-- S4: layer montage -->
+<div class="scene" id="s4">
+  <div class="k" id="s4k" style="position:absolute;left:110px;top:110px">What the satellites see</div>
+  <div class="h2" id="s4t" style="position:absolute;left:110px;top:150px;font-size:60px">Twenty-two indicators</div><div class="h3" id="s4t2" style="position:absolute;left:110px;top:230px;white-space:nowrap;color:#cfe2d6">for every 10 ha block</div>
+  <div id="s4cards"></div>
+  <div id="s4lab" style="position:absolute;left:110px;top:560px;width:640px"></div>
+</div>
+<!-- S5: need vs feasibility -->
+<div class="scene" id="s5">
+  <div class="card" id="s5a" style="left:180px;top:150px;width:360px;height:780px"><img src="a/mo_M1.jpg"></div>
+  <div class="card" id="s5b" style="left:1380px;top:150px;width:360px;height:780px"><img src="a/mo_M2.jpg"></div>
+  <div id="s5l" style="position:absolute;left:600px;top:250px;width:720px;text-align:center">
+    <div class="k" style="color:#ff8a96">Restoration need</div>
+    <div class="h2" style="margin-top:14px">How degraded is it?</div>
+    <div class="h3" style="margin-top:20px;font-family:Cambria,serif;color:#ffd1d6">RNI = Σ wᵢ · Nᵢ</div>
+  </div>
+  <div id="s5r" style="position:absolute;left:600px;top:580px;width:720px;text-align:center">
+    <div class="k" style="color:#8fc8ff">Restoration feasibility</div>
+    <div class="h2" style="margin-top:14px">Can it succeed?</div>
+    <div class="h3" style="margin-top:20px;font-family:Cambria,serif;color:#cfe6ff">RFI = M<sup>0.325</sup> · S<sup>0.325</sup> · (0.55 + 0.45 TR)</div>
+  </div>
+</div>
+<!-- S6: matrix -> Map 3 -->
+<div class="scene" id="s6">
+  <div class="k" id="s6k" style="position:absolute;left:150px;top:120px">Need × feasibility</div>
+  <div class="h2" id="s6t" style="position:absolute;left:150px;top:170px">decides the order of work</div>
+  <div id="s6m" style="position:absolute;left:150px;top:330px;width:720px;height:520px"></div>
+  <div class="card" id="s6map" style="left:1220px;top:90px;width:430px;height:900px;background:#eef1ec"><img src="a/mo_M3.jpg"></div>
+  <div id="s6p" style="position:absolute;left:150px;top:880px;display:flex;gap:12px"></div>
+</div>
+<!-- S7: numbers -->
+<div class="scene" id="s7">
+  <div id="s7a" style="position:absolute;left:150px;top:250px">
+    <div class="num"><span id="s7n">0</span><span style="font-size:90px;color:#f6c46a"> ha</span></div>
+    <div class="h3" style="margin-top:24px;color:#cfe2d6">first-priority land, Phase 1–2</div>
+  </div>
+  <div id="s7b" style="position:absolute;left:150px;top:640px;display:flex;gap:90px">
+    <div><div style="font:800 96px Sora"><span id="s7r">0</span>%</div><div class="lead" style="font-size:26px">of priorities hold in 500 test runs</div></div>
+    <div><div style="font:800 96px Sora"><span id="s7p">0</span></div><div class="lead" style="font-size:26px">ha of plantable land, ranked</div></div>
+  </div>
+</div>
+<!-- S8: ranges -->
+<div class="scene" id="s8">
+  <div class="k" id="s8k" style="position:absolute;left:0;right:0;top:80px;text-align:center">Range by range</div>
+  <div id="s8cards"></div>
+</div>
+<!-- S9: atlas -->
+<div class="scene" id="s9">
+  <div id="s9t" style="position:absolute;left:0;right:0;top:110px;text-align:center">
+    <div class="k">Output one</div>
+    <div class="h2" style="margin-top:16px">Van Punarjeevan Restoration Atlas</div>
+  </div>
+  <div id="s9c"></div>
+  <div id="s9s" class="lead" style="position:absolute;left:0;right:0;bottom:110px;text-align:center;font-size:32px">74 A3 pages · 47 layers · every map behind every decision</div>
+  <div class="card" id="s9f" style="left:560px;top:80px;width:800px;height:920px;opacity:0"><img id="s9fi" src="a/map1.jpg"></div>
+</div>
+<!-- S10: VanDrishti -->
+<div class="scene" id="s10">
+  <div id="s10logo" style="position:absolute;left:0;right:0;top:250px;text-align:center">
+    <div style="width:260px;height:260px;margin:0 auto;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px #f6c46a, 0 30px 80px rgba(0,0,0,.6)"><img src="a/logo.png" style="width:220px"></div>
+    <div style="font:800 120px/1 Sora;margin-top:40px;letter-spacing:-.03em">VanDrishti</div>
+    <div class="lead" style="margin-top:14px;font-size:34px">Maps into every decision</div>
+  </div>
+  <div id="s10shots"></div>
+  <div id="s10chip" class="chip" style="left:50%;top:44px;translate:-50% 0"></div>
+  <div id="s10flow" style="position:absolute;left:0;right:0;bottom:70px;height:70px"></div>
+</div>
+<!-- S11: validation + right land -->
+<div class="scene" id="s11">
+  <div id="s11a" style="position:absolute;left:130px;top:150px;width:1660px">
+    <div class="k">Tested on real 2027-28 sites · RDF Khedbrahma</div>
+    <div class="bars" id="s11bars" style="position:relative;margin-top:50px;height:420px"></div>
+  </div>
+  <div id="s11n" style="position:absolute;left:1240px;top:300px;text-align:left">
+    <div class="num" style="font-size:220px"><span id="s11v">0</span><span style="font-size:110px;color:#f6c46a">%</span></div>
+    <div class="h3" style="color:#cfe2d6">of site area in Phase 1–2</div>
+    <div style="margin-top:26px;display:flex;gap:14px"><span class="pill" style="background:#2bb673">7 Green</span><span class="pill" style="background:#e0a21b">1 Amber</span><span class="pill" style="background:#3a4a41">0 Red</span></div>
+  </div>
+  <div id="s11w" style="position:absolute;left:150px;top:250px"></div>
+</div>
+<!-- S12: outro -->
+<div class="scene" id="s12">
+  <div class="orbit" id="s12o1" style="left:660px;top:140px;width:600px;height:600px"></div>
+  <div id="s12logo" style="position:absolute;left:810px;top:290px;width:300px;height:300px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px #f6c46a, 0 40px 100px rgba(0,0,0,.7)"><img src="a/logo.png" style="width:255px"></div>
+  <div id="s12t" style="position:absolute;left:0;right:0;top:790px;text-align:center">
+    <div style="font:800 88px/1 Sora;letter-spacing:-.03em">VanDrishti</div>
+    <div class="lead" style="margin-top:14px">Forest Restoration Decision Support · Sabarkantha Forest Division</div>
+  </div>
+  <div id="s12c" style="position:absolute;left:0;right:0;top:820px;text-align:center">
+    <div class="k" style="font-size:18px">Gujarat Forest Department · Sabarkantha Forest Division · Sub-division 2</div>
+    <div class="lead" style="margin-top:22px;font-size:26px">Concept, model and development: Kathan H. Patel, ACF (Trainee), CASFOS Coimbatore</div>
+  </div>
+</div>
+
+<div id="hud"><div class="tl">VANDRISHTI · FRPIM v2.2</div><div class="br" id="hudr">SUB-DIVISION 2 · SABARKANTHA</div><div class="bl" id="hudb"></div></div>
+<canvas id="grain" width="960" height="540"></canvas>
+<div id="vig"></div><div id="flash"></div><div id="fade"></div>
+</div>
+<script src="a/three.min.js"></script>
+<script src="a/field.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const eOut = (t) => 1 - Math.pow(1 - clamp(t), 3);
+const eIn = (t) => Math.pow(clamp(t), 3);
+const eIO = (t) => { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+const eExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(t)));
+const eBack = (t) => { t = clamp(t); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const win = (t, a, b, fi = .5, fo = .5) => (t < a || t > b ? 0 : Math.min(1, (t - a) / fi, (b - t) / fo));
+const P = (t, a, d) => clamp((t - a) / d);
+function setO(el, o) { el.style.opacity = o.toFixed(3); }
+function tf(el, s) { el.style.transform = s; }
+
+// ---------- letter reveal
+function split(el) { if (el._ch) return el._ch; const txt = el.textContent; el.textContent = ''; el._ch = [...txt].map((c) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; el.append(s); return s; }); return el._ch; }
+function reveal(el, p, mode = 'up') {
+  const ch = split(el), n = ch.length;
+  ch.forEach((s, i) => { const l = clamp(p * (n + 8) / 8 - i / 8 * 1.0 - i * 0.0); const q = clamp((p * (n + 10) - i) / 10);
+    const e = eOut(q); s.style.opacity = e.toFixed(3); s.style.transform = mode === 'up' ? `translateY(${(1 - e) * 40}px)` : `scale(${1.6 - .6 * e})`; s.style.filter = q < 1 ? `blur(${(1 - e) * 10}px)` : 'none'; });
+}
+
+// ---------- stars / particles
+const sc = $('stars').getContext('2d');
+const STARS = Array.from({ length: 260 }, (_, i) => { const r = (n) => { const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return x - Math.floor(x); }; return { x: r(1) * 1920, y: r(2) * 1080, z: .2 + r(3), s: r(4) }; });
+function stars(t, alpha) {
+  sc.clearRect(0, 0, 1920, 1080); if (alpha <= 0) return;
+  for (const s of STARS) { const y = (s.y - t * 14 * s.z + 1080 * 4) % 1080; const tw = .5 + .5 * Math.sin(t * 2 + s.s * 20);
+    sc.fillStyle = `rgba(200,240,215,${(alpha * s.z * .55 * tw).toFixed(3)})`; sc.beginPath(); sc.arc(s.x, y, 1.1 + s.z * 1.4, 0, 7); sc.fill(); }
+}
+// ---------- grain
+const gc = $('grain').getContext('2d'); const GR = [];
+for (let k = 0; k < 6; k++) { const im = gc.createImageData(960, 540); let seed = k * 9973 + 1;
+  for (let i = 0; i < im.data.length; i += 4) { seed = (seed * 16807) % 2147483647; const v = seed % 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } GR.push(im); }
+
+// ---------- 3D field
+const r3 = new THREE.WebGLRenderer({ canvas: $('three'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+r3.setPixelRatio(1); r3.setSize(1920, 1080, false);
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x03120b, 130, 330);
+const cam = new THREE.PerspectiveCamera(32, 1920 / 1080, 0.5, 2000);
+scene.add(new THREE.HemisphereLight(0xe4f5ea, 0x0c0703, 1.05));
+const sun = new THREE.DirectionalLight(0xfff0d2, 1.8); sun.position.set(-80, 150, 90); scene.add(sun);
+const rim = new THREE.DirectionalLight(0x7cc6ff, .5); rim.position.set(90, 50, -80); scene.add(rim);
+const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);
+const F = window.FIELD, N = F.length;
+let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; F.forEach((b) => { x0 = Math.min(x0, b[0]); x1 = Math.max(x1, b[0]); y0 = Math.min(y0, b[1]); y1 = Math.max(y1, b[1]); });
+const lon0 = (x0 + x1) / 2, lat0 = (y0 + y1) / 2, kx = Math.cos(lat0 * Math.PI / 180), span = Math.max((x1 - x0) * kx * 111320, (y1 - y0) * 110540), sc3 = 100 / span, CELL = 316.23 * sc3;
+const PCOL = { 1: 0xd7263d, 2: 0xf46036, 3: 0xfbb13c, 4: 0xffe066, 5: 0xfff6c2, 6: 0x2bb673, 7: 0x5d6b63 };
+const HV = { 1: 1, 2: .78, 3: .56, 4: .38, 5: .24, 6: .3, 7: .02 };
+const geo = new THREE.BoxGeometry(1, 1, 1); geo.translate(0, 0, .5);
+const mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: .55, metalness: .08 }), N); root.add(mesh);
+const PX = new Float32Array(N), PY = new Float32Array(N), SD = new Float32Array(N), DL = new Float32Array(N);
+const dummy = new THREE.Object3D(), col = new THREE.Color();
+F.forEach((b, i) => { PX[i] = (b[0] - lon0) * kx * 111320 * sc3; PY[i] = (b[1] - lat0) * 110540 * sc3; SD[i] = CELL * .9 * Math.min(1, Math.sqrt(Math.max(b[2], .5) / 10));
+  DL[i] = (Math.hypot(PX[i], PY[i]) / 60) + ((i * 7919) % 100) / 400; col.setHex(PCOL[b[3]]); mesh.setColorAt(i, col); });
+function field(grow, hs) {
+  for (let i = 0; i < N; i++) { const g = clamp(grow * 1.6 - DL[i] * .6); const e = eBack(g) ; const h = Math.max(.02, HV[F[i][3]] * 9 * hs * e);
+    dummy.position.set(PX[i], PY[i], 0); dummy.scale.set(SD[i], SD[i], h); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix); }
+  mesh.instanceMatrix.needsUpdate = true;
+}
+function camAt(az, el, dist, tx = 0, ty = 0) { const t = new THREE.Vector3(tx, 0, -ty); cam.position.set(t.x + Math.sin(az) * Math.cos(el) * dist, Math.sin(el) * dist, t.z + Math.cos(az) * Math.cos(el) * dist); cam.lookAt(t); }
+let lastGrow = -1;
+function three(t, o, grow, az, el, dist, tx, ty, hs = 1) {
+  $('three').style.opacity = o.toFixed(3); if (o <= 0) return;
+  field(grow, hs); camAt(az, el, dist, tx, ty); r3.render(scene, cam);
+}
+
+// ---------- build dynamic DOM
+const RANGES = [['Poshina', '#f6c46a', '4,406'], ['RDF Poshina', '#7cc6ff', '2,421'], ['RDF Khedbrahma', '#9be3b6', '4,164'], ['Vadali', '#c3a6ff', '926']];
+RANGES.forEach((r) => { const d = document.createElement('div'); d.style.cssText = 'display:flex;align-items:baseline;gap:22px;font:700 46px Sora';
+  d.innerHTML = `<span style="width:22px;height:22px;border-radius:5px;background:${r[1]};display:inline-block"></span><span>${r[0]}</span>`; $('s2r').append(d); });
+const S3C = [['5,089', 'blocks of 10 hectares'], ['22', 'satellite indicators'], ['25', 'years of satellite record'], ['0', 'cost: open data, Google Earth Engine']];
+S3C.forEach((c) => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;bottom:0;white-space:nowrap';
+  d.innerHTML = `<div style="font:800 130px/1 Sora;color:#fff">${c[0]}</div><div class="lead" style="font-size:32px;margin-top:8px">${c[1]}</div>`; $('s3c').append(d); });
+const LAY = [['L_A1.jpg', 'Canopy cover', 'Meta canopy height · 1 m'], ['L_B1.jpg', 'Bare soil', 'Sentinel-2 · 10 m'], ['L_B3.jpg', 'Greenness trend since 2000', 'Landsat 5-9 · CHIRPS rain'],
+  ['L_C1.jpg', 'Wetness', 'Hydrography90m'], ['L_D1.jpg', 'Slope', 'FABDEM · 30 m'], ['L_B7.jpg', 'Fire 2015-2025', 'VIIRS · MODIS']];
+LAY.forEach((l) => { const c = document.createElement('div'); c.className = 'card'; c.innerHTML = `<img src="a/${l[0]}">`; c.style.cssText += ';width:380px;height:815px;opacity:0'; $('s4cards').append(c);
+  const t = document.createElement('div'); t.style.cssText = 'position:absolute;left:0;top:0;opacity:0;white-space:nowrap'; t.innerHTML = `<div class="h2">${l[1]}</div><div class="lead" style="margin-top:12px;color:#f6c46a">${l[2]}</div>`; $('s4lab').append(t); });
+const MX = [[5, 5, 5, 5, 4], [5, 4, 4, 4, 3], [4, 3, 3, 3, 2], [3, 2, 2, 2, 1], [2, 2, 1, 1, 1]], PC = { 1: '#d7263d', 2: '#f46036', 3: '#fbb13c', 4: '#ffe066', 5: '#fff6c2' };
+const CELLS = [];
+for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { const d = document.createElement('div'); d.className = 'cell'; const v = MX[4 - i][j];
+  d.textContent = v; d.style.cssText += `;left:${j * 144}px;top:${i * 104}px;background:${PC[v]};color:${v <= 2 ? '#fff' : '#2a1a00'};opacity:0`; $('s6m').append(d); CELLS.push({ d, i, j }); }
+[1, 2, 3, 4, 5].forEach((k) => { const d = document.createElement('span'); d.className = 'pill'; d.style.cssText = `background:${PC[k]};color:${k <= 2 ? '#fff' : '#2a1a00'};font-size:22px`; d.textContent = 'Phase ' + k; $('s6p').append(d); });
+const RC = [['r_pos_p.jpg', 'Poshina', '4,406 ha'], ['r_rpo_p.jpg', 'RDF Poshina', '2,421 ha'], ['r_rkb_p.jpg', 'RDF Khedbrahma', '4,164 ha'], ['r_vad_p.jpg', 'Vadali', '926 ha']];
+RC.forEach((r, i) => { const w = document.createElement('div'); w.style.cssText = `position:absolute;left:${150 + i * 420}px;top:190px;width:360px;opacity:0`;
+  w.innerHTML = `<div class="card" style="position:relative;width:360px;height:700px"><img src="a/${r[0]}"></div><div style="font:700 36px Sora;margin-top:24px">${r[1]}</div><div class="lead" style="font-size:24px;margin-top:4px"><span style="color:#f6c46a;font-weight:700">${r[2]}</span> in Phase 1–2</div>`; $('s8cards').append(w); });
+for (let k = 1; k <= 4; k++) { const c = document.createElement('div'); c.className = 'card'; c.style.cssText += `;width:330px;height:466px;background:#000;opacity:0`; c.innerHTML = `<img src="a/atlas${k}.png" style="object-fit:cover">`; $('s9c').append(c); }
+const SHOTS = [['01_login.jpg', 'Sign in · the range in 3D', 'RFO', 94.8], ['05_new_check.jpg', 'RFO uploads a real KML · <b>Digthali Ha. 20</b>', 'RFO', 96.3], ['07_panel.jpg', 'FRPIM check: <b>GREEN</b> · 96 % in Phase 1–2', 'RFO', 98.3],
+  ['10_acf_command.jpg', 'ACF · four ranges, one view', 'ACF', 99.6], ['14_dcf_decision.jpg', 'DCF decides with all the evidence', 'DCF', 102.6], ['16_file_movement.jpg', 'Approved · <b>every step on record</b>', 'DCF', 104.4]];
+SHOTS.forEach((s) => { const d = document.createElement('div'); d.className = 'shot'; d.style.cssText += ';left:320px;top:140px;width:1280px;opacity:0'; d.innerHTML = `<div class="bar"><i></i><i></i><i></i><span>VANDRISHTI · SUB-DIVISION 2</span></div><img src="a/${s[0]}">`; $('s10shots').append(d); });
+const FLOW = [['RFO', '#2f9a66'], ['ACF', '#3f7fd6'], ['DCF', '#d2861a']];
+FLOW.forEach((f, i) => { const d = document.createElement('div'); d.className = 'node'; d.style.left = (700 + i * 260) + 'px'; d.style.top = '0px'; d.textContent = f[0]; d.dataset.c = f[1]; $('s10flow').append(d);
+  if (i < 2) { const a = document.createElement('div'); a.style.cssText = `position:absolute;left:${880 + i * 260}px;top:30px;width:70px;height:3px;background:rgba(255,255,255,.35)`; $('s10flow').append(a); } });
+const SITES = [['Bavalkathiya Ha. 20', 83.8], ['Bharmiya Ha. 25', 99.1], ['Bodiyan Talav Ha. 30', 57.2], ['Dharoi Ha. 15', 40.9], ['Dharoi Ha. 30', 97.7], ['Digthali Ha. 20', 96.0], ['Digthali Ha. 05', 98.8], ['Ambaigadha Ha. 8', 95.4]];
+SITES.forEach((s, i) => { const r = document.createElement('div'); r.className = 'row'; r.style.top = (i * 52) + 'px';
+  r.innerHTML = `<div class="lab">${s[0]}</div><div class="bar" style="width:0;background:${s[1] >= 50 ? '#2bb673' : '#e0a21b'}"></div><div class="v">${s[1].toFixed(1)} %</div>`; $('s11bars').append(r); });
+[['Right land.', '#ffffff', 114.0], ['Right treatment.', '#9be3b6', 117.5], ['Right order.', '#f6c46a', 118.8]].forEach((w, i) => { const d = document.createElement('div'); d.style.cssText = `font:800 150px/1.12 Sora;letter-spacing:-.03em;color:${w[1]};opacity:0`; d.textContent = w[0]; d.dataset.t = w[2]; $('s11w').append(d); });
+for (let i = 0; i < 8; i++) { const d = document.createElement('i'); $('hudb').append(d); }
+
+// ---------- timeline
+const T_END = 133.8;
+window.renderFrame = function (t, frame) {
+  // global fades
+  setO($('fade'), Math.max(1 - P(t, 0, 1.6), P(t, 131.6, 2.2)));
+  $('glow').style.setProperty('--gx', (60 + 15 * Math.sin(t * .13)) + '%'); $('glow').style.setProperty('--gy', (40 + 10 * Math.cos(t * .11)) + '%');
+  stars(t, Math.max(win(t, 0, 21.4, 1, .4), win(t, 61.5, 81.2, 1.5, .4) * .6, win(t, 121.3, 134, 1, 1)));
+  // flashes on drops
+  setO($('flash'), Math.max(win(t, 21.05, 21.6, .15, .45) * .9, win(t, 81.05, 81.6, .15, .45) * .85, win(t, 92.3, 92.75, .1, .35) * .5, win(t, 121.4, 121.8, .1, .3) * .35));
+  // HUD
+  const hudO = Math.max(win(t, 21.4, 121.2, 1, .6)); setO($('hud'), hudO * .9);
+  const chap = t < 33 ? 0 : t < 45.5 ? 1 : t < 53 ? 2 : t < 61.7 ? 3 : t < 81.2 ? 4 : t < 92.4 ? 5 : t < 108 ? 6 : 7;
+  [...$('hudb').children].forEach((d, i) => d.className = i <= chap ? 'on' : '');
+
+  // ---- 3D field states
+  let o3 = 0;
+  if (t >= 21 && t < 33.3) { const k = P(t, 21.2, 4.5); o3 = win(t, 21, 33.3, .3, .5);
+    three(t, o3, k, -0.4 + (t - 21) * .035, lerp(1.45, .62, eIO(P(t, 21.2, 5))), lerp(150, 118, eIO(P(t, 21.2, 9))), 0, 0); }
+  else if (t >= 61.5 && t < 81.4) { o3 = win(t, 61.5, 81.4, 1.2, .5) * .35; three(t, o3, 1, .8 + (t - 61.5) * .02, .55, 132, 0, 0); }
+  else if (t >= 108 && t < 121.6) { o3 = win(t, 108, 121.6, .4, .3) * .45; three(t, o3, 1, 2.2 + (t - 108) * .06, .5, 110, 0, 0); }
+  else if (t >= 121.3) { o3 = win(t, 121.3, 134, .8, 1.5) * .3; three(t, o3, 1, 3.4 + (t - 121.3) * .03, .9, 190, 0, 0); }
+  else three(t, 0);
+
+  // ---- S1 0-11.4
+  { const o = win(t, 1.4, 11.4, .6, .6); setO($('s1'), o);
+    if (o > 0) { setO($('s1k'), eOut(P(t, 1.8, 1))); tf($('s1k'), `translateY(${(1 - eOut(P(t, 1.8, 1))) * 20}px)`); reveal($('s1a'), P(t, 4.2, 1.6));
+      const q = [['s1b', 6.6, 7.8], ['s1c', 7.8, 9.0], ['s1d', 9.0, 11.4]];
+      q.forEach(([id, a, b]) => { const el = $(id); const oo = win(t, a, b, .12, .25); setO(el, oo); el.style.color = id === 's1c' ? '#9be3b6' : id === 's1d' ? '#f6c46a' : '#fff';
+        tf(el, `scale(${lerp(1.25, 1, eExpo(P(t, a, .6))) + (t - a) * .015}) translateY(${(t - a) * -4}px)`); el.style.filter = `blur(${(1 - eExpo(P(t, a, .35))) * 12}px)`; }); } }
+  // ---- S2 11.4-21.2
+  { const o = win(t, 11.2, 21.2, .5, .25); setO($('s2'), o);
+    if (o > 0) { const m = $('s2map'); setO(m, eOut(P(t, 11.4, 1.2))); tf(m, `translateX(${(1 - eOut(P(t, 11.4, 1.4))) * 120}px) scale(${1 + (t - 11.4) * .006 + eIn(P(t, 20.2, 1)) * .5}) rotate(${(1 - eOut(P(t, 11.4, 1.4))) * 4}deg)`);
+      m.style.filter = `saturate(${lerp(.15, 1, eIO(P(t, 12.5, 6)))})`;
+      setO($('s2k'), eOut(P(t, 11.4, .8))); reveal($('s2t'), P(t, 11.8, 1.5)); reveal($('s2t2'), P(t, 12.8, 1.0));
+      [...$('s2r').children].forEach((d, i) => { const a = [13.8, 15.0, 16.2, 18.6][i] - 0.15; const e = eExpo(P(t, a, .5)); setO(d, e); tf(d, `translateX(${(1 - e) * -60}px)`); });
+      tf($('s2').firstElementChild.nextElementSibling, `translateX(${-eIn(P(t, 20.4, .8)) * 200}px)`); setO($('s2').firstElementChild.nextElementSibling, 1 - eIn(P(t, 20.4, .8))); } }
+  // ---- S3 21.2-33
+  { const o = win(t, 21.2, 33.1, .05, .4); setO($('s3'), o);
+    if (o > 0) { const tt = $('s3t'); const e = win(t, 21.2, 23.4, .05, .6); setO(tt, e); tf(tt, `scale(${lerp(1.35, 1, eExpo(P(t, 21.2, .7))) + (t - 21.2) * .02})`); tt.style.filter = `blur(${(1 - eExpo(P(t, 21.2, .4))) * 18}px)`;
+      const ts = [23.4, 26.3, 28.7, 31.1]; [...$('s3c').children].forEach((d, i) => { const a = ts[i], b = i < 3 ? ts[i + 1] : 33.1; const oo = win(t, a, b - .05, .2, .3); setO(d, oo);
+        tf(d, `translateY(${(1 - eExpo(P(t, a, .6))) * 60}px)`); d.style.filter = `blur(${(1 - eExpo(P(t, a, .4))) * 10}px)`; }); } }
+  // ---- S4 33-45.5
+  { const o = win(t, 33.0, 45.5, .4, .4); setO($('s4'), o);
+    if (o > 0) { setO($('s4k'), eOut(P(t, 33.0, .8))); reveal($('s4t'), P(t, 33.1, 1.0)); reveal($('s4t2'), P(t, 33.6, 1.0));
+      const hits = [33.4, 34.8, 37.2, 39.6, 42.5, 44.4]; let cur = 0; hits.forEach((h, i) => { if (t >= h) cur = i; });
+      [...$('s4cards').children].forEach((c, i) => { const appear = eExpo(P(t, hits[i], .7)); const rel = i - cur - (t >= hits[cur] ? 0 : 0);
+        const x = 1010 + (i - cur) * 300 + (i < cur ? -40 : 0), sc = i === cur ? 1 : .62, op = i < cur ? Math.max(0, .5 - (cur - i) * .2) : i === cur ? appear : i === cur + 1 ? .35 * eOut(P(t, hits[i] - 2, 1)) : 0;
+        const e = eExpo(P(t, hits[Math.max(0, Math.min(cur, i))], .7));
+        c.style.left = x + 'px'; c.style.top = (130 + (1 - sc) * 400) + 'px'; tf(c, `scale(${sc}) rotateY(${(i - cur) * -8}deg)`); setO(c, op); c.style.zIndex = String(10 - Math.abs(i - cur)); });
+      [...$('s4lab').children].forEach((d, i) => { const oo = i === cur ? eExpo(P(t, hits[i], .5)) : 0; setO(d, oo); tf(d, `translateY(${(1 - oo) * 30}px)`); }); } }
+  // ---- S5 45.5-53
+  { const o = win(t, 45.4, 53.0, .3, .35); setO($('s5'), o);
+    if (o > 0) { const a = eExpo(P(t, 45.5, .8)), b = eExpo(P(t, 48.3, .8));
+      setO($('s5a'), a); tf($('s5a'), `translateX(${(1 - a) * -200}px) scale(${1 + (t - 45.5) * .008})`); $('s5a').style.boxShadow = `0 0 120px rgba(215,38,61,${.45 * a}), 0 40px 90px rgba(0,0,0,.6)`;
+      setO($('s5b'), b); tf($('s5b'), `translateX(${(1 - b) * 200}px) scale(${1 + (t - 48.3) * .008})`); $('s5b').style.boxShadow = `0 0 120px rgba(31,120,200,${.45 * b}), 0 40px 90px rgba(0,0,0,.6)`;
+      setO($('s5l'), eOut(P(t, 46.0, .8))); tf($('s5l'), `translateY(${(1 - eOut(P(t, 46.0, .8))) * 30}px)`);
+      setO($('s5r'), eOut(P(t, 48.8, .8))); tf($('s5r'), `translateY(${(1 - eOut(P(t, 48.8, .8))) * 30}px)`); } }
+  // ---- S6 53-61.7
+  { const o = win(t, 52.9, 61.7, .3, .4); setO($('s6'), o);
+    if (o > 0) { setO($('s6k'), eOut(P(t, 53, .6))); reveal($('s6t'), P(t, 53.1, 1.0));
+      CELLS.forEach((c, k) => { const order = (4 - c.i) + c.j; const a = 53.6 + order * .42 + (k % 5) * .03; const e = eBack(P(t, a, .5)); setO(c.d, clamp(P(t, a, .25))); tf(c.d, `scale(${.4 + .6 * e})`); });
+      const mp = eExpo(P(t, 57.0, 1.0)); setO($('s6map'), mp); tf($('s6map'), `translateY(${(1 - mp) * 80}px) scale(${.96 + mp * .04 + (t - 57) * .006})`);
+      $('s6map').style.boxShadow = `0 0 140px rgba(246,96,54,${.35 * mp}), 0 40px 90px rgba(0,0,0,.6)`;
+      [...$('s6p').children].forEach((d, i) => { const e = eExpo(P(t, 58.8 + i * .15, .4)); setO(d, e); tf(d, `translateY(${(1 - e) * 20}px)`); }); } }
+  // ---- S7 61.7-71.4
+  { const o = win(t, 61.7, 71.4, 1.0, .5); setO($('s7'), o);
+    if (o > 0) { const c = eIO(P(t, 62.2, 2.6)); $('s7n').textContent = Math.round(11917 * c).toLocaleString('en-IN'); setO($('s7a'), eOut(P(t, 62, 1))); tf($('s7a'), `translateY(${(1 - eOut(P(t, 62, 1.2))) * 40}px)`);
+      setO($('s7b'), eOut(P(t, 66.6, 1))); $('s7r').textContent = Math.round(87 * eIO(P(t, 66.6, 1.8))); $('s7p').textContent = Math.round(27931 * eIO(P(t, 68.9, 1.8))).toLocaleString('en-IN');
+      tf($('s7b'), `translateY(${(1 - eOut(P(t, 66.6, 1))) * 30}px)`); } }
+  // ---- S8 71.4-81.2
+  { const o = win(t, 71.2, 81.2, .4, .25); setO($('s8'), o);
+    if (o > 0) { setO($('s8k'), eOut(P(t, 71.3, .6)));
+      const hs = [71.4, 73.8, 76.2, 78.6]; [...$('s8cards').children].forEach((d, i) => { const e = eExpo(P(t, hs[i], .8)); setO(d, e); tf(d, `translateY(${(1 - e) * 90}px) scale(${1 + Math.max(0, t - hs[i]) * .004})`); });
+      $('s8').style.transform = `scale(${1 + eIn(P(t, 80.2, 1)) * .25})`; $('s8').style.filter = `blur(${eIn(P(t, 80.5, .7)) * 12}px)`; } }
+  // ---- S9 81.2-92.4
+  { const o = win(t, 81.2, 92.4, .05, .25); setO($('s9'), o);
+    if (o > 0) { const tt = $('s9t'); setO(tt, eExpo(P(t, 81.2, .5)) * (1 - P(t, 90.9, .3))); tf(tt, `scale(${lerp(1.3, 1, eExpo(P(t, 81.2, .7)))})`);
+      const hs = [83.4, 85.2, 86.3, 87.6]; [...$('s9c').children].forEach((c, i) => { const e = eExpo(P(t, hs[i], .8)); setO(c, e * (1 - P(t, 90.9, .3)));
+        c.style.left = (215 + i * 390) + 'px'; c.style.top = '300px'; tf(c, `translateZ(0) scale(${lerp(2.2, 1, e)}) rotate(${(1 - e) * (i % 2 ? 8 : -8)}deg)`); });
+      setO($('s9s'), eOut(P(t, 88.7, .7)) * (1 - P(t, 90.9, .3)));
+      const fl = ['map1.jpg', 'map2.jpg', 'map3.jpg', 'range_rkb.jpg']; const fi = Math.floor(clamp((t - 91.1) / .33, 0, 3.99));
+      const fo = win(t, 91.05, 92.4, .1, .15); setO($('s9f'), fo); if (fo > 0) { if (!$('s9fi').src.endsWith(fl[fi])) $('s9fi').src = 'a/' + fl[fi]; tf($('s9f'), `scale(${1 + (t - 91.1) * .05})`); } } }
+  // ---- S10 92.4-108
+  { const o = win(t, 92.35, 108.0, .05, .4); setO($('s10'), o);
+    if (o > 0) { const lg = $('s10logo'); const lo = win(t, 92.35, 94.8, .05, .3); setO(lg, lo); tf(lg, `scale(${lerp(1.4, 1, eExpo(P(t, 92.4, .6))) - (t - 92.4) * .01})`);
+      let cur = -1; SHOTS.forEach((s, i) => { if (t >= s[3]) cur = i; });
+      [...$('s10shots').children].forEach((d, i) => { const a = SHOTS[i][3], b = i < 5 ? SHOTS[i + 1][3] : 108; const op = win(t, a, b + .25, .3, .3); setO(d, op);
+        const e = eExpo(P(t, a, .8)); tf(d, `translateY(${(1 - e) * 60}px) scale(${.92 + e * .08 + (t - a) * .006})`); d.style.zIndex = String(i); });
+      const ch = $('s10chip'); if (cur >= 0) { ch.innerHTML = SHOTS[cur][1]; const e = eExpo(P(t, SHOTS[cur][3] + .15, .5)); setO(ch, e * win(t, 94.8, 108, .2, .3)); tf(ch, `translateX(${(1 - e) * -40}px)`); } else setO(ch, 0);
+      const fo = win(t, 94.8, 108, .4, .3); setO($('s10flow'), fo);
+      [...$('s10flow').querySelectorAll('.node')].forEach((n) => { const on = cur >= 0 && SHOTS[cur][2] === n.textContent; n.style.background = on ? n.dataset.c : 'rgba(6,22,15,.85)'; n.style.transform = on ? 'scale(1.08)' : 'scale(1)'; n.style.boxShadow = on ? `0 0 40px ${n.dataset.c}` : 'none'; }); } }
+  // ---- S11 108-121.4
+  { const o = win(t, 108.0, 121.4, .4, .2); setO($('s11'), o);
+    if (o > 0) { const ao = win(t, 108.2, 113.9, .5, .3); setO($('s11a'), ao); setO($('s11n'), win(t, 111.4, 113.9, .3, .3));
+      [...$('s11bars').children].forEach((r, i) => { const e = eOut(P(t, 109.7 + i * .12, .9)); r.querySelector('.bar').style.width = (SITES[i][1] * 6.2 * e) + 'px'; setO(r.querySelector('.v'), e); });
+      $('s11v').textContent = (81.4 * eIO(P(t, 111.6, 1.4))).toFixed(1);
+      [...$('s11w').children].forEach((d) => { const a = +d.dataset.t; const e = eExpo(P(t, a, .5)); setO(d, e * (1 - P(t, 120.9, .4))); tf(d, `translateX(${(1 - e) * -80}px)`); d.style.filter = `blur(${(1 - e) * 14}px)`; }); } }
+  // ---- S12 121.4-133.8
+  { const o = win(t, 121.4, 134, .3, .1); setO($('s12'), o);
+    if (o > 0) { const e = eBack(P(t, 121.5, 1.2)); tf($('s12logo'), `scale(${.3 + .7 * e})`); setO($('s12logo'), clamp(P(t, 121.5, .4)));
+      setO($('s12o1'), eOut(P(t, 122, 1.5)) * .9); tf($('s12o1'), `rotate(${(t - 121.5) * 12}deg) scale(${.8 + eOut(P(t, 122, 1.5)) * .2})`);
+      const a = win(t, 124.2, 128.2, .6, .5); setO($('s12t'), a); tf($('s12t'), `translateY(${(1 - eOut(P(t, 124.2, .8))) * 30}px)`);
+      setO($('s12c'), win(t, 128.4, 134, .8, .1)); } }
+  // grain
+  gc.putImageData(GR[(frame || 0) % GR.length], 0, 0);
+  return true;
+};
+window.ready = true;
+</script></body></html>
