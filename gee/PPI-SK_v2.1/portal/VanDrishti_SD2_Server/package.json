@@ -1,0 +1,9 @@
+{
+  "name": "vandrishti-sd2",
+  "version": "2.2.0",
+  "private": true,
+  "description": "VanDrishti FRPIM works portal, Sub-division 2, Sabarkantha",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
