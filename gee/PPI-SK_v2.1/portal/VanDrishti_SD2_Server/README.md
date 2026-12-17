@@ -53,7 +53,7 @@ Put Nginx or Caddy in front for HTTPS, as for any Node app. A plain reverse prox
 |---|---|
 | `public/index.html` | The portal itself: a single page with all design, logic and the FRPIM check. Identical to the approved version. |
 | `public/blocks.json`, `ranges.json`, `samples.json` | FRPIM v2.2 results: 5,089 blocks with phase, RNI and RFI, plus range summaries. The KML check runs in the browser against these. |
-| `public/campa.json` | CAMPA land bank: 30 plots (1,306 ha) already identified for CAMPA plantation. They are drawn as magenta outlines on every map, and a KML on CAMPA land under another scheme is flagged; the RFO must record a reason before submitting. To update the list, replace this file (same format). |
+| `public/campa.json` | CAMPA land bank: 30 plots (1,306 ha) already identified for CAMPA plantation. They are drawn as magenta outlines on every map, and a KML on CAMPA land under a non-CAMPA plantation model is flagged; the RFO must record a reason before submitting. To update the list, replace this file (same format). |
 | `public/lib/` | three.js 0.160.0, Leaflet 1.9.4, Turf 6.5.0 and JSZip 3.10.1, bundled locally so nothing depends on a CDN. |
 | `public/vd-server.js` | A small connector. The page asks for a shared "db" and a "downloads" service; this file provides both, using the server API below. |
 | `public/example_kml/` | Example KML files for training (Green and Red cases for each range). |
