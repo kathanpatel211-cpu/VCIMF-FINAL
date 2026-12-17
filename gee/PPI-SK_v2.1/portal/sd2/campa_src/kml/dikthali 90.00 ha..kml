@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>Dikthali 90.00 Ha..kml</name>
+	<StyleMap id="__managed_style_0485DC762F3F602299DA">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0485DC762F3F602299DA_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0485DC762F3F602299DA_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_0485DC762F3F602299DA_highlight">
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0485DC762F3F602299DA_normal">
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<Placemark id="080E16FC103F6022891B">
+		<name>દિગથલી Ha. 90</name>
+		<LookAt>
+			<longitude>73.06411097149621</longitude>
+			<latitude>24.15920662084129</latitude>
+			<altitude>282.3194144611615</altitude>
+			<heading>264.425170557235</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1124.894097784854</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0485DC762F3F602299DA</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						73.06410907325377,24.15922672557505,0 73.06417208952337,24.15957805693074,0 73.06348106080219,24.15951233348056,0 73.0634038164124,24.15940328188852,0 73.06297483487558,24.15960951022994,0 73.06258368521857,24.15952256339207,0 73.06238341429845,24.15961898578442,0 73.06239110345085,24.15992187122887,0 73.06238196584867,24.16007110768023,0 73.06198469120037,24.16068807882271,0 73.06132116220404,24.160852425827,0 73.0603022756609,24.16134504770295,0 73.0596058414739,24.16232872687311,0 73.05836827506303,24.16120474901251,0 73.05755281829929,24.16021847392903,0 73.0571781420327,24.16006249838714,0 73.055923847663,24.15998530477934,0 73.05521355541194,24.16058921312232,0 73.0541461969692,24.16125780970296,0 73.05273763008655,24.16049058504212,0 73.052270122713,24.15897989607672,0 73.05321431711236,24.15756256905317,0 73.05355284597258,24.15721637474541,0 73.05292426710153,24.15687403996359,0 73.05193493531343,24.1556729164184,0 73.05210628754006,24.15480008420665,0 73.05723229460342,24.15271240140329,0 73.05750369273423,24.15263935004145,0 73.05698851616319,24.15054821166344,0 73.05894674136304,24.14917724621023,0 73.05952971658668,24.14961683015128,0 73.05935209264007,24.15024639573575,0 73.05997567905311,24.15099743704172,0 73.06034050556917,24.15169334210793,0 73.06012142518919,24.15263044415022,0 73.0605950917346,24.15283179952815,0 73.0616079476723,24.15271931740105,0 73.06188132465729,24.15284936473721,0 73.06202029647271,24.15327333063598,0 73.06300328248905,24.15403891119082,0 73.06272093810762,24.15435955237567,0 73.06310410641503,24.15467042893781,0 73.0633302052068,24.15486861223778,0 73.06408701070355,24.15575793145704,0 73.0639978249329,24.15685952124241,0 73.06410907325377,24.15922672557505,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+		<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1155"></atom:link>
+	</Placemark>
+</Document>
+</kml>

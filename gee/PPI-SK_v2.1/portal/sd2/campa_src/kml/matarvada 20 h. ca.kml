@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>MATARVADA 20 H. CA.kml</name>
+	<StyleMap id="__managed_style_0635565F933F6127CBFB">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0635565F933F6127CBFB_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0635565F933F6127CBFB_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_0635565F933F6127CBFB_highlight">
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2.13333</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0635565F933F6127CBFB_normal">
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>1.42222</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<Placemark id="08C38AF56C3F6127BB40">
+		<name>MATARVADA 20 H. CA</name>
+		<LookAt>
+			<longitude>73.11621817930089</longitude>
+			<latitude>24.32737922544212</latitude>
+			<altitude>307.9990124970479</altitude>
+			<heading>4.097771991858641</heading>
+			<tilt>0</tilt>
+			<gx:fovy>30.00025817167546</gx:fovy>
+			<range>552.9747348756792</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0635565F933F6127CBFB</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						73.11621808741597,24.32737448058766,0 73.11689719639239,24.32794656771621,0 73.11664808995437,24.3285051801424,0 73.11644681423357,24.32930408246908,0 73.1166461247616,24.32916445705128,0 73.11689863105299,24.32922723114639,0 73.11790646586886,24.32815506137498,0 73.11741201099139,24.32809063958979,0 73.11753890012857,24.32778397508025,0 73.1180481089494,24.32741896129157,0 73.11854603912421,24.3279396019813,0 73.118415234453,24.32818610419071,0 73.11802390808623,24.32894342748338,0 73.11784896696618,24.32926345180929,0 73.11723479804611,24.33057807060153,0 73.1163497435787,24.33484390921844,0 73.11639939091769,24.33538924301031,0 73.11503670362136,24.33594647384832,0 73.11479915929493,24.33571719175881,0 73.11493376516108,24.33539498733438,0 73.11489728622831,24.33517689633406,0 73.11528421970741,24.33488400826796,0 73.11477744077453,24.33446330794312,0 73.11421369919356,24.33463277416695,0 73.1140429384032,24.33378640900006,0 73.1135128325454,24.33312520945124,0 73.11334565366953,24.33287420810682,0 73.11279527995616,24.33294659704627,0 73.1124334450593,24.33253056755879,0 73.1122129738072,24.33216640632391,0 73.11239123741522,24.33196719515139,0 73.11193236315164,24.33138580248372,0 73.11219528216813,24.33086490022516,0 73.11251068759874,24.33045555790325,0 73.11283447715434,24.33008618033079,0 73.11322281981975,24.32990743051906,0 73.11352014390745,24.3296284898951,0 73.11361216260211,24.32955313554277,0 73.1137805494446,24.32949919375376,0 73.11406880836753,24.32928260295597,0 73.11465952875633,24.32901569735714,0 73.11488413233749,24.329045569776,0 73.11543850344752,24.32878005486027,0 73.11575581938627,24.32814446294612,0 73.11578970154207,24.3278275114943,0 73.11597173388559,24.32751672845579,0 73.11621808741597,24.32737448058766,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+		<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1155"></atom:link>
+	</Placemark>
+</Document>
+</kml>

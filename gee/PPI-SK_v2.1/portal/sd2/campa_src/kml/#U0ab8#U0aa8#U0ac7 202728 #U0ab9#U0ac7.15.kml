@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>સને 202728 હે.15.kml</name>
+	<StyleMap id="__managed_style_0A071D79653F6648B5CF">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_1E818946163F6648B5CF</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_2A00AB39963F6648B5CF</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_1E818946163F6648B5CF">
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>1.45455</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_2A00AB39963F6648B5CF">
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2.18182</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<Placemark id="05C692D1AF3F663F5986">
+		<name>સને 2027/28 હે.15</name>
+		<LookAt>
+			<longitude>73.03206234308686</longitude>
+			<latitude>24.31971976696947</latitude>
+			<altitude>361.8385132000853</altitude>
+			<heading>303.6507258138362</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>2334.164855382987</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0A071D79653F6648B5CF</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						73.03274563277581,24.31928745643475,0 73.03366507599357,24.31933747650866,0 73.03367838058588,24.32010919690253,0 73.03334837531472,24.32063579465645,0 73.03352015663114,24.32102712755626,0 73.03470705666196,24.32076218968864,0 73.03611465633287,24.32219536600618,0 73.03690769886214,24.32414048285637,0 73.03664454873304,24.32443606271017,0 73.03588355739404,24.3247268286661,0 73.03611073683338,24.32565329214932,0 73.03478416258245,24.32549547504066,0 73.03150386947243,24.32227163059785,0 73.03214453457582,24.31968293733924,0 73.03274563277581,24.31928745643475,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+		<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1155"></atom:link>
+	</Placemark>
+</Document>
+</kml>

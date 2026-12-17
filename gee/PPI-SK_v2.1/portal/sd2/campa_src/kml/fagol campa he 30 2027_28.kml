@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document id="document">
+	<name>fagol Campa He 30 2027/28</name>
+	<gx:CascadingStyle kml:id="__managed_style_00510CB8783F64436DDD_normal">
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2f2fd3</color>
+				<width>2.84444</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_00510CB8783F64436DDD_highlight">
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2f2fd3</color>
+				<width>4.26667</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_00510CB8783F64436DDD">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_00510CB8783F64436DDD_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_00510CB8783F64436DDD_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Placemark id="0A195D140B3F6442AC9D">
+		<name>Fagol Campa He 30 2027/28</name>
+		<LookAt>
+			<longitude>72.87134966484591</longitude>
+			<latitude>23.8744857001168</latitude>
+			<altitude>218.1139650381277</altitude>
+			<heading>7.465564846605125</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>626.4389173583913</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_00510CB8783F64436DDD</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						72.87133801828531,23.87445495465995,0 72.87369312493875,23.87647386622781,0 72.87308283293889,23.87751889990102,0 72.87265717553994,23.87853836336874,0 72.87253158033415,23.87875709973643,0 72.8726944075835,23.87904050600794,0 72.87264370981823,23.87926909090042,0 72.87277596418994,23.88004668299885,0 72.87303964316087,23.88145479164262,0 72.8734561823306,23.88281613835465,0 72.87404699206022,23.88481287857054,0 72.87243463748317,23.88479159509592,0 72.87053959449099,23.88512405053139,0 72.87024741307448,23.88449301384329,0 72.87023621943662,23.88415299508639,0 72.87045518705477,23.88370775242507,0 72.87055398407672,23.88337215914839,0 72.87055259140472,23.88304685787268,0 72.87046089510719,23.88260682159096,0 72.87026001659764,23.88223335830029,0 72.87013630308321,23.88175217302036,0 72.87002158007418,23.88129041788418,0 72.86985780447375,23.88057934145933,0 72.86960283977682,23.87995100570452,0 72.86923786494046,23.87931047144907,0 72.86898143070114,23.87869009198638,0 72.86871109910138,23.87803952443765,0 72.86902370370183,23.87775947870828,0 72.86961063265858,23.87658151348557,0 72.86997033398181,23.87629469729168,0 72.8704944943662,23.87556996201988,0 72.87133801828531,23.87445495465995,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+</Document>
+</kml>

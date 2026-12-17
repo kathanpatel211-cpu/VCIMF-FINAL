@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>Mamapipla.kml</name>
+	<StyleMap id="msn_icon?color=1976d2&amp;id=2000&amp;scale=4">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#sn_icon?color=1976d2&amp;id=2000&amp;scale=4</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#sh_icon?color=1976d2&amp;id=2000&amp;scale=4</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Style id="sh_icon?color=1976d2&amp;id=2000&amp;scale=4">
+		<IconStyle>
+			<scale>1.2</scale>
+			<Icon>
+				<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+			</Icon>
+			<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+		</IconStyle>
+		<BalloonStyle>
+			<displayMode>hide</displayMode>
+		</BalloonStyle>
+		<ListStyle>
+		</ListStyle>
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>3</width>
+		</LineStyle>
+		<PolyStyle>
+			<color>00ffffff</color>
+		</PolyStyle>
+		<gx:IconStackStyle>
+		</gx:IconStackStyle>
+	</Style>
+	<Style id="sn_icon?color=1976d2&amp;id=2000&amp;scale=4">
+		<IconStyle>
+			<Icon>
+				<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+			</Icon>
+			<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+		</IconStyle>
+		<BalloonStyle>
+			<displayMode>hide</displayMode>
+		</BalloonStyle>
+		<ListStyle>
+		</ListStyle>
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>3</width>
+		</LineStyle>
+		<PolyStyle>
+			<color>00ffffff</color>
+		</PolyStyle>
+		<gx:IconStackStyle>
+		</gx:IconStackStyle>
+	</Style>
+	<Placemark>
+		<name>Mamapipla</name>
+		<styleUrl>#msn_icon?color=1976d2&amp;id=2000&amp;scale=4</styleUrl>
+		<Polygon>
+			<tessellate>1</tessellate>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						72.97667751405633,24.44945359399082,0 72.9770239378352,24.44881424195329,0 72.97695169492343,24.44747890166044,0 72.97934256531654,24.44767657920553,0 72.97990709092234,24.4494676043101,0 72.98000709520873,24.4500723506045,0 72.98037668869019,24.45127831500277,0 72.97991303767608,24.45110377696599,0 72.97960792105356,24.45114601260961,0 72.97966820067494,24.45178987076151,0 72.97949507397345,24.45203562036119,0 72.97894180352664,24.45195077967655,0 72.97869152085033,24.45234262326633,0 72.9781174997451,24.45236045371026,0 72.97769158723236,24.45211820584053,0 72.97752744692727,24.45229975361705,0 72.97751222641371,24.4525032721025,0 72.97797292216251,24.45302261711478,0 72.97793117063874,24.45317853651313,0 72.97739717212441,24.45332246562032,0 72.97703428613174,24.45334793594403,0 72.97663080590931,24.45353656435372,0 72.97613576690605,24.45352810860389,0 72.9748434742223,24.45314819972678,0 72.97415668647898,24.45251937110278,0 72.97258690813443,24.4514951977259,0 72.97266967072186,24.44985674063191,0 72.97667751405633,24.44945359399082,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+		<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1155"></atom:link>
+	</Placemark>
+</Document>
+</kml>

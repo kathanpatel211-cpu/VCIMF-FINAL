@@ -77,6 +77,13 @@ button { font: inherit; color: inherit; }
 .c-i { background: var(--info-soft); color: var(--info); border-color: color-mix(in srgb, var(--info) 35%, transparent); }
 .c-x { background: rgba(246, 196, 106, .14); color: var(--gold); border-color: rgba(246, 196, 106, .4); }
 .c-s { background: rgba(255, 255, 255, .06); color: var(--muted); border-color: var(--line-2); }
+.c-campa { background: rgba(255, 79, 216, .13); color: #ff8be6; border-color: rgba(255, 79, 216, .5); }
+.campa-box { border-radius: 12px; padding: 12px 14px; font-size: 13.5px; border: 1px solid rgba(255, 79, 216, .55); background: linear-gradient(135deg, rgba(255, 79, 216, .14), rgba(255, 79, 216, .05)); }
+.campa-box.ok { border-color: rgba(255, 79, 216, .35); background: rgba(255, 79, 216, .07); }
+.campa-box b.h { display: flex; align-items: center; gap: 8px; color: #ffd1f5; font-size: 14px; }
+.campa-box b.h::before { content: ""; width: 14px; height: 14px; border: 2.5px solid #ff4fd8; border-radius: 3px; flex: none; }
+.campa-box ul { margin: 8px 0 6px; padding-left: 20px; }
+.campa-box p { margin: 6px 0 0; color: #f1d9ec; }
 .rdot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; flex: none; }
 
 /* ---------- login ---------- */
@@ -510,12 +517,16 @@ function nextId(r, year) {
 }
 
 /* ---------------- FRPIM blocks, ranges and the check ---------------- */
-let BLOCKS = [], RANGES = [], SAMPLES = [], SD = null;
+let BLOCKS = [], RANGES = [], SAMPLES = [], SD = null, CAMPA = [];
+/* CAMPA land bank: plots already identified for CAMPA plantation. Shown as magenta outlines only (the FRPIM colours inside stay visible). */
+const CAMPA_COL = "#ff4fd8", CAMPA_INK = "#b8128f", CAMPA_MIN_HA = 1, CAMPA_MIN_PCT = 2;
 async function loadData() {
   const [bl, rg, sm] = await Promise.all(["blocks.json", "ranges.json", "samples.json"].map((f) => fetch(f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })));
   BLOCKS = bl.map((b) => { const geom = { type: b.t === "M" ? "MultiPolygon" : "Polygon", coordinates: b.c };
     const feature = { type: "Feature", properties: {}, geometry: geom }; return Object.assign(b, { geom, feature, bbox: turf.bbox(feature) }); });
   RANGES = rg; SAMPLES = sm;
+  try { const cm = await fetch("campa.json").then((r) => (r.ok ? r.json() : []));
+    CAMPA = cm.map((c) => Object.assign(c, { feature: { type: "Feature", properties: {}, geometry: c.geom }, bbox: turf.bbox(c.geom) })); } catch (e) { CAMPA = []; }
   const sum = (k) => RANGES.reduce((s, r) => s + r[k], 0);
   SD = { gross: sum("gross"), net: sum("net"), blocks: sum("blocks"), p12: RANGES.reduce((s, r) => s + r.phase[1] + r.phase[2], 0), robust: sum("robust"), p12n: sum("p12n") };
 }
@@ -612,6 +623,48 @@ function simplifyFC(fc) {
   return null;
 }
 
+/* ---------------- CAMPA land bank check ---------------- */
+const campaName = (c) => c.name + (c.gu ? " (" + c.gu + ")" : "");
+function campaHits(geom) {
+  const feats = geom.type === "FeatureCollection" ? geom.features : [{ type: "Feature", properties: {}, geometry: geom.geometry || geom }];
+  let u = null;
+  for (const f of feats) { if (!f.geometry || !/Polygon/.test(f.geometry.type)) continue; for (const g of cleanPolys(f)) { if (!u) { u = g; continue; } try { const r = turf.union(u, g); if (r) u = r; } catch (e) { /* keep */ } } }
+  const out = { ha: 0, pct: 0, plots: [] };
+  if (!u || !CAMPA.length) return out;
+  const total = turf.area(u) / 1e4, [x0, y0, x1, y1] = turf.bbox(u);
+  for (const c of CAMPA) {
+    const bb = c.bbox; if (bb[2] < x0 || bb[0] > x1 || bb[3] < y0 || bb[1] > y1) continue;
+    let i = null; try { i = turf.intersect(u, c.feature); } catch (e) { i = null; }
+    if (!i) continue; const a = turf.area(i) / 1e4; if (a < 0.05) continue;
+    out.ha += a; out.plots.push({ id: c.id, name: campaName(c), r: c.r, beat: c.beat, ha: +a.toFixed(2), plotHa: c.ha });
+  }
+  out.ha = +Math.min(out.ha, total).toFixed(2); out.pct = +Math.min(100, pct(out.ha, total)).toFixed(1);
+  out.plots.sort((a, b) => b.ha - a.ha);
+  return out;
+}
+const CAMPA_MEMO = new WeakMap();
+function campaOf(geom) { if (!geom) return { ha: 0, pct: 0, plots: [] }; if (!CAMPA_MEMO.has(geom)) CAMPA_MEMO.set(geom, campaHits(geom)); return CAMPA_MEMO.get(geom); }
+const campaSignificant = (h) => h.plots.length > 0 && (h.ha >= CAMPA_MIN_HA || h.pct >= CAMPA_MIN_PCT);
+const campaConflict = (h, scheme) => campaSignificant(h) && scheme !== "CAMPA";
+function campaBox(h, scheme) {
+  if (!h.plots.length) return null;
+  const list = el("ul", null, h.plots.map((p) => el("li", null, el("b", { text: p.id + " · " + p.name }), " · " + RMETA[p.r].name + ", " + (p.beat || "-") + " beat · " + p.ha.toFixed(2) + " ha of this KML (plot " + p.plotHa.toFixed(1) + " ha)")));
+  if (!campaSignificant(h)) return el("div", { class: "campa-box ok", role: "status" }, el("b", { class: "h", text: "Touches the CAMPA land bank at the edge: " + h.ha.toFixed(2) + " ha" }), list,
+    el("p", { text: "Only a small edge overlap, probably a boundary difference. Check the boundary in the field." }));
+  if (scheme === "CAMPA") return el("div", { class: "campa-box ok", role: "status" }, el("b", { class: "h", text: "On CAMPA land bank: " + h.ha.toFixed(2) + " ha (" + fp(h.pct) + " of this KML)" }), list,
+    el("p", { text: "The scheme is CAMPA, so there is no conflict with the land bank." }));
+  return el("div", { class: "campa-box", role: "alert" }, el("b", { class: "h", text: "CAMPA land bank: " + h.ha.toFixed(2) + " ha (" + fp(h.pct) + ") of this KML is already identified for CAMPA plantation" }), list,
+    el("p", { text: "The scheme selected is “" + (scheme || "-") + "”, not CAMPA. If departmental plantation is done here, this land cannot be given for CAMPA (compensatory afforestation) plantation when a diversion case comes. Select the scheme CAMPA, or redraw the boundary to keep the CAMPA land out." }));
+}
+function campaLegendSpan() { return el("span", null, el("i", { style: "background:transparent;border:2px solid " + CAMPA_COL }), "CAMPA land bank (outline)"); }
+function campaTip(c) { return "<b>" + esc(c.id + " · " + campaName(c)) + "</b><br>CAMPA land bank · " + esc(RMETA[c.r].name) + ", " + esc(c.beat || "-") + " beat<br>" + (c.stated ? "Stated " + c.stated + " ha · " : "") + "mapped " + c.ha.toFixed(1) + " ha" + (c.year ? " · " + esc(c.year) : "") + (c.note ? " · " + esc(c.note) : ""); }
+function addCampaLeaflet(map, renderer) {
+  if (!CAMPA.length) return;
+  const fc = { type: "FeatureCollection", features: CAMPA.map((c) => ({ type: "Feature", properties: c, geometry: c.geom })) };
+  L.geoJSON(fc, { renderer, interactive: false, style: { fill: false, color: "#000", weight: 5, opacity: 0.55 } }).addTo(map);
+  L.geoJSON(fc, { style: { fill: false, color: CAMPA_COL, weight: 2.6, opacity: 1 } }).eachLayer((l) => l.bindTooltip(campaTip(l.feature.properties), { sticky: true })).addTo(map);
+}
+
 /* ---------------- static SVG maps (Need, Feasibility, Priority) ---------------- */
 function mapSVG(geom, layer, opts) {
   const o = Object.assign({ w: 420, h: 320, paper: false }, opts || {}), W = o.w, H = o.h;
@@ -631,20 +684,22 @@ function mapSVG(geom, layer, opts) {
     out += '<path d="' + path(b.geom) + '" fill="' + tbl[code][1] + '" stroke="' + gap + '" stroke-width="0.7"/>'; }
   const feats = geom.type === "FeatureCollection" ? geom.features.map((f) => f.geometry) : [geom.geometry || geom];
   for (const g of feats) out += '<path d="' + path(g) + '" fill="rgba(0,0,0,0.12)" stroke="' + halo + '" stroke-width="5" stroke-linejoin="round" stroke-opacity="0.85"/><path d="' + path(g) + '" fill="none" stroke="' + ink + '" stroke-width="2.2" stroke-linejoin="round"/>';
+  for (const c of CAMPA) { const bb = c.bbox; if (bb[2] < bx[0] || bb[0] > bx[2] || bb[3] < bx[1] || bb[1] > bx[3]) continue;
+    out += '<path d="' + path(c.geom) + '" fill="none" stroke="' + halo + '" stroke-width="3.4" stroke-opacity="0.55" stroke-linejoin="round"/><path d="' + path(c.geom) + '" fill="none" stroke="' + (o.paper ? CAMPA_INK : CAMPA_COL) + '" stroke-width="1.8" stroke-linejoin="round"><title>' + esc(c.id + " · " + campaName(c)) + ' · CAMPA land bank</title></path>'; }
   const mPerPx = 111320 / s, target = W * 0.22 * mPerPx, steps = [100, 200, 250, 500, 1000, 2000, 5000];
   const L = steps.find((v) => v >= target) || 5000, Lpx = L / mPerPx;
   out += '<rect x="10" y="' + (H - 28) + '" width="' + (Lpx + 16).toFixed(0) + '" height="20" fill="' + (o.paper ? "#fff" : "#000") + '" opacity="0.7" rx="4"/><rect x="18" y="' + (H - 16) + '" width="' + Lpx.toFixed(1) + '" height="4" fill="' + ink + '"/><text x="18" y="' + (H - 19) + '" font-size="10" font-family="sans-serif" fill="' + ink + '">' + (L >= 1000 ? L / 1000 + " km" : L + " m") + "</text>";
   out += '<g transform="translate(' + (W - 22) + ',12)"><path d="M0 0 L7 18 L0 14 L-7 18 Z" fill="' + ink + '"/><text x="0" y="30" text-anchor="middle" font-size="10" font-family="sans-serif" font-weight="700" fill="' + ink + '">N</text></g>';
   return out + "</svg>";
 }
-function legendRow(tbl, keys) { return el("div", { class: "legend" }, keys.map((k) => el("span", null, el("i", { style: "background:" + tbl[k][1] }), tbl[k][0]))); }
+function legendRow(tbl, keys, campa) { return el("div", { class: "legend" }, keys.map((k) => el("span", null, el("i", { style: "background:" + tbl[k][1] }), tbl[k][0])), campa && CAMPA.length ? campaLegendSpan() : null); }
 function maps3(geom, ctx) {
   const wrap = el("div", { class: "maps3" });
   [["n", "Map 1 · Restoration need", NEED, [1, 2, 3, 4, 5]], ["f", "Map 2 · Feasibility", FEAS, [1, 2, 3, 4, 5]], ["p", "Map 3 · Priority phase", PHASE, [1, 2, 3, 4, 5, 6, 7]]].forEach(([k, t, tbl, keys]) => {
-    if (!ctx) { wrap.append(el("figure", null, el("figcaption", { text: t }), svgEl(mapSVG(geom, k)), legendRow(tbl, keys))); return; }
+    if (!ctx) { wrap.append(el("figure", null, el("figcaption", { text: t }), svgEl(mapSVG(geom, k)), legendRow(tbl, keys, true))); return; }
     const open = () => openMapPanel(geom, k, ctx);
     wrap.append(el("figure", { class: "zoomable", tabindex: "0", role: "button", "aria-label": t + ": open large on the range map", onclick: open, onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } } },
-      el("figcaption", { text: t }), el("span", { class: "mapwrap" }, svgEl(mapSVG(geom, k)), el("span", { class: "open", text: "Open large ⤢" })), legendRow(tbl, keys)));
+      el("figcaption", { text: t }), el("span", { class: "mapwrap" }, svgEl(mapSVG(geom, k)), el("span", { class: "open", text: "Open large ⤢" })), legendRow(tbl, keys, true)));
   });
   return wrap;
 }
@@ -663,7 +718,7 @@ function openMapPanel(geom, layer, ctx) {
       el("div", { class: "ph" }, el("div", null, el("div", { class: "eyebrow", text: M.name + " Range" + (w ? " · " + dispId(w.id) : "") }), el("h2", { text: w ? w.name : (ctx.name || "This KML") })),
         el("div", { class: "btns" }, layerSeg, zoomWork, zoomRange, closeBtn)),
       el("div", { class: "pmap" }, mapHost),
-      el("div", { class: "pf" }, legend, el("div", { class: "hint", text: "Thick white line: this work. Coloured outlines: other works of the range, by stage. Tap a block for its FRPIM values." }))));
+      el("div", { class: "pf" }, legend, el("div", { class: "hint", text: "Thick white line: this work. Magenta outlines: CAMPA land bank. Other coloured outlines: other works of the range, by stage. Tap a block for its FRPIM values." }))));
   document.body.append(node); document.body.style.overflow = "hidden";
   const style = (f) => { const b = f.properties, on = b.r === r; return { fillColor: on ? colourOf(b, layer) : "#183126", fillOpacity: on ? 0.9 : 0.45, color: "#0a1a12", weight: 0.4 }; };
   const map = L.map(mapHost, { preferCanvas: true, zoomSnap: 0.25, attributionControl: false });
@@ -677,11 +732,12 @@ function openMapPanel(geom, layer, ctx) {
   Store.all().filter((o) => o.r === r && (!w || o.id !== w.id) && o.geom).forEach((o) => L.geoJSON(o.geom, { style: { color: stCol(o.status), weight: 2, fillOpacity: 0.08, fillColor: stCol(o.status) } }).bindTooltip(dispId(o.id) + " · " + o.name).addTo(map));
   L.geoJSON(geom, { interactive: false, style: { color: "#000", weight: 7, opacity: 0.8, fill: false } }).addTo(map);
   const work = L.geoJSON(geom, { interactive: false, style: { color: "#ffffff", weight: 3, fillColor: "#ffffff", fillOpacity: 0.12 } }).addTo(map);
+  addCampaLeaflet(map, renderer);
   L.control.scale({ imperial: false }).addTo(map);
   const fitWork = () => map.fitBounds(work.getBounds(), { padding: [60, 60], maxZoom: 16 });
   const fitRange = () => map.fitBounds(L.latLngBounds(BLOCKS.filter((b) => b.r === r).map((b) => [b.y, b.x])), { padding: [16, 16] });
   zoomWork.addEventListener("click", fitWork); zoomRange.addEventListener("click", fitRange);
-  const draw = () => { const tbl = layer === "n" ? NEED : layer === "f" ? FEAS : PHASE; legend.replaceChildren(legendRow(tbl, layer === "p" ? [1, 2, 3, 4, 5, 6, 7] : [1, 2, 3, 4, 5, 6, 7])); };
+  const draw = () => { const tbl = layer === "n" ? NEED : layer === "f" ? FEAS : PHASE; legend.replaceChildren(legendRow(tbl, layer === "p" ? [1, 2, 3, 4, 5, 6, 7] : [1, 2, 3, 4, 5, 6, 7], true)); };
   draw();
   requestAnimationFrame(() => { map.invalidateSize(); fitWork(); });
   const key = (e) => { if (e.key === "Escape") closeMapPanel(); };
@@ -713,6 +769,7 @@ function phaseStack(byPhase, outside, total, tall) {
 }
 function findings(w) {
   const r = w.result, box = el("div", { class: "grid", style: "gap:14px" });
+  const cb = w.geom ? campaBox(campaOf(w.geom), w.scheme) : null; if (cb) box.append(cb);
   box.append(verdictBox(w), miniKpis(w), phaseStack(r.byPhase, r.outside, r.total, true));
   box.append(el("div", { class: "grid g3", style: "gap:12px" },
     classTable("Priority (Map 3)", PHASE, Object.assign({}, r.byPhase, { out: r.outside }), r.total, [1, 2, 3, 4, 5, 6, 7, "out"]),
@@ -775,6 +832,10 @@ function makeField(host, opts) {
     for (const poly of polys) { const pts = poly[0].map((c) => new THREE.Vector3(...P(c[0], c[1]), 0.02));
       root.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: new THREE.Color(RMETA[i].colour), transparent: true, opacity: 0.65 }))); }
   }
+  // CAMPA land bank: magenta rings floating just above the tallest columns
+  if (o.campa && CAMPA.length) { const cm = new THREE.LineBasicMaterial({ color: new THREE.Color(CAMPA_COL), transparent: true, opacity: 0.95 });
+    for (const c of CAMPA) { const polys = c.geom.type === "Polygon" ? [c.geom.coordinates] : c.geom.coordinates;
+      for (const poly of polys) for (const z of [3.7, 3.78]) root.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(poly[0].map((q) => new THREE.Vector3(...P(q[0], q[1]), z))), cm)); } }
   // the blocks: one instanced box per 10 ha block
   const box = new THREE.BoxGeometry(1, 1, 1); box.translate(0, 0, 0.5);
   const mat = new THREE.MeshStandardMaterial({ roughness: 0.62, metalness: 0.06 });
@@ -1198,6 +1259,11 @@ function confirmButton(label, question, fn) {
     el("button", { class: "btn bad", type: "button", text: "Yes", onclick: fn }), el("button", { class: "btn ghost", type: "button", text: "Cancel", onclick: () => wrap.replaceChildren(b) })) });
   wrap.append(b); return wrap;
 }
+function campaChip(w, pre) {
+  const h = campaOf(w.geom); if (!campaSignificant(h)) return null;
+  const bad = campaConflict(h, w.scheme), chip = el("span", { class: "chip c-campa", title: h.plots.map((p) => p.id + " " + p.name).join(", "), text: (bad ? "⚠ " : "") + "CAMPA land " + h.ha.toFixed(1) + " ha" });
+  return pre ? [pre, chip] : chip;
+}
 function workList(list) {
   if (!list.length) return el("div", { class: "empty" }, el("b", { text: "Nothing here" }), el("span", { text: "Works waiting for this office appear here." }));
   const box = el("div", { class: "list" });
@@ -1206,7 +1272,7 @@ function workList(list) {
     box.append(el("button", { type: "button", class: "item", onclick: () => go({ v: "work", id: w.id }) }, el("div", { class: "st", style: "background:" + col }),
       el("div", null, el("div", { class: "t", text: w.name }), el("div", { class: "m" }, el("i", { class: "rdot", style: "background:" + rOf(w).colour + ";margin-right:6px" }), rOf(w).name + " · " + dispId(w.id) + " · " + [w.beat, w.scheme, TREAT[w.treat]].filter(Boolean).join(" · ")),
         el("div", { class: "m", text: "Updated " + dd(w.updatedAt) + " (" + daysAgo(w.updatedAt) + " days)" + (w.demo ? " · example" : "") })),
-      el("div", { class: "r" }, el("span", { class: "chip " + st[1], text: st[0] }), el("span", { class: "chip c-" + w.verdict, text: VERDICT[w.verdict][0] + " · " + fp(w.s12) + " P1-2" }), el("span", { class: "m num", text: ha(w.result.total) + " ha" }))));
+      el("div", { class: "r" }, campaChip(w), el("span", { class: "chip " + st[1], text: st[0] }), el("span", { class: "chip c-" + w.verdict, text: VERDICT[w.verdict][0] + " · " + fp(w.s12) + " P1-2" }), el("span", { class: "m num", text: ha(w.result.total) + " ha" }))));
   });
   return box;
 }
@@ -1229,17 +1295,17 @@ function worksView(main) {
   fs.value = VIEW.status || "";
   const fr = sel("w-range", [["", "All ranges"]].concat(RMETA.map((m, i) => [String(i), m.name])), "Range");
   if (ROLE === "RFO") { fr.value = String(RIDX); fr.disabled = true; }
-  const fv = sel("w-verdict", [["", "All FRPIM checks"], ["g", "Green"], ["a", "Amber"], ["r", "Red"]], "FRPIM check");
+  const fv = sel("w-verdict", [["", "All FRPIM checks"], ["g", "Green"], ["a", "Amber"], ["r", "Red"], ["campa", "On CAMPA land"], ["campax", "CAMPA land, scheme not CAMPA"]], "FRPIM check");
   const fsc = sel("w-scheme", [["", "All schemes"]].concat(SCHEMES.map((s) => [s, s])), "Scheme");
   const fy = sel("w-year", [["", "All years"]].concat(fyList().map((y) => [y, y])), "Year");
   const q = el("input", { id: "w-q", type: "search", placeholder: "Search name, ID or beat", "aria-label": "Search" });
   const body = el("div");
-  const filtered = () => scoped().filter((w) => (!fs.value || fs.value.split(",").includes(w.status)) && (!fr.value || String(w.r) === fr.value) && (!fv.value || w.verdict === fv.value) && (!fsc.value || w.scheme === fsc.value) && (!fy.value || w.year === fy.value) &&
+  const filtered = () => scoped().filter((w) => (!fs.value || fs.value.split(",").includes(w.status)) && (!fr.value || String(w.r) === fr.value) && (!fv.value || (fv.value === "campa" ? campaSignificant(campaOf(w.geom)) : fv.value === "campax" ? campaConflict(campaOf(w.geom), w.scheme) : w.verdict === fv.value)) && (!fsc.value || w.scheme === fsc.value) && (!fy.value || w.year === fy.value) &&
     (!q.value || (w.name + " " + w.id + " " + (w.beat || "")).toLowerCase().includes(q.value.toLowerCase()))).sort((a, b) => a.r - b.r || b.id.localeCompare(a.id));
   const draw = () => {
     const list = filtered(), tb = el("tbody");
     list.forEach((w) => tb.append(el("tr", { class: "click", tabindex: "0", onclick: () => go({ v: "work", id: w.id }), onkeydown: (e) => { if (e.key === "Enter") go({ v: "work", id: w.id }); } },
-      el("td", { class: "num", text: dispId(w.id) }), el("td", null, el("i", { class: "sw", style: "background:" + rOf(w).colour }), rOf(w).name), el("td", null, el("b", { text: w.name }), el("div", { class: "hint", text: [w.beat, TREAT[w.treat]].filter(Boolean).join(" · ") })),
+      el("td", { class: "num", text: dispId(w.id) }), el("td", null, el("i", { class: "sw", style: "background:" + rOf(w).colour }), rOf(w).name), el("td", null, el("b", { text: w.name }), campaChip(w, " "), el("div", { class: "hint", text: [w.beat, TREAT[w.treat]].filter(Boolean).join(" · ") })),
       el("td", { text: w.scheme }), el("td", { class: "n", text: ha(w.result.total) }), el("td", { class: "n", text: fp(w.s12) }),
       el("td", null, el("span", { class: "chip c-" + w.verdict, text: VERDICT[w.verdict][0] })), el("td", null, el("span", { class: "chip " + STATUS[w.status][1], text: STATUS[w.status][0] })))));
     body.replaceChildren(list.length ? el("div", { class: "tw" }, el("table", { class: "t" }, el("thead", null, el("tr", null, ["Work ID", "Range", "Name of work", "Scheme", "ha", "Phase 1-2", "FRPIM check", "Status"].map((h, i) => el("th", { class: i === 4 || i === 5 ? "n" : null, text: h })))), tb),
@@ -1264,20 +1330,20 @@ function mapView(main) {
   if (ROLE !== "RFO") { chips.append(el("button", { type: "button", "data-r": "null", "aria-pressed": String(focus == null), onclick: () => setFocus(null), text: "All ranges" }));
     RMETA.forEach((m, i) => chips.append(el("button", { type: "button", "data-r": String(i), "aria-pressed": String(focus === i), onclick: () => setFocus(i) }, el("i", { class: "rdot", style: "background:" + m.colour }), m.name))); }
   main.append(el("div", { class: "pagehead" }, el("div", null, el("div", { class: "eyebrow", text: focus == null ? APP.unit : RMETA[focus].name + " Range" }), el("h1", { text: "FRPIM maps and works" }),
-    el("p", { text: mode === "3d" ? "Drag to turn, scroll to zoom. Each column is a 10 ha block; floating slabs are works, coloured by stage. Click a slab to open the work." : "Every block on the FRPIM maps with the works drawn on top. Click a work to open its file, or a block for its values." })),
+    el("p", { text: mode === "3d" ? "Drag to turn, scroll to zoom. Each column is a 10 ha block; floating slabs are works, coloured by stage; magenta rings are the CAMPA land bank. Click a slab to open the work." : "Every block on the FRPIM maps with the works drawn on top. Magenta outlines are the CAMPA land bank (hover for the plot). Click a work to open its file, or a block for its values." })),
     el("div", { class: "btns" }, modeSeg, layerSeg)));
   if (chips.childElementCount) main.append(chips);
   const style = (f) => { const b = f.properties, on = focus == null || b.r === focus; return { fillColor: on ? colourOf(b, layer) : "#183126", fillOpacity: on ? 0.92 : 0.5, color: "#0a1a12", weight: 0.3 }; };
   const draw = () => { const tbl = layer === "n" ? NEED : layer === "f" ? FEAS : PHASE;
     legend.replaceChildren(legendRow(tbl, layer === "p" ? [1, 2, 3, 4, 5, 6, 7] : [1, 2, 3, 4, 5]),
       el("div", { class: "legend" }, [["Approved", "#4fd38b"], ["With DCF", "#f6c46a"], ["With ACF", "#74b4ff"], ["Draft / returned", "#dedede"], ["Not approved", "#ff6f5e"]].map(([t, c]) => el("span", null, el("i", { style: "background:" + c + ";border-radius:50%" }), "Work: " + t))),
-      el("div", { class: "legend" }, RMETA.map((m) => el("span", null, el("i", { style: "background:transparent;border:2px solid " + m.colour }), m.name + " boundary")))); };
+      el("div", { class: "legend" }, RMETA.map((m) => el("span", null, el("i", { style: "background:transparent;border:2px solid " + m.colour }), m.name + " boundary")), CAMPA.length ? campaLegendSpan() : null)); };
   let fit = () => {};
   if (mode === "3d") {
     const host = el("div", { id: "big3d" }), tip = el("div", { class: "tip3d", hidden: true });
     host.append(tip);
     main.append(el("div", { class: "card" }, host, legend));
-    requestAnimationFrame(() => { scene = makeField(host, { layer, focus, works, interactive: true, zoom: true, tip, onWork: (w) => go({ v: "work", id: w.id }), elev: 0.75, fitK: 1.05 });
+    requestAnimationFrame(() => { scene = makeField(host, { layer, focus, works, interactive: true, zoom: true, tip, campa: true, onWork: (w) => go({ v: "work", id: w.id }), elev: 0.75, fitK: 1.05 });
       if (scene) SCENES.push(scene); else go({ v: "map", mode: "2d", r: focus }); });
   } else {
     const mapDiv = el("div", { id: "bigmap" });
@@ -1289,6 +1355,7 @@ function mapView(main) {
         b.p <= 5 ? [el("br"), "Need " + NEED[b.n][0] + " (RNI " + b.rni.toFixed(3) + ")", el("br"), "Feasibility " + FEAS[b.f][0] + " (RFI " + b.rfi.toFixed(3) + ")", el("br"), RX[b.rx] + (b.smc ? " + SMC" : ""), el("br"), "Reliability " + Math.round(b.st * 100) + " %"] : null); }) }).addTo(bigmap);
     RANGES.forEach((R, i) => { L.geoJSON(R.outline, { renderer, interactive: false, style: { fill: false, color: RMETA[i].colour, weight: 2, dashArray: "6 4" } }).addTo(bigmap);
       L.marker([R.label[1], R.label[0]], { interactive: false, icon: L.divIcon({ className: "rlabel", html: esc(RMETA[i].name), iconSize: null }) }).addTo(bigmap); });
+    addCampaLeaflet(bigmap, renderer);
     const stCol = (s) => (s.startsWith("APPROVED") ? "#4fd38b" : s === "DCF" ? "#f6c46a" : s === "ACF" || s === "RET_ACF" ? "#74b4ff" : s === "REJECTED" ? "#ff6f5e" : "#dedede");
     works.forEach((w) => {
       L.geoJSON(w.geom, { style: { color: "#000", weight: 6, opacity: 0.7, fill: false }, interactive: false }).addTo(bigmap);
@@ -1315,7 +1382,7 @@ function editView(main, id) {
   if (ROLE !== "RFO") { main.append(el("div", { class: "card", text: "Only the RFO prepares proposals." })); return; }
   if (w0 && (!["DRAFT", "RET_RFO"].includes(w0.status) || w0.r !== RIDX)) { main.append(el("div", { class: "card", text: "This work is not with you." })); return; }
   const M = RMETA[RIDX], R = RANGES[RIDX];
-  const st = { parsed: w0 ? { features: w0.geom.features, notes: {} } : null, fileName: w0 ? w0.fileName : "", result: w0 ? w0.result : null };
+  const st = { parsed: w0 ? { features: w0.geom.features, notes: {} } : null, fileName: w0 ? w0.fileName : "", result: w0 ? w0.result : null, fc: w0 ? w0.geom : null };
   const c0 = (w0 && w0.rfoCert) || {};
   main.append(el("div", { class: "pagehead" }, el("div", null, el("div", { class: "eyebrow", text: "RFO · " + M.name + " Range" }), el("h1", { text: w0 ? "Revise " + dispId(w0.id) : "New proposal" }),
     el("p", { text: "Upload the treatment KML and see at once how it sits on the FRPIM maps. Then fill in the work, certify the site and SMC suitability, and submit it to the ACF." })),
@@ -1369,7 +1436,7 @@ function editView(main, id) {
   function updateFindings() {
     if (!st.result) { findHost.replaceChildren(); justBox.hidden = true; return; }
     const vd = verdictOf(st.result, treat.value, parseFloat(est.value) || 0, RIDX);
-    findHost.replaceChildren(findings(Object.assign({ result: st.result, verdict: vd.v }, vd)));
+    findHost.replaceChildren(findings(Object.assign({ result: st.result, verdict: vd.v, geom: st.fc, scheme: scheme.value }, vd)));
     justBox.hidden = vd.v === "g"; justHead.textContent = "FRPIM check " + VERDICT[vd.v][0] + ": record why this work is needed";
     smcCompare();
   }
@@ -1386,7 +1453,7 @@ function editView(main, id) {
     try {
       const parsed = await readFile(f);
       if (!parsed.features.length) throw new Error("No polygon found in " + f.name + ". " + (parsed.notes.points ? parsed.notes.points + " point(s) " : "") + (parsed.notes.lines ? parsed.notes.lines + " open line(s) " : "") + "cannot be measured. Draw the boundary as a polygon and save the KML again.");
-      st.parsed = parsed; st.fileName = f.name; st.result = analyse(parsed.features);
+      st.parsed = parsed; st.fileName = f.name; st.result = analyse(parsed.features); st.fc = { type: "FeatureCollection", features: parsed.features };
       const n = [parsed.features.length + " polygon(s) read from " + f.name + ", " + st.result.total.toFixed(2) + " ha."];
       if (parsed.notes.closedLines) n.push(parsed.notes.closedLines + " closed GPS line(s) used as boundary."); if (parsed.notes.points) n.push(parsed.notes.points + " point(s) ignored.");
       fmsg.className = "okm"; fmsg.textContent = n.join(" ");
@@ -1396,7 +1463,7 @@ function editView(main, id) {
       refresh();
     } catch (e) { fmsg.className = "err"; fmsg.textContent = (e && e.message) || "The file could not be read."; }
   }
-  treat.addEventListener("change", updateFindings); est.addEventListener("input", later);
+  treat.addEventListener("change", updateFindings); est.addEventListener("input", later); scheme.addEventListener("change", updateFindings);
   const certData = () => ({ checks: certBoxes.map((b) => b.checked), smcSuit: radioVal(cert, "smcSuit"), smcWorks: checkVals(cert, "smcWorks"),
     water: radioVal(cert, "water"), note: cert.querySelector("#rc-note").value.trim(), just: just.value.trim(), at: new Date().toISOString(), by: me() });
   async function save(submit) {
@@ -1417,9 +1484,10 @@ function editView(main, id) {
     if (!geom) return fail("The KML is too detailed to store. Split it into smaller files.");
     const vd = verdictOf(st.result, d.treat, d.estArea || 0, RIDX);
     const w = w0 ? JSON.parse(JSON.stringify(w0)) : { id: nextId(RIDX, d.year), r: RIDX, range: M.name, createdAt: new Date().toISOString(), createdBy: me(), trail: [], status: "DRAFT" };
-    Object.assign(w, d, { fileName: st.fileName, geom, result: st.result, verdict: vd.v, reasons: vd.reasons, s12: vd.s12, s45: vd.s45, sPE: vd.sPE, sOut: vd.sOut, sOther: vd.sOther, matchPct: vd.matchPct, rfoCert: c, model: APP.model });
+    const ch = campaOf(st.fc);
+    Object.assign(w, d, { campa: ch.plots.length ? { ha: ch.ha, pct: ch.pct, plots: ch.plots.map((p) => ({ id: p.id, name: p.name, ha: p.ha })) } : null, fileName: st.fileName, geom, result: st.result, verdict: vd.v, reasons: vd.reasons, s12: vd.s12, s45: vd.s45, sPE: vd.sPE, sOut: vd.sOut, sOther: vd.sOther, matchPct: vd.matchPct, rfoCert: c, model: APP.model });
     if (!w0) trail(w, "Draft created", "KML " + st.fileName);
-    if (submit) { trail(w, w.status === "RET_RFO" ? "Revised, certified and resubmitted to ACF" : "Certified and submitted to ACF", "FRPIM " + VERDICT[vd.v][0] + ", " + fp(vd.s12) + " in Phase 1-2 · SMC: " + c.smcSuit + (c.smcWorks.length ? " (" + c.smcWorks.join(", ") + ")" : "")); w.status = "ACF"; w.submittedAt = new Date().toISOString(); }
+    if (submit) { trail(w, w.status === "RET_RFO" ? "Revised, certified and resubmitted to ACF" : "Certified and submitted to ACF", "FRPIM " + VERDICT[vd.v][0] + ", " + fp(vd.s12) + " in Phase 1-2 · SMC: " + c.smcSuit + (c.smcWorks.length ? " (" + c.smcWorks.join(", ") + ")" : "") + (campaConflict(ch, d.scheme) ? " · CAMPA land bank: " + ch.ha.toFixed(2) + " ha under scheme " + d.scheme : "")); w.status = "ACF"; w.submittedAt = new Date().toISOString(); }
     else if (w0) trail(w, "Draft updated", "");
     msg.className = "hint"; msg.textContent = "Saving…";
     try { await Store.put(w); toast(submit ? dispId(w.id) + " submitted to the ACF" : "Draft saved"); go({ v: "work", id: w.id }); }
@@ -1484,7 +1552,7 @@ function workView(main, id) {
   if (!w || (ROLE === "RFO" && w.r !== RIDX)) { main.append(el("div", { class: "card", text: "This work is not in your register." })); return; }
   const M = rOf(w);
   main.append(el("div", { class: "pagehead" }, el("div", null, el("div", { class: "eyebrow num", text: M.name + " Range · " + dispId(w.id) + (w.demo ? " · mock-drill example" : "") }), el("h1", { text: w.name }),
-    el("div", { class: "btns", style: "margin-top:10px" }, el("span", { class: "chip " + STATUS[w.status][1], text: STATUS[w.status][0] }), el("span", { class: "chip c-" + w.verdict, text: "FRPIM " + VERDICT[w.verdict][0] }), el("span", { class: "chip c-s", text: ha(w.result.total) + " ha" }), el("span", { class: "chip c-s" }, el("i", { class: "rdot", style: "background:" + M.colour }), M.name))),
+    el("div", { class: "btns", style: "margin-top:10px" }, el("span", { class: "chip " + STATUS[w.status][1], text: STATUS[w.status][0] }), el("span", { class: "chip c-" + w.verdict, text: "FRPIM " + VERDICT[w.verdict][0] }), el("span", { class: "chip c-s", text: ha(w.result.total) + " ha" }), el("span", { class: "chip c-s" }, el("i", { class: "rdot", style: "background:" + M.colour }), M.name), campaChip(w))),
     el("div", { class: "btns" }, el("button", { class: "btn ghost", type: "button", onclick: () => saveReport(w), text: "Download report" }), el("button", { class: "btn ghost", type: "button", onclick: () => go({ v: "works" }), text: "Register" }))));
   main.append(el("div", { class: "card" }, trackBar(w)));
   const left = el("div", { class: "grid" }), right = el("div", { class: "grid" });
@@ -1576,6 +1644,7 @@ function helpView(main) {
     el("div", { class: "card" }, el("h2", { text: "The FRPIM check" }), el("div", { class: "list" },
       el("div", null, el("span", { class: "chip c-g", text: "Green" }), " at least 50 % of the area in Phase 1-2 and no more than 10 % on protected or excluded land."),
       el("div", null, el("span", { class: "chip c-a", text: "Amber" }), " mixed priority: review in the field before approval."),
+      el("div", null, el("span", { class: "chip c-campa", text: "CAMPA land" }), " " + CAMPA.length + " CAMPA land-bank plots (" + Math.round(CAMPA.reduce((s, c) => s + c.ha, 0)).toLocaleString("en-IN") + " ha) are outlined in magenta on every map; the FRPIM colours inside stay visible. If a KML falls on CAMPA land and the scheme is not CAMPA, the RFO is warned at once, and the ACF and DCF see the same warning on the file."),
       el("div", null, el("span", { class: "chip c-r", text: "Red" }), " more than 40 % protected or excluded land (ANR in protected landscapes stays Amber below that), more than half in Phase 4-5, or mostly outside the range.")),
       el("div", { class: "hint", text: "Areas are measured on the " + SD.blocks.toLocaleString("en-IN") + " FRPIM blocks of 10 ha of Sub-division 2. The check also compares the proposed treatment with FRPIM's recommendation, the estimate area with the KML area, and the RFO's SMC assessment with FRPIM's SMC need." })),
     el("div", { class: "card" }, el("h2", { text: "Mock-drill accounts" }), el("div", { class: "tw" }, el("table", { class: "t" }, el("tbody", null,
@@ -1589,10 +1658,10 @@ function helpView(main) {
 /* ---------------- exports ---------------- */
 async function exportCSV(list) {
   const dl = await useCap("downloads"); if (!dl) { toast("Saving files is not available in this view"); return; }
-  const cols = ["Work ID", "Range", "Name", "Beat", "Scheme", "Year", "Treatment", "Estimate ha", "KML ha", "Phase 1-2 %", "Phase 4-5 %", "Protected/Excluded %", "Treatment agrees %", "FRPIM check", "Status", "Mean RNI", "Mean RFI", "Cost lakh", "Seedlings", "Proposed on", "Last action", "Last action on"];
+  const cols = ["Work ID", "Range", "Name", "Beat", "Scheme", "Year", "Treatment", "Estimate ha", "KML ha", "Phase 1-2 %", "Phase 4-5 %", "Protected/Excluded %", "Treatment agrees %", "FRPIM check", "CAMPA land ha", "CAMPA plots", "Status", "Mean RNI", "Mean RFI", "Cost lakh", "Seedlings", "Proposed on", "Last action", "Last action on"];
   const q = (v) => { const s = v == null ? "" : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const rows = list.map((w) => { const l = (w.trail || []).slice(-1)[0] || {};
-    return [dispId(w.id), rOf(w).name, w.name, w.beat, w.scheme, w.year, TREAT[w.treat], w.estArea, w.result.total.toFixed(2), w.s12, w.s45, w.sPE, w.matchPct, VERDICT[w.verdict][0], STATUS[w.status][0], w.result.rni, w.result.rfi, w.estCost, w.seedlings, dd(w.createdAt), l.action, l.at ? dd(l.at) : ""].map(q).join(","); });
+    return [dispId(w.id), rOf(w).name, w.name, w.beat, w.scheme, w.year, TREAT[w.treat], w.estArea, w.result.total.toFixed(2), w.s12, w.s45, w.sPE, w.matchPct, VERDICT[w.verdict][0], (() => { const h = campaOf(w.geom); return h.plots.length ? h.ha.toFixed(2) : ""; })(), campaOf(w.geom).plots.map((p) => p.id + " " + p.name).join("; "), STATUS[w.status][0], w.result.rni, w.result.rfi, w.estCost, w.seedlings, dd(w.createdAt), l.action, l.at ? dd(l.at) : ""].map(q).join(","); });
   const csv = "﻿" + cols.join(",") + "\n" + rows.join("\n") + "\n";
   try { await dl.save({ filename: "VanDrishti_SD2_register_" + new Date().toISOString().slice(0, 10) + ".csv", data: new Blob([csv], { type: "text/csv" }) }); toast("Register saved"); } catch (e) { toast("The file was not saved"); }
 }
@@ -1607,6 +1676,8 @@ async function saveReport(w) {
     "<p><b>Range:</b> " + esc(M.name) + " &nbsp; <b>Status:</b> " + esc(STATUS[w.status][0]) + " &nbsp; <b>FRPIM check:</b> <span style=\"color:" + vcol + "\">" + esc(VERDICT[w.verdict][0] + " · " + VERDICT[w.verdict][1]) + "</span></p>" +
     "<h2>Work details</h2><table><tr><th>Range</th><td>" + esc(M.name) + "</td><th>Beat</th><td>" + esc(w.beat) + "</td></tr><tr><th>Scheme</th><td>" + esc(w.scheme) + "</td><th>Work year</th><td>" + esc(w.year) + "</td></tr><tr><th>Treatment proposed</th><td>" + esc(TREAT[w.treat]) + "</td><th>KML file</th><td>" + esc(w.fileName) + "</td></tr><tr><th>Area in estimate</th><td>" + (w.estArea ? w.estArea.toFixed(2) + " ha" : "-") + "</td><th>Area in KML</th><td>" + r.total.toFixed(2) + " ha</td></tr><tr><th>Estimated cost</th><td>" + (w.estCost ? "₹ " + w.estCost.toFixed(2) + " lakh" : "-") + "</td><th>Seedlings</th><td>" + (w.seedlings || "-") + "</td></tr></table>" +
     "<h2>Treatment KML on the FRPIM maps</h2><div class=m>" + fig("n", "Map 1 · Restoration need") + fig("f", "Map 2 · Feasibility") + fig("p", "Map 3 · Priority phase") + "</div>" +
+    (() => { const h = campaOf(w.geom); if (!h.plots.length) return ""; const bad = campaConflict(h, w.scheme);
+      return "<h2>CAMPA land bank</h2><div class=v style=\"border-left-color:" + CAMPA_INK + "\"><b>" + h.ha.toFixed(2) + " ha (" + fp(h.pct) + ") of this KML lies on the CAMPA land bank" + (bad ? ". Scheme selected: " + esc(w.scheme) + ", not CAMPA." : ".") + "</b><ul>" + h.plots.map((p) => "<li>" + esc(p.id + " · " + p.name + " · " + p.ha.toFixed(2) + " ha") + "</li>").join("") + "</ul></div>"; })() +
     "<h2>FRPIM findings</h2><div class=v><b>" + esc(VERDICT[w.verdict][1]) + "</b><ul>" + (w.reasons || []).map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div>" +
     "<p>" + fp(w.s12) + " in Phase 1-2 · " + fp(w.sPE) + " protected or excluded · treatment agrees with FRPIM on " + (w.matchPct == null ? "-" : fp(w.matchPct)) + " of plantable area" + (r.rni != null ? " · mean RNI " + r.rni.toFixed(3) + ", RFI " + r.rfi.toFixed(3) : "") + "</p>" +
     "<table><tr><th>Priority (Map 3)</th><th class=n>ha</th><th class=n>%</th></tr>" + rows(PHASE, Object.assign({}, r.byPhase, { out: r.outside }), [1, 2, 3, 4, 5, 6, 7, "out"]) + "</table><br>" +

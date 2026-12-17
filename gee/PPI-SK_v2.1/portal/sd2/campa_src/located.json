@@ -1,0 +1,526 @@
+[
+ {
+  "file": "ઉમ્બોરા 2027_28 હે -100.kml",
+  "ha": 112.83,
+  "range": "RDF Khedbrahma",
+  "rIdx": 2,
+  "inBlocks": 111.3,
+  "beat": "Kheroj",
+  "phase": {
+   "2": 23.6,
+   "3": 26.3,
+   "4": 51.3,
+   "5": 10.0
+  },
+  "byRangeOutline": {
+   "RDF Poshina": 12.4,
+   "RDF Khedbrahma": 102.1
+  }
+ },
+ {
+  "file": "કોલંદ 30 હે એડવાન્સ.kml",
+  "ha": 39.73,
+  "range": "Poshina",
+  "rIdx": 0,
+  "inBlocks": 39.7,
+  "beat": "Poshina",
+  "phase": {
+   "2": 35.6,
+   "3": 3.3,
+   "7": 0.8
+  },
+  "byRangeOutline": {
+   "Poshina": 39.7
+  }
+ },
+ {
+  "file": "ચોલીયા સને 2027.28 કેમ્પા હે 20 ca.kml",
+  "ha": 27.45,
+  "range": "RDF Poshina",
+  "rIdx": 1,
+  "inBlocks": 27.4,
+  "beat": "Ganva",
+  "phase": {
+   "1": 7.9,
+   "2": 18.9,
+   "4": 0.6
+  },
+  "byRangeOutline": {
+   "RDF Poshina": 27.4
+  }
+ },
+ {
+  "file": "છોછર સને 2027.28 કેમ્પા હે.15 ca.kml",
+  "ha": 17.82,
+  "range": "RDF Poshina",
+  "rIdx": 1,
+  "inBlocks": 16.9,
+  "beat": "Ganva",
+  "phase": {
+   "3": 0.1,
+   "4": 1.2,
+   "5": 15.6
+  },
+  "byRangeOutline": {
+   "RDF Poshina": 17.8
+  }
+ },
+ {
+  "file": "દેમતી કેમ્પા હે ૨૦ સને ૨૦૨૭ ૨૮.kml",
+  "ha": 22.26,
+  "range": "RDF Poshina",
+  "rIdx": 1,
+  "inBlocks": 22.1,
+  "beat": "Demti",
+  "phase": {
+   "2": 0.7,
+   "3": 14.7,
+   "4": 5.6,
+   "7": 1.1
+  },
+  "byRangeOutline": {
+   "RDF Poshina": 22.3
+  }
+ },
+ {
+  "file": "નાના બાવળ 2027_28 હે -35.kml",
+  "ha": 70.82,
+  "range": "RDF Khedbrahma",
+  "rIdx": 2,
+  "inBlocks": 70.5,
+  "beat": "Kheroj",
+  "phase": {
+   "1": 56.6,
+   "2": 13.9
+  },
+  "byRangeOutline": {
+   "RDF Khedbrahma": 70.8
+  }
+ },
+ {
+  "file": "બાવળ કાઠિયા 2027_28 હે-25.kml",
+  "ha": 34.44,
+  "range": "RDF Khedbrahma",
+  "rIdx": 2,
+  "inBlocks": 30.2,
+  "beat": "Kheroj",
+  "phase": {
+   "1": 1.1,
+   "2": 22.0,
+   "3": 2.2,
+   "4": 4.8,
+   "5": 0.1
+  },
+  "byRangeOutline": {
+   "RDF Khedbrahma": 32.3
+  }
+ },
+ {
+  "file": "મીઠીવેડી હે ૨૦ સને ૨૦૨૭_૨૮.kml",
+  "ha": 29.43,
+  "range": "RDF Poshina",
+  "rIdx": 1,
+  "inBlocks": 29.3,
+  "beat": "Malvas",
+  "phase": {
+   "2": 1.6,
+   "3": 14.3,
+   "4": 7.8,
+   "5": 4.2,
+   "7": 1.4
+  },
+  "byRangeOutline": {
+   "RDF Poshina": 29.4
+  }
+ },
+ {
+  "file": "મોટા બાવળ હે -25 2027_28.kml",
+  "ha": 37.31,
+  "range": "RDF Khedbrahma",
+  "rIdx": 2,
+  "inBlocks": 36.9,
+  "beat": "Mota Baval",
+  "phase": {
+   "2": 1.0,
+   "3": 7.2,
+   "4": 16.1,
+   "5": 12.6
+  },
+  "byRangeOutline": {
+   "RDF Poshina": 1.8,
+   "RDF Khedbrahma": 36.6
+  }
+ },
+ {
+  "file": "સને 202728 હે.15.kml",
+  "ha": 20.48,
+  "range": "RDF Poshina",
+  "rIdx": 1,
+  "inBlocks": 20.2,
+  "beat": "Dantral",
+  "phase": {
+   "2": 0.6,
+   "4": 1.1,
+   "5": 6.4,
+   "7": 12.0
+  },
+  "byRangeOutline": {
+   "RDF Poshina": 20.4
+  }
+ },
+ {
+  "file": "ajavas he.100.kml",
+  "ha": 120.43,
+  "range": "Poshina",
+  "rIdx": 0,
+  "inBlocks": 119.9,
+  "beat": "Ajavas",
+  "phase": {
+   "2": 43.9,
+   "4": 10.0,
+   "5": 14.7,
+   "7": 51.2
+  },
+  "byRangeOutline": {
+   "Poshina": 120.4
+  }
+ },
+ {
+  "file": "bara he.25 campa plot 2027_28.kml",
+  "ha": 26.06,
+  "range": "Poshina",
+  "rIdx": 0,
+  "inBlocks": 26.1,
+  "beat": "Bedi",
+  "phase": {
+   "2": 0.5,
+   "4": 1.3,
+   "5": 23.5,
+   "6": 0.8
+  },
+  "byRangeOutline": {
+   "Poshina": 26.1
+  }
+ },
+ {
+  "file": "bedi he.45 cempa.kml",
+  "ha": 57.42,
+  "range": "Poshina",
+  "rIdx": 0,
+  "inBlocks": 57.4,
+  "beat": "Bedi",
+  "phase": {
+   "2": 6.3,
+   "3": 3.2,
+   "4": 10.6,
+   "5": 3.7,
+   "6": 13.9,
+   "7": 19.7
+  },
+  "byRangeOutline": {
+   "Poshina": 57.4
+  }
+ },
+ {
+  "file": "campa ca land bank goral 25he. kup no 7 2027-28 (1).kml",
+  "ha": 43.11,
+  "range": "Vadali",
+  "rIdx": 3,
+  "inBlocks": 42.1,
+  "beat": "Mudeti",
+  "phase": {
+   "3": 5.6,
+   "4": 17.5,
+   "5": 19.0
+  },
+  "byRangeOutline": {
+   "Vadali": 42.6
+  }
+ },
+ {
+  "file": "campa ca land bank goral 25he. kup no 7 2027-28.kml",
+  "ha": 43.11,
+  "range": "Vadali",
+  "rIdx": 3,
+  "inBlocks": 42.1,
+  "beat": "Mudeti",
+  "phase": {
+   "3": 5.6,
+   "4": 17.5,
+   "5": 19.0
+  },
+  "byRangeOutline": {
+   "Vadali": 42.6
+  }
+ },
+ {
+  "file": "campa ca land bank ruvach 2027-28 hec -15 cup -1.kml",
+  "ha": 20.37,
+  "range": "Vadali",
+  "rIdx": 3,
+  "inBlocks": 17.5,
+  "beat": "Isarvada",
+  "phase": {
+   "1": 13.4,
+   "2": 2.1,
+   "7": 1.9
+  },
+  "byRangeOutline": {
+   "Vadali": 17.9
+  }
+ },
+ {
+  "file": "campa ca land bank vasai 2027-28 he-30 kup no-3 & 4.kml",
+  "ha": 30.61,
+  "range": "Vadali",
+  "rIdx": 3,
+  "inBlocks": 4.9,
+  "beat": "Vasai",
+  "phase": {
+   "1": 3.0,
+   "4": 0.3,
+   "5": 1.5,
+   "7": 0.1
+  },
+  "byRangeOutline": {
+   "Vadali": 4.9
+  }
+ },
+ {
+  "file": "campa ca land bank vasai he-25 kup no -4 & 5.kml",
+  "ha": 26.08,
+  "range": "Vadali",
+  "rIdx": 3,
+  "inBlocks": 26.1,
+  "beat": "Vasai",
+  "phase": {
+   "1": 0.1,
+   "3": 12.2,
+   "4": 4.8,
+   "5": 2.1,
+   "6": 1.4,
+   "7": 5.5
+  },
+  "byRangeOutline": {
+   "Vadali": 26.1
+  }
+ },
+ {
+  "file": "chandarana he.25 kempa 2026-27.kml",
+  "ha": 29.16,
+  "range": "Poshina",
+  "rIdx": 0,
+  "inBlocks": 29.2,
+  "beat": "Poshina",
+  "phase": {
+   "2": 0.7,
+   "4": 7.6,
+   "5": 8.3,
+   "6": 4.2,
+   "7": 8.3
+  },
+  "byRangeOutline": {
+   "Poshina": 29.2
+  }
+ },
+ {
+  "file": "chandraana.kml",
+  "ha": 64.3,
+  "range": "Poshina",
+  "rIdx": 0,
+  "inBlocks": 64.3,
+  "beat": "Poshina",
+  "phase": {
+   "1": 0.5,
+   "2": 4.0,
+   "4": 2.5,
+   "5": 30.2,
+   "6": 19.9,
+   "7": 7.2
+  },
+  "byRangeOutline": {
+   "Poshina": 64.3
+  }
+ },
+ {
+  "file": "dharoi he 20.kml",
+  "ha": 20.53,
+  "range": "RDF Khedbrahma",
+  "rIdx": 2,
+  "inBlocks": 20.2,
+  "beat": "Dharoi",
+  "phase": {
+   "1": 4.6,
+   "2": 3.7,
+   "3": 2.2,
+   "4": 9.6
+  },
+  "byRangeOutline": {
+   "RDF Khedbrahma": 20.5
+  }
+ },
+ {
+  "file": "dikthali 90.00 ha..kml",
+  "ha": 102.92,
+  "range": "RDF Khedbrahma",
+  "rIdx": 2,
+  "inBlocks": 102.9,
+  "beat": "Digthali",
+  "phase": {
+   "1": 0.6,
+   "2": 29.2,
+   "3": 51.0,
+   "4": 12.0,
+   "5": 10.0
+  },
+  "byRangeOutline": {
+   "RDF Khedbrahma": 102.9
+  }
+ },
+ {
+  "file": "fagol campa he 30 2027_28.kml",
+  "ha": 36.74,
+  "range": "Vadali",
+  "rIdx": 3,
+  "inBlocks": 36.4,
+  "beat": "Golvada",
+  "phase": {
+   "2": 1.4,
+   "3": 3.1,
+   "5": 27.6,
+   "7": 4.3
+  },
+  "byRangeOutline": {
+   "Vadali": 36.4
+  }
+ },
+ {
+  "file": "golvada campa he 40 2027_28.kml",
+  "ha": 42.1,
+  "range": "Vadali",
+  "rIdx": 3,
+  "inBlocks": 40.6,
+  "beat": "Golvada",
+  "phase": {
+   "5": 40.6
+  },
+  "byRangeOutline": {
+   "Vadali": 41.2
+  }
+ },
+ {
+  "file": "jotasan 30h ca...kml",
+  "ha": 34.75,
+  "range": "RDF Poshina",
+  "rIdx": 1,
+  "inBlocks": 34.7,
+  "beat": "Kotda",
+  "phase": {
+   "2": 8.9,
+   "3": 7.8,
+   "4": 15.5,
+   "5": 2.5
+  },
+  "byRangeOutline": {
+   "RDF Poshina": 34.7
+  }
+ },
+ {
+  "file": "kalikankar.kml",
+  "ha": 36.87,
+  "range": "Poshina",
+  "rIdx": 0,
+  "inBlocks": 36.9,
+  "beat": "Kalikankar",
+  "phase": {
+   "1": 1.7,
+   "2": 14.3,
+   "3": 0.4,
+   "4": 20.4
+  },
+  "byRangeOutline": {
+   "Poshina": 36.9
+  }
+ },
+ {
+  "file": "mamapipala he. 55 campa.kml",
+  "ha": 67.06,
+  "range": "Poshina",
+  "rIdx": 0,
+  "inBlocks": 67.1,
+  "beat": "Mamana Pipla",
+  "phase": {
+   "2": 6.7,
+   "3": 6.6,
+   "5": 28.3,
+   "6": 25.5
+  },
+  "byRangeOutline": {
+   "Poshina": 67.1
+  }
+ },
+ {
+  "file": "mamapipla.kml",
+  "ha": 31.11,
+  "range": "Poshina",
+  "rIdx": 0,
+  "inBlocks": 30.1,
+  "beat": "Mamana Pipla",
+  "phase": {
+   "2": 0.6,
+   "3": 0.6,
+   "4": 6.6,
+   "5": 2.4,
+   "7": 19.7
+  },
+  "byRangeOutline": {
+   "Poshina": 31.1
+  }
+ },
+ {
+  "file": "matarvada 20 h. ca.kml",
+  "ha": 29.5,
+  "range": "RDF Poshina",
+  "rIdx": 1,
+  "inBlocks": 28.8,
+  "beat": "Vinchhi",
+  "phase": {
+   "1": 14.4,
+   "2": 14.0,
+   "7": 0.3
+  },
+  "byRangeOutline": {
+   "RDF Poshina": 29.1
+  }
+ },
+ {
+  "file": "petachapra 25.00 ha..kml",
+  "ha": 44.31,
+  "range": "Poshina",
+  "rIdx": 0,
+  "inBlocks": 41.2,
+  "beat": "Poshina",
+  "phase": {
+   "2": 27.5,
+   "3": 12.0,
+   "5": 1.7
+  },
+  "byRangeOutline": {
+   "Poshina": 44.3
+  }
+ },
+ {
+  "file": "songadh.kml",
+  "ha": 29.64,
+  "range": "Poshina",
+  "rIdx": 0,
+  "inBlocks": 28.8,
+  "beat": "Padapat",
+  "phase": {
+   "6": 28.8
+  },
+  "byRangeOutline": {
+   "Poshina": 29.6
+  }
+ }
+]

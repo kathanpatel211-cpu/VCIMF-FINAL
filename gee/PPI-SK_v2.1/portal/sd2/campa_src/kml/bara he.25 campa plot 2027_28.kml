@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document id="1l9aaojrI003_7vwbm0meElAcwPSefxRS">
+	<name>Bara he.25 campa plot 2027/28</name>
+	<gx:CascadingStyle kml:id="__managed_style_21165B3A2F3F5B6349D9">
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>0.793636</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_12F79A31083F5B6349D9">
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>0.529091</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_020C41F91E3F5B6349D9">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_12F79A31083F5B6349D9</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_21165B3A2F3F5B6349D9</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Placemark id="5C38DB8F3F000001">
+		<name>Bara he.25 cempa 2027/28</name>
+		<LookAt>
+			<longitude>72.99007158591313</longitude>
+			<latitude>24.39794832751106</latitude>
+			<altitude>453.5553110064616</altitude>
+			<heading>354.9786614641949</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>2214.735506822763</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_020C41F91E3F5B6349D9</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						72.99438324654702,24.39539159297963,0 72.99762036990015,24.39672015578786,0 72.99749033077335,24.39736052355054,0 72.99689344247047,24.39822901449607,0 72.99585744663842,24.39978023471118,0 72.99548413880579,24.40032830213236,0 72.9948678202821,24.40069063534159,0 72.99451939189116,24.40083443905018,0 72.99424039904767,24.4008327637657,0 72.99361968059507,24.40083139703797,0 72.99253414308652,24.40188171821624,0 72.99243244065559,24.40218704960805,0 72.99208464751651,24.40242144922248,0 72.9915534690182,24.40276726707766,0 72.99080083479076,24.40306264222591,0 72.990189408471,24.40292393909066,0 72.99053079431903,24.402411083765,0 72.9911397698956,24.40209748840773,0 72.9914075684333,24.40183545281409,0 72.99132139314564,24.40164151750627,0 72.99110089000273,24.40125965714062,0 72.99057664848783,24.40052697249978,0 72.99011601077473,24.4002183515697,0 72.99018133920954,24.39989012486907,0 72.99027938822356,24.39952110090205,0 72.99044545619185,24.39901623943053,0 72.99082390526587,24.39888243679838,0 72.99116519101754,24.39900415253805,0 72.99135180898942,24.39928917942641,0 72.99196976200734,24.39954063020641,0 72.99233092852332,24.39959467114267,0 72.9927410722389,24.39978787292117,0 72.99348195134247,24.39786055682076,0 72.99438324654702,24.39539159297963,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+</Document>
+</kml>

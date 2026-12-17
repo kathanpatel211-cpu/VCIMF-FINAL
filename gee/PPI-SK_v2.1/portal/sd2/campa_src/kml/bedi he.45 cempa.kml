@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document id="19LVmEsV5DhOBk36A3JaCHwQtGcE2rdWw">
+	<name>Bedi he.45 cempa</name>
+	<gx:CascadingStyle kml:id="__managed_style_0691F30C313F65BFCB56">
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2.18182</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_16D4FC65173F65BFCB55">
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>1.45455</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_0AE90042A63F65BFCB55">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_16D4FC65173F65BFCB55</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0691F30C313F65BFCB56</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Placemark id="07CA3572C13F6547B735">
+		<name>Bedi he.40</name>
+		<snippet></snippet>
+		<LookAt>
+			<longitude>72.98917236566666</longitude>
+			<latitude>24.42650984716552</latitude>
+			<altitude>436.9008345883594</altitude>
+			<heading>15.72925470690424</heading>
+			<tilt>4.763608322215802</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>3566.200002099504</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0AE90042A63F65BFCB55</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						72.99067760644125,24.42488871144672,0 72.99058794715242,24.42529214097011,0 72.98995611688717,24.42560829474931,0 72.98981144267646,24.42614751761641,0 72.99030884727327,24.42638012660252,0 72.99026945291985,24.42664361827231,0 72.99051601385003,24.42748346069349,0 72.99023900936547,24.42801139668789,0 72.99042728798011,24.42840435475866,0 72.9911202394247,24.42846865955177,0 72.99091052704631,24.4289309352392,0 72.99073080811709,24.42941739238195,0 72.99142596719963,24.43011890969975,0 72.99161021216254,24.43068527236766,0 72.99090927584713,24.43141433378378,0 72.99030325436046,24.43113170203566,0 72.99000679468091,24.43118052141126,0 72.98997794261531,24.43158697888081,0 72.98967862611093,24.43186518464061,0 72.98917843730693,24.43086028789054,0 72.98868889464087,24.43009139541228,0 72.98799286564545,24.42933987093531,0 72.98714945932475,24.4285392775297,0 72.9862069093039,24.42817865108262,0 72.98594441558562,24.42940762165761,0 72.98478885507136,24.4296597925202,0 72.98390029349049,24.43058062753242,0 72.98217384097877,24.43098062510006,0 72.98018433932616,24.43008151989829,0 72.97939783076774,24.42873770135294,0 72.97962330660799,24.42824093810585,0 72.98100615596945,24.4276196824289,0 72.98441773884505,24.42750582957654,0 72.98405951343787,24.42681565174008,0 72.98411244083945,24.42617743360868,0 72.98447226096535,24.42503109481389,0 72.98646289778189,24.42435520860671,0 72.98729672140371,24.42360665126864,0 72.98871924986419,24.42298730172907,0 72.99006452373044,24.42287173647894,0 72.99073944562478,24.4227851844458,0 72.99077913231199,24.42344412928506,0 72.99005297255354,24.42391837491172,0 72.98929594965801,24.42394782986544,0 72.98929223087946,24.42438426600764,0 72.99067760644125,24.42488871144672,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+</Document>
+</kml>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>Campa CA Land Bank Ruvach 2027-28 hec -15 cup -1</name>
+	<gx:CascadingStyle kml:id="__managed_style_233A2372063F64D2FF38">
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_1DFC84FA103F64D2FF38">
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2.66667</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_06599EC2043F64D2FF38">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_1DFC84FA103F64D2FF38</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_233A2372063F64D2FF38</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Placemark id="0146E9F1D33F64CF3EA6">
+		<name>Campa CA Land Bank Ruvach 2027-28 hec 15 cup -1</name>
+		<LookAt>
+			<longitude>73.07710282466257</longitude>
+			<latitude>23.73464429953876</latitude>
+			<altitude>228.9390070508388</altitude>
+			<heading>203.2699144414433</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>3189.841402012389</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_06599EC2043F64D2FF38</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						73.07790324821947,23.73052300677298,0 73.07971610671487,23.73581117952397,0 73.08052040741075,23.73706327811396,0 73.07954882971939,23.73761541227986,0 73.07851655717845,23.73643428389197,0 73.07766711696881,23.73590960486607,0 73.07665615162986,23.73589521833454,0 73.07567254145719,23.73483396454869,0 73.07530632465016,23.73425827257088,0 73.07522519846057,23.73381633445396,0 73.07538461782838,23.73312722624664,0 73.07524029114946,23.73212318699342,0 73.07643583973648,23.73164649155754,0 73.07713276230102,23.73096379240276,0 73.07790324821947,23.73052300677298,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+</Document>
+</kml>

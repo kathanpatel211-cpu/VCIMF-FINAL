@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>Golvada Campa He 40 2027_28.kml</name>
+	<StyleMap id="__managed_style_0FD64AEE333F64EE57C9">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0FD64AEE333F64EE57C9_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0FD64AEE333F64EE57C9_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_0FD64AEE333F64EE57C9_highlight">
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+			<LineStyle>
+				<color>ff2f2fd3</color>
+				<width>6.4</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0FD64AEE333F64EE57C9_normal">
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+			<LineStyle>
+				<color>ff2f2fd3</color>
+				<width>4.26667</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<Placemark id="0C1125FDB33F64EDDB59">
+		<name>golvada Campa He 30 2027/28</name>
+		<LookAt>
+			<longitude>72.84135154694785</longitude>
+			<latitude>23.90207239182199</latitude>
+			<altitude>198.4809331618895</altitude>
+			<heading>358.233241882517</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>2073.081250946853</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0FD64AEE333F64EE57C9</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						72.84136249865409,23.90203390573365,0 72.84155081538488,23.90067329341845,0 72.8421360881951,23.90100458758242,0 72.84271955235832,23.90152174240052,0 72.84337291887947,23.90185756263607,0 72.84439996673173,23.90218218562818,0 72.84526357618871,23.90250651972756,0 72.84607205485375,23.90262225682766,0 72.84657849185733,23.90265295423437,0 72.84647479602909,23.90255373187459,0 72.84697779488722,23.90235573651842,0 72.84695872159926,23.90191652736845,0 72.84628084992418,23.90125912561892,0 72.84551924795132,23.90084741414319,0 72.84588325718941,23.89957893544453,0 72.84599628693621,23.89873063030697,0 72.84593033945889,23.8985510452213,0 72.84641407002336,23.89790131549287,0 72.84632080983496,23.89751991671437,0 72.84682455487133,23.89775239736547,0 72.84715267298022,23.89798998258996,0 72.84730564188786,23.89877979616451,0 72.84735333583365,23.899857413972,0 72.84950367240259,23.90061154770967,0 72.85102791738615,23.90224294324944,0 72.84932646198261,23.90470607789505,0 72.84707401664829,23.90522028788989,0 72.8461589960831,23.90496934806094,0 72.8454697535167,23.90521795322558,0 72.84461672402161,23.90507948085603,0 72.84235144237461,23.9057365339938,0 72.84090143189312,23.90518310127319,0 72.8424320638092,23.90240582424007,0 72.84136249865409,23.90203390573365,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+		<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1155"></atom:link>
+	</Placemark>
+</Document>
+</kml>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document id="document">
+	<name>દેમતી કેમ્પા હે ૨૦ સને ૨૦૨૭ ૨૮</name>
+	<gx:CascadingStyle kml:id="__managed_style_0A322108AD3F65D2C21A_highlight">
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff3c8e38</color>
+				<width>4.70588</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0A322108AD3F65D2C21A_normal">
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff3c8e38</color>
+				<width>3.13726</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_0A322108AD3F65D2C21A">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0A322108AD3F65D2C21A_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0A322108AD3F65D2C21A_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Placemark id="0D027DF8623F65D14DEF">
+		<name>Untitled measurement</name>
+		<LookAt>
+			<longitude>73.09680437859041</longitude>
+			<latitude>24.2798770399165</latitude>
+			<altitude>316.154371611795</altitude>
+			<heading>348.7233148674704</heading>
+			<tilt>0</tilt>
+			<gx:fovy>34.99999999989048</gx:fovy>
+			<range>1574.333430150873</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0A322108AD3F65D2C21A</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						73.09541438715159,24.27991400589629,0 73.09561142736624,24.27953263808911,0 73.09569477744567,24.27920346631404,0 73.09581855128768,24.27865579374506,0 73.09602563782397,24.27827478694453,0 73.09588719924973,24.27790548705802,0 73.09589999387431,24.27765405584695,0 73.09602496293847,24.27710975785795,0 73.0962510580168,24.27668093603469,0 73.09659131828502,24.27605107866606,0 73.09723593836249,24.27615846792482,0 73.09781496264362,24.27655135135712,0 73.0983398914439,24.27688323153092,0 73.09875308829217,24.27675641466123,0 73.09888845806198,24.27706079711131,0 73.09856240212025,24.27750659319917,0 73.09905009756605,24.27782130238401,0 73.09953640758498,24.27810363885876,0 73.09981956623177,24.27794188498957,0 73.10003470699155,24.27766158413871,0 73.10012634834597,24.27724502045579,0 73.1003523745574,24.27700773091903,0 73.1006682978706,24.27775212089499,0 73.1006306276666,24.27832248929134,0 73.10010667791981,24.27894654534496,0 73.10033391176636,24.27923430534202,0 73.10061910999281,24.27872386646053,0 73.10108864969335,24.27895073555736,0 73.10075180698588,24.2794273600548,0 73.10166893869479,24.27950384639116,0 73.102055945655,24.27980892141538,0 73.10145416317691,24.28041203648373,0 73.10096995882104,24.28040363524354,0 73.09989185082422,24.28090853859048,0 73.09875714616553,24.28073350426983,0 73.09714421295477,24.28128298830041,0 73.09649858106815,24.2806198391113,0 73.09551220105187,24.28016850878372,0 73.09541438715159,24.27991400589629,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+</Document>
+</kml>

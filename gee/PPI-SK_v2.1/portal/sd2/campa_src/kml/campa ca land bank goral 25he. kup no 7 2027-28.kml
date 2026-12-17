@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document id="document">
+	<name>Campa CA Land bank goral 25he. kup no 7 2027-28</name>
+	<gx:CascadingStyle kml:id="__managed_style_08107CF56A3F5B87E58A_highlight">
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_08107CF56A3F5B87E58A_normal">
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>1.33333</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_08107CF56A3F5B87E58A">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_08107CF56A3F5B87E58A_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_08107CF56A3F5B87E58A_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Placemark id="002EEDBA8E3F5B87E578">
+		<name>Untitled measurement</name>
+		<LookAt>
+			<longitude>73.1715919770988</longitude>
+			<latitude>23.87292700617254</latitude>
+			<altitude>315.0392878199643</altitude>
+			<heading>25.34619243874334</heading>
+			<tilt>0</tilt>
+			<gx:fovy>30.00005832457532</gx:fovy>
+			<range>6048.538323085523</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_08107CF56A3F5B87E58A</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						73.17584620328495,23.87437684014751,0 73.17597786659007,23.87691989216601,0 73.17374485184035,23.87766554916428,0 73.1683041139531,23.87726723647813,0 73.17019158734962,23.87331587989446,0 73.17152360798325,23.87143402208086,0 73.17263572173604,23.87057462120801,0 73.17356984790976,23.86855960405671,0 73.17356984790976,23.86855960405671,0 73.1752917111038,23.86969934688424,0 73.17432275981426,23.8710274432289,0 73.17384333320668,23.87237086525899,0 73.17487706455104,23.87340124712511,0 73.17584620328495,23.87437684014751,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+</Document>
+</kml>

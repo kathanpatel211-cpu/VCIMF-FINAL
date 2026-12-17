@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>મોટા બાવળ હે -25 2027/28</name>
+	<gx:CascadingStyle kml:id="__managed_style_0406D9098C3F6521C534">
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2f2fd3</color>
+				<width>3</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_04E32BEF763F6521C532">
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2f2fd3</color>
+				<width>2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_056E6C44E53F6521C531">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_04E32BEF763F6521C532</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0406D9098C3F6521C534</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Placemark id="03BB3459683F652147EC">
+		<name>મોટા બાવળ હે -25 2027/28</name>
+		<LookAt>
+			<longitude>73.05114783230299</longitude>
+			<latitude>24.21574804901869</latitude>
+			<altitude>279.7019552893331</altitude>
+			<heading>31.60849888640618</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1098.798902217677</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_056E6C44E53F6521C531</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						73.0510754904785,24.21572733375286,0 73.05512892354636,24.21409231981296,0 73.05544267860444,24.22042834946467,0 73.0509729619485,24.22359292608843,0 73.05010408094807,24.22006321356917,0 73.0502321972013,24.21925760881263,0 73.05194443693829,24.21843861207137,0 73.05136995032609,24.21741458997241,0 73.05047816242315,24.21724795079567,0 73.05021759853504,24.21608377871535,0 73.0510754904785,24.21572733375286,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+</Document>
+</kml>

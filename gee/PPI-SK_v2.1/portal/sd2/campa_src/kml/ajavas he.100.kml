@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>ajavas he.100.kml</name>
+	<StyleMap id="m_ylw-pushpin">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#s_ylw-pushpin</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#s_ylw-pushpin_hl</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Style id="s_ylw-pushpin">
+		<IconStyle>
+			<scale>1.1</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+		<LineStyle>
+			<width>4.2</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<Style id="s_ylw-pushpin_hl">
+		<IconStyle>
+			<scale>1.3</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+		<LineStyle>
+			<width>4.2</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<Placemark>
+		<name>ajavas he.100 cemapa</name>
+		<styleUrl>#m_ylw-pushpin</styleUrl>
+		<Polygon>
+			<tessellate>1</tessellate>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						73.04350524590795,24.42571493249441,0 73.04477866585988,24.42553340071067,0 73.04598427242452,24.42600887228501,0 73.04701539348903,24.42660590904706,0 73.04692545727495,24.42729058259076,0 73.04678225105523,24.42788940930186,0 73.04613543781211,24.42863371147187,0 73.04612006625362,24.42898005401658,0 73.04590908318424,24.42932452993125,0 73.04581988167671,24.42980880199491,0 73.04628916301307,24.43026334129522,0 73.04605725918078,24.4315085614004,0 73.04564650460651,24.43237814106909,0 73.04448665681549,24.43485708270309,0 73.04339380324474,24.43430106215246,0 73.04288727417384,24.43387672874088,0 73.03808366061955,24.43546158545314,0 73.03685717993841,24.43584963660725,0 73.03571832756231,24.43165083267387,0 73.03523985969214,24.42939649848435,0 73.03370629624253,24.42731828623688,0 73.03466241580708,24.42351993708277,0 73.03900777189058,24.42456506056044,0 73.04219876863294,24.42578212903287,0 73.04295851611262,24.42598308225147,0 73.04350524590795,24.42571493249441,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+		<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1155"></atom:link>
+	</Placemark>
+</Document>
+</kml>

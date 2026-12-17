@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document id="document">
+	<name>મીઠીવેડી હે ૨૦ સને ૨૦૨૭/૨૮</name>
+	<gx:CascadingStyle kml:id="__managed_style_240C05B3113F600CD83F">
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>1.9995</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_113CDC51513F600CD83F">
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>1.333</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_0747251A583F600CD83F">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_113CDC51513F600CD83F</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_240C05B3113F600CD83F</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Placemark id="0D7C0E29163F600AABC5">
+		<name>મીઠિવેડી હે 20 સને ૨૦૨૭/૨૮</name>
+		<LookAt>
+			<longitude>73.08757059924766</longitude>
+			<latitude>24.26323126363309</latitude>
+			<altitude>298.6641932367305</altitude>
+			<heading>89.59888621550535</heading>
+			<tilt>0</tilt>
+			<gx:fovy>34.99999999995275</gx:fovy>
+			<range>2258.398581021466</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0747251A583F600CD83F</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						73.08754716052043,24.26323922061452,0 73.08603454378624,24.26173576003002,0 73.08552618944458,24.26096362740439,0 73.08543490980691,24.25912553304429,0 73.08607190086236,24.25802305181619,0 73.08676725465169,24.25871336929792,0 73.087357892631,24.25879961967704,0 73.08766201056726,24.25935044617846,0 73.08796654049013,24.25977560096115,0 73.08865140833734,24.25859266140503,0 73.08961305676604,24.25781464158712,0 73.09030430438098,24.25637505106647,0 73.09084702883722,24.25591176263323,0 73.09153846680536,24.2569884060683,0 73.09182052175501,24.25893066608354,0 73.09192463055152,24.25935412820254,0 73.09145111523642,24.25993663010103,0 73.09106252316134,24.26083968212725,0 73.09067412456577,24.26209823346698,0 73.08896232899338,24.26272502660042,0 73.08858781948278,24.26301577245342,0 73.08754716052043,24.26323922061452,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+</Document>
+</kml>
