@@ -428,8 +428,9 @@ import sys
 target = 'scripts/FRPIM_v22_SABARKANTHA_DIVISION.js'
 argv = sys.argv[:]
 opts = {}
-while '--subset' in argv or '--name' in argv or '--title' in argv:
-    for k in ('--subset', '--name', '--title'):
+FLAGS = ('--subset', '--name', '--title', '--anchor-ranges', '--tile-scale')
+while any(k in argv for k in FLAGS):
+    for k in FLAGS:
         if k in argv:
             i = argv.index(k); opts[k] = argv[i + 1]; del argv[i:i + 2]
 sys.argv = argv
@@ -445,6 +446,32 @@ if '--subset' in opts:
                  (" *  7 ranges, ~81,000 ha of forest, ~8,000 blocks of 10 ha", " *  " + tt + ": " + ', '.join(n.strip() for n, c in pairs))):
         assert out.count(x) == 1, x
         out = out.replace(x, y)
+if '--tile-scale' in opts:
+    x = "  TILE_SCALE: 8,                   // a task fails with \"memory\" -> 16"
+    assert out.count(x) == 1, x
+    out = out.replace(x, "  TILE_SCALE: " + opts['--tile-scale'] + ",                  // smaller pieces = safer for large ranges")
+if '--anchor-ranges' in opts:
+    # One scoring scale for several sub-divisions: the anchors are computed over the landscape of OTHER
+    # ranges (e.g. Sub-division 2 + 20 km) with exactly the same code, so indicator scores are on that scale.
+    # e.g. --anchor-ranges "Poshina,Rdf Poshina,Rdf Khedbrahma,Vadali"
+    names = [n.strip() for n in opts['--anchor-ranges'].split(',')]
+    x = "  LOCAL_BUFFER_KM: 20,             // anchor landscape = division + this buffer"
+    assert out.count(x) == 1, x
+    out = out.replace(x, "  // ONE SCALE FOR THE DIVISION: the scoring scale (anchors) is computed over these ranges + the buffer,\n"
+                         "  // exactly as in their own run, so the blocks here are scored on the same scale. [] = the ranges above.\n"
+                         "  ANCHOR_RANGES: [" + ', '.join("'%s'" % n for n in names) + "],\n" + x)
+    x = "        var refGeom = AOI.simplify(250).buffer(CFG.LOCAL_BUFFER_KM * 1000, 500);"
+    assert out.count(x) == 1, x
+    out = out.replace(x, "        var ANCH_RANGES = SETTINGS.ANCHOR_RANGES || [];\n"
+                         "        var ANCH_AOI = ANCH_RANGES.length ? AOI_ALL.filter(ee.Filter.inList(CFG.RANGE_FIELD, ANCH_RANGES)).geometry().dissolve({maxError: 1}) : AOI;\n"
+                         "        if (ANCH_RANGES.length) print('Scoring scale taken from: ' + ANCH_RANGES.join(', ') + ' + ' + CFG.LOCAL_BUFFER_KM + ' km (one scale for the division).');\n"
+                         "        var refGeom = ANCH_AOI.simplify(250).buffer(CFG.LOCAL_BUFFER_KM * 1000, 500);")
+    x = "            print('Anchors ready — building the range layers and export tasks.');"
+    assert out.count(x) == 1, x
+    out = out.replace(x, x + "\n"
+                         "            print('Anchor values (scoring scale):', dict);\n"
+                         "            Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, dict).set('anchor_ranges', ANCH_RANGES.join(', '))]),\n"
+                         "              description: 'FRPIM_v22_anchors_' + CFG.RANGE_NAME, folder: CFG.DRIVE_FOLDER, fileNamePrefix: 'FRPIM_v22_anchors_' + CFG.RANGE_NAME, fileFormat: 'CSV'});")
 if len(sys.argv) >= 3:
     # another Earth Engine project: python build_frpim_division.py AOI_ASSET ASSET_ROOT [OUTFILE]
     aoi, root = sys.argv[1], sys.argv[2].rstrip('/') + '/'

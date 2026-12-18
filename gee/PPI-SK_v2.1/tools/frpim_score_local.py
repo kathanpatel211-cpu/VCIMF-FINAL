@@ -164,7 +164,10 @@ def cls3(x):
 
 
 # ------------------------------------------------------------------ RUN 2
-def score(features):
+def score(features, frozen=None, ref_features=None):
+    """frozen: a scoring log (e.g. SD2's) whose weights, exponents and class breaks are reused unchanged
+    (one scale for the whole division). ref_features: that area's prepared blocks, so the Monte Carlo can
+    take each draw's class breaks from the reference blocks under the same draw (exact frozen reliability)."""
     P = [f['properties'] for f in features]
     n_all = len(P)
     in_m = [p for p in P if int(num(p, 'excluded')) == 0 and int(num(p, 'excluded_c8')) == 0]
@@ -252,8 +255,16 @@ def score(features):
     for gk in G_KEYS:
         assert abs(sum(W[k] for k in GROUPS[gk]) - GP[gk]) < 1e-6
     cv_text = ' | '.join(cv_log) if cv_log else 'none'
+    own = dict(weights=dict(W), cv_guard=cv_text, collinearity=col_log or 'none')
+    if frozen:   # one scale for the division: this area's own diagnosis is kept for information only
+        W = {k: float(frozen['weights'][k]) for k in PARAMS}
+        assert abs(sum(W[k] for k in N_KEYS) - 100) < 1e-6
+        cv_text = 'frozen: ' + str(frozen['cv_guard'])
+        col_log = ['frozen: ' + str(c) for c in (frozen['collinearity'] if isinstance(frozen['collinearity'], list) else [frozen['collinearity']])]
     # indices
     em = 0.65 * GP['M'] / (GP['M'] + GP['S']); es = 0.65 * GP['S'] / (GP['M'] + GP['S'])
+    if frozen:
+        assert max(abs(em - frozen['exponents'][0]), abs(es - frozen['exponents'][1])) < 1e-9, 'exponents differ from the frozen log'
 
     def group_score(p, gk, swap=None):
         return sum(num(p, (swap or {}).get(k, k)) * W[k] for k in GROUPS[gk]) / GP[gk]
@@ -276,6 +287,10 @@ def score(features):
     I = [cut(0.2), cut(0.4), cut(0.6), cut(0.8)]
     br_of = lambda a: [float(v) for v in np.sort(np.asarray(a, float))[I]]
     BR_RNI = br_of([p['RNI'] for p in ret]); BR_RFI = br_of([p['RFI'] for p in ret])
+    own['rni_breaks'], own['rfi_breaks'] = BR_RNI, BR_RFI
+    if frozen:
+        BR_RNI = [float(x) for x in frozen['rni_breaks']]; BR_RFI = [float(x) for x in frozen['rfi_breaks']]
+    method = 'frozen' if frozen else 'quantile'
     cls5 = lambda v, b: 1 + sum(v >= x for x in b)
     for p in P:
         inm = int(num(p, 'excluded')) == 0
@@ -289,7 +304,7 @@ def score(features):
                  need_map=nc if inm else tail, feas_map=fc if inm else tail, phase_map=code,
                  phase_code=ph if inm else 0, phase=str(ph) if inm else '', priority_class=PHASE_ORDER[code - 1],
                  priority_code_map=code, class_code=code, phase_note=PHASE_TEXT[PHASE_ORDER[code - 1]],
-                 RPS=p['RNI'] * 0.6 + p['RFI'] * 0.4 if inm else 0, class_method='quantile',
+                 RPS=p['RNI'] * 0.6 + p['RFI'] * 0.4 if inm else 0, class_method=method,
                  rni_breaks=', '.join('%.4f' % x for x in BR_RNI), rfi_breaks=', '.join('%.4f' % x for x in BR_RFI))
         # intervention (rule order 1..11)
         M, S, canopy = p['M'], p['S'], num(p, 'canopy_pct')
@@ -317,24 +332,26 @@ def score(features):
                  site_class='M-%s/S-%s' % (cls3(M), cls3(S)), species_group=sp,
                  v21_category=None, change_type='NOT_IN_V21', change_code=5)
     # Monte Carlo (array engine)
-    NMAT = np.array([[num(p, k) for k in N_KEYS] for p in ret]); FMAT = np.array([[num(p, k) for k in F_KEYS] for p in ret])
-    F5O = np.array([num(p, 'F5_opt') for p in ret]); F5P = np.array([num(p, 'F5_pes') for p in ret]); F5C = FMAT[:, F_KEYS.index('F5')]
-
-    def groups_from(wF):
-        out = {}
+    def mats(rows):
+        NM = np.array([[num(p, k) for k in N_KEYS] for p in rows]); FM = np.array([[num(p, k) for k in F_KEYS] for p in rows])
+        F5O = np.array([num(p, 'F5_opt') for p in rows]); F5P = np.array([num(p, 'F5_pes') for p in rows]); F5C = FM[:, F_KEYS.index('F5')]
+        G = {}
         for gk in G_KEYS:
-            tot = sum(wF[k] for k in GROUPS[gk])
-            v = np.array([wF[k] / tot if GROUP_OF[k] == gk and tot > 0 else 0 for k in F_KEYS])
-            out[gk] = FMAT @ v
-        return out
-    BASEG = groups_from(W)
-    dS = W['F5'] / GP['S']
-    S_OPT = BASEG['S'] + (F5O - F5C) * dS
-    S_PES = BASEG['S'] + (F5P - F5C) * dS
+            tot = sum(W[k] for k in GROUPS[gk])
+            G[gk] = FM @ np.array([W[k] / tot if GROUP_OF[k] == gk and tot > 0 else 0 for k in F_KEYS])
+        dS = W['F5'] / GP['S']
+        return NM, G, G['S'] + (F5O - F5C) * dS, G['S'] + (F5P - F5C) * dS
+    NMAT, BASEG, S_OPT, S_PES = mats(ret)
+    REF = None
+    if frozen and ref_features is not None:
+        rret = sorted([f['properties'] for f in ref_features if int(num(f['properties'], 'excluded')) == 0], key=lambda p: p['block_id'])
+        RN = len(rret); rcut = lambda q: max(math.ceil(RN * q) - 1, 0)
+        REF = mats(rret) + ([rcut(0.2), rcut(0.4), rcut(0.6), rcut(0.8)],)
+    mc_breaks = ('own quantiles per draw' if not frozen else
+                 ('reference blocks per draw (%d blocks)' % len(REF[0]) if REF else 'frozen breaks held fixed (no reference blocks given)'))
     PH = np.array(CFG['PHASE'])
 
-    def phase_of(rni, rfi):
-        bn = np.sort(rni)[I]; bf = np.sort(rfi)[I]
+    def phase_of(rni, rfi, bn, bf):
         nc = 1 + (rni[:, None] >= bn[None, :]).sum(1); fc = 1 + (rfi[:, None] >= bf[None, :]).sum(1)
         return PH[nc - 1, fc - 1]
     D = Draws(CFG['MC_SEED'])
@@ -350,10 +367,19 @@ def score(features):
     p12 = np.zeros(N); pmin = np.full(N, 5); pmax = np.full(N, 1); bdiff = np.zeros(N); ncount = {c: np.zeros(N) for c in range(1, 6)}
     half = 0.0
     for kk, (wn, em_d, es_d, gT, gR, f5) in enumerate(draws):
-        rni = NMAT @ np.array(wn)
-        TR = (BASEG['T'] * gT + BASEG['R'] * gR) / (gT + gR)
-        rfiS = lambda Sv: np.power(np.maximum(BASEG['M'], 0.01), em_d) * np.power(np.maximum(Sv, 0.01), es_d) * (0.55 + TR * 0.45)
-        pO = phase_of(rni, rfiS(S_OPT)); pP = phase_of(rni, rfiS(S_PES))
+        def idx(NM, G, SO, SP):
+            TR = (G['T'] * gT + G['R'] * gR) / (gT + gR)
+            rfiS = lambda Sv: np.power(np.maximum(G['M'], 0.01), em_d) * np.power(np.maximum(Sv, 0.01), es_d) * (0.55 + TR * 0.45)
+            return NM @ np.array(wn), rfiS(SO), rfiS(SP)
+        rni, rfO, rfP = idx(NMAT, BASEG, S_OPT, S_PES)
+        if not frozen:
+            bO = (np.sort(rni)[I], np.sort(rfO)[I]); bP = (bO[0], np.sort(rfP)[I])
+        elif REF:
+            r_n, r_o, r_p = idx(*REF[:4]); RI = REF[4]
+            bO = (np.sort(r_n)[RI], np.sort(r_o)[RI]); bP = (bO[0], np.sort(r_p)[RI])
+        else:
+            bO = bP = (np.array(BR_RNI), np.array(BR_RFI))
+        pO = phase_of(rni, rfO, *bO); pP = phase_of(rni, rfP, *bP)
         pz = pP if f5 == 'pessimistic' else pO
         p12 += pz <= 2; pmin = np.minimum(pmin, pz); pmax = np.maximum(pmax, pz); bdiff += pO != pP
         for c in range(1, 6):
@@ -394,7 +420,8 @@ def score(features):
         r[0] += 1; r[1] += num(p, 'block_area_ha'); r[2] += num(p, 'net_plantable_ha')
     log = dict(n_all=n_all, n_excluded=sum(int(num(p, 'excluded')) for p in P), n_matrix=N, weights=W,
                cv_guard=cv_text, collinearity=col_log or 'none', exponents=[em, es], rni_breaks=BR_RNI, rfi_breaks=BR_RFI,
-               stability_mean_full=float(p12.sum() / (N * K)), stability_mean_half=half,
+               stability_mean_full=float(p12.sum() / (N * K)), stability_mean_half=half, class_method=method, mc_breaks=mc_breaks,
+               own_scale=own,
                range_x_phase=[dict(range=k[0], phase_code=k[1], phase=PHASE_ORDER[k[1] - 1], blocks=v[0], gross_ha=round(v[1], 2), net_ha=round(v[2], 2))
                               for k, v in sorted(rp.items())])
     return log
@@ -402,12 +429,17 @@ def score(features):
 
 def main():
     args = sys.argv[1:]
-    cmp_path = None
-    if '--compare' in args:
-        i = args.index('--compare'); cmp_path = args[i + 1]; del args[i:i + 2]
+    def opt(name):
+        if name in args:
+            i = args.index(name); v = args[i + 1]; del args[i:i + 2]; return v
+    cmp_path = opt('--compare'); frozen_path = opt('--frozen'); ref_path = opt('--frozen-ref')
     src, out = args[0], args[1]
     gj = json.load(open(src))
-    log = score(gj['features'])
+    frozen = json.load(open(frozen_path)) if frozen_path else None
+    ref = json.load(open(ref_path))['features'] if ref_path else None
+    log = score(gj['features'], frozen, ref)
+    if frozen:
+        print('FROZEN scale from', frozen_path, '| Monte Carlo breaks:', log['mc_breaks'])
     json.dump(gj, open(out, 'w'))
     json.dump(log, open(out.rsplit('.', 1)[0] + '_log.json', 'w'), indent=1, default=float)
     print('blocks', log['n_all'], '| excluded', log['n_excluded'], '| in matrix', log['n_matrix'])
