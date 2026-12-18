@@ -36,7 +36,7 @@ var SETTINGS = {
   ],
   // re-run only some ranges: their short codes, e.g. ['RPO', 'POS']. Empty [] = all ranges (normal RUN 1).
   // With codes here, RUN 1 creates only those range tasks (no QC, anchor or constraint-map tasks again).
-  ONLY_RANGES: ['DHO', 'RAI'],
+  ONLY_RANGES: [],
   // a range too large for one task (3-hour Earth Engine limit) is split into this many east-west strips,
   // one task each (codes VIJ1, VIJ2, ...). Block IDs come from the map coordinates, so results are unchanged.
   SPLIT: {VIJ: 4, DHO: 4, RAI: 4},
