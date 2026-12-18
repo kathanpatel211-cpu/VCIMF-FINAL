@@ -36,10 +36,10 @@ var SETTINGS = {
   ],
   // re-run only some ranges: their short codes, e.g. ['RPO', 'POS']. Empty [] = all ranges (normal RUN 1).
   // With codes here, RUN 1 creates only those range tasks (no QC, anchor or constraint-map tasks again).
-  ONLY_RANGES: ['VIJ'],
+  ONLY_RANGES: ['DHO', 'RAI'],
   // a range too large for one task (3-hour Earth Engine limit) is split into this many east-west strips,
   // one task each (codes VIJ1, VIJ2, ...). Block IDs come from the map coordinates, so results are unchanged.
-  SPLIT: {VIJ: 4},
+  SPLIT: {VIJ: 4, DHO: 4, RAI: 4},
   // true = run RUN 2 now with the ranges whose tables are ready (outputs are tagged '_partial'; classes and
   // phases are then relative to those ranges only). Set back to false for the final all-range RUN 2.
   RUN2_WITH_AVAILABLE: false,
