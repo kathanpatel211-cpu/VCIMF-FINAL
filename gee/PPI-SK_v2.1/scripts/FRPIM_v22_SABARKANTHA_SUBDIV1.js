@@ -36,7 +36,10 @@ var SETTINGS = {
   ],
   // re-run only some ranges: their short codes, e.g. ['RPO', 'POS']. Empty [] = all ranges (normal RUN 1).
   // With codes here, RUN 1 creates only those range tasks (no QC, anchor or constraint-map tasks again).
-  ONLY_RANGES: [],
+  ONLY_RANGES: ['VIJ'],
+  // a range too large for one task (3-hour Earth Engine limit) is split into this many east-west strips,
+  // one task each (codes VIJ1, VIJ2, ...). Block IDs come from the map coordinates, so results are unchanged.
+  SPLIT: {VIJ: 4},
   // true = run RUN 2 now with the ranges whose tables are ready (outputs are tagged '_partial'; classes and
   // phases are then relative to those ranges only). Set back to false for the final all-range RUN 2.
   RUN2_WITH_AVAILABLE: false,
@@ -76,7 +79,14 @@ var ASSETS = {
   FINAL: SETTINGS.ASSET_ROOT + 'FRPIM_v22_final_blocks_' + SETTINGS.RANGE_NAME,
   V21: SETTINGS.ASSET_ROOT + 'PPI_SK_v21_RANGE_final_blocks_' + SETTINGS.RANGE_NAME   // none for the division
 };
-ASSETS.RAW_PARTS = SETTINGS.RANGES.map(function (r) { return ASSETS.RAW_PREFIX + r.code; });
+var RANGE_PARTS = [];
+SETTINGS.RANGES.forEach(function (r) {
+  var n = (SETTINGS.SPLIT || {})[r.code] || 1;
+  for (var k = 0; k < n; k++) {
+    RANGE_PARTS.push({name: r.name, code: n > 1 ? r.code + (k + 1) : r.code, range: r.code, part: k, of: n});
+  }
+});
+ASSETS.RAW_PARTS = RANGE_PARTS.map(function (r) { return ASSETS.RAW_PREFIX + r.code; });
 ASSETS.RAW = ASSETS.RAW_PARTS[0];
 ASSETS.PREPARED = SETTINGS.ASSET_ROOT + 'FRPIM_v22_prepared_blocks_' + SETTINGS.RANGE_NAME;   // RUN 2a output
 ASSETS.PREP_STATS = SETTINGS.ASSET_ROOT + 'FRPIM_v22_prep_nullshare_' + SETTINGS.RANGE_NAME;
@@ -808,7 +818,7 @@ LIB.scoreV22 = function (R, ANCH) {
 function stepLayers() {
   var CFG = {
     AOI_ASSET: SETTINGS.AOI_ASSET, RANGE_NAME: SETTINGS.RANGE_NAME, ID_PREFIX: SETTINGS.ID_PREFIX,
-    DIVISION_NAME: SETTINGS.DIVISION_NAME, RANGE_FIELD: SETTINGS.RANGE_FIELD, RANGES: SETTINGS.RANGES, ONLY: SETTINGS.ONLY_RANGES || [],
+    DIVISION_NAME: SETTINGS.DIVISION_NAME, RANGE_FIELD: SETTINGS.RANGE_FIELD, RANGES: SETTINGS.RANGES, PARTS: RANGE_PARTS, ONLY: SETTINGS.ONLY_RANGES || [],
     MODEL_VERSION: 'FRPIM_v2.2', BLOCK_SIDE: 316.2278, MIN_BLOCK_HA: 2.0,
     BEAT_FIELD: SETTINGS.BEAT_FIELD, CRS: SETTINGS.CRS, STATE_CRS: SETTINGS.CRS,
     ANCHOR_MODE: 'LOCAL', ANCHOR_ASSET: null, STATE_NAME: 'Gujarat', LIVE_ANCHOR_SCALE: 500,
@@ -912,7 +922,7 @@ function stepLayers() {
             }
             print('Anchors ready — building the range layers and export tasks.');
             print('Anchor values (scoring scale):', dict);
-            Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, dict).set('anchor_ranges', ANCH_RANGES.join(', '))]),
+            if (!CFG.ONLY.length) Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, dict).set('anchor_ranges', ANCH_RANGES.join(', '))]),
               description: 'FRPIM_v22_anchors_' + CFG.RANGE_NAME, folder: CFG.DRIVE_FOLDER, fileNamePrefix: 'FRPIM_v22_anchors_' + CFG.RANGE_NAME, fileFormat: 'CSV'});
             runRange(BEAT_FIELD, CHECK, dict, alog);
           }, LIB.ANCHOR_SPEC_V22);
@@ -933,9 +943,20 @@ function stepLayers() {
   }
   // Division grid: built range by range. A cell is cut to the whole forest boundary and belongs to the
   // range (and beat) covering most of it, so a block on a range border is counted once, in one range.
-  function gridFor(rangeName) {
+  function gridFor(rangeName, part) {
     var rFC = AOI_FC.filter(ee.Filter.eq(CFG.RANGE_FIELD, rangeName));
-    return rFC.geometry().coveringGrid(proj).map(function (f) {
+    var cells = rFC.geometry().coveringGrid(proj);
+    if (part && part.of > 1) {   // east-west strip number part.part of part.of, by the cell centre's easting
+      var ring = ee.List(ee.List(rFC.geometry().bounds(1, ee.Projection(CRS)).coordinates()).get(0));
+      var xs = ring.map(function (c) { return ee.List(c).get(0); });
+      var x0 = ee.Number(xs.reduce(ee.Reducer.min())), w = ee.Number(xs.reduce(ee.Reducer.max())).subtract(x0);
+      var lo = x0.add(w.multiply(part.part / part.of)), hi = x0.add(w.multiply((part.part + 1) / part.of));
+      cells = cells.map(function (f) {
+        return f.set('cx__', f.geometry().centroid(1).transform(CRS, 1).coordinates().get(0));
+      }).filter(ee.Filter.gte('cx__', lo));
+      if (part.part < part.of - 1) cells = cells.filter(ee.Filter.lt('cx__', hi));
+    }
+    return cells.map(function (f) {
       var cell = f.geometry();
       var local = AOI_FC.filterBounds(cell).map(function (b) {
         return b.set('ov__', b.geometry().intersection(cell, 1).area(1));
@@ -1216,9 +1237,9 @@ function stepLayers() {
 
   /* ---------- Step 17: EXPORT the raw block table — mandatory checkpoint ---------- */
   // one raw block table per range: smaller, independent tasks for a division-size run
-  CFG.RANGES.filter(function (r) { return !CFG.ONLY.length || CFG.ONLY.indexOf(r.code) >= 0; }).forEach(function (r) {
+  CFG.PARTS.filter(function (r) { return !CFG.ONLY.length || CFG.ONLY.indexOf(r.code) >= 0 || CFG.ONLY.indexOf(r.range) >= 0; }).forEach(function (r) {
     Export.table.toAsset({
-      collection: finishBlocks(reduceAll(gridFor(r.name))),
+      collection: finishBlocks(reduceAll(gridFor(r.name, r))),
       description: 'FRPIM01_raw_blocks_' + r.code,
       assetId: CFG.RAW_PREFIX + r.code
     });
@@ -2645,14 +2666,14 @@ ids.forEach(function (id) {
     VERSION_WATCH = WATCH.map(function (w) { return w[0] + ': ' + (found[w[1]] ? 'NOW IN GEE - switch (Section 5.3)' : 'not yet in GEE'); })
       .concat(['Meta CHMv2: no public GEE asset path published; check the catalog']).join('; ');
     print('FF-28 version watch: ' + VERSION_WATCH);
-    var have = SETTINGS.RANGES.filter(function (r, i) { return found[ASSETS.RAW_PARTS[i]]; });
-    var missing = SETTINGS.RANGES.filter(function (r, i) { return !found[ASSETS.RAW_PARTS[i]]; });
+    var have = RANGE_PARTS.filter(function (r, i) { return found[ASSETS.RAW_PARTS[i]]; });
+    var missing = RANGE_PARTS.filter(function (r, i) { return !found[ASSETS.RAW_PARTS[i]]; });
     if (STEP !== 'AUTO') { runFrpimStep(STEP); return; }
     if (have.length === 0) { runFrpimStep('LAYERS'); return; }
     if ((SETTINGS.ONLY_RANGES || []).length) { runFrpimStep('LAYERS'); return; }
     if (missing.length > 0 && SETTINGS.RUN2_WITH_AVAILABLE) {
       // partial RUN 2: score only the ranges whose tables exist; separate names so the final run is not blocked
-      ASSETS.RAW_PARTS = SETTINGS.RANGES.map(function (r, i) { return ASSETS.RAW_PARTS[i]; })
+      ASSETS.RAW_PARTS = RANGE_PARTS.map(function (r, i) { return ASSETS.RAW_PARTS[i]; })
         .filter(function (id) { return found[id]; });
       ASSETS.FINAL = ASSETS.FINAL + '_partial_' + have.map(function (r) { return r.code; }).join('');
       SETTINGS.RANGE_NAME = SETTINGS.RANGE_NAME + '_partial_' + have.length + 'ranges';
