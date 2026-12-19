@@ -1,0 +1,273 @@
+{
+ "n_all": 4926,
+ "n_excluded": 2514,
+ "n_matrix": 2412,
+ "weights": {
+  "N1": 25,
+  "N2": 15,
+  "N3": 15,
+  "N4": 15,
+  "N5": 10,
+  "N6": 10,
+  "N7": 5,
+  "N8": 5,
+  "F1": 15,
+  "F2": 10,
+  "F3": 5,
+  "F4": 5,
+  "F5": 10.610526315789473,
+  "F6": 6.189473684210527,
+  "F7": 0,
+  "F8": 18.200000000000003,
+  "F9": 0,
+  "F10": 8,
+  "F11": 7,
+  "F12": 3,
+  "F13": 7,
+  "F14": 5
+ },
+ "cv_guard": "F7 CV=0.0123 -> 6.00 pts shared in group S | F9 CV=0.0000 -> 4.83 pts shared in group S",
+ "collinearity": [
+  "FF-14 F1|F5 rho=0.829: different feasibility groups \u2014 REVIEW",
+  "FF-14 F1|F6 rho=0.793: different feasibility groups \u2014 REVIEW",
+  "FF-14 F5|F6 rho=0.816: merged at the higher weight (16.80 pts)",
+  "FF-14 VIF(F5)=5.63 > 5: REVIEW",
+  "FF-14 VIF(F6)=5.45 > 5: REVIEW"
+ ],
+ "exponents": [
+  0.325,
+  0.325
+ ],
+ "rni_breaks": [
+  0.402549566221699,
+  0.46564904984913924,
+  0.5117447496628751,
+  0.5590238850720334
+ ],
+ "rfi_breaks": [
+  0.462869394761865,
+  0.5122785624898687,
+  0.5508833764965892,
+  0.5908808314751259
+ ],
+ "stability_mean_full": 0.39960116086235486,
+ "stability_mean_half": 0.3997545605306799,
+ "class_method": "quantile",
+ "mc_breaks": "own quantiles per draw",
+ "own_scale": {
+  "weights": {
+   "N1": 25,
+   "N2": 15,
+   "N3": 15,
+   "N4": 15,
+   "N5": 10,
+   "N6": 10,
+   "N7": 5,
+   "N8": 5,
+   "F1": 15,
+   "F2": 10,
+   "F3": 5,
+   "F4": 5,
+   "F5": 10.610526315789473,
+   "F6": 6.189473684210527,
+   "F7": 0,
+   "F8": 18.200000000000003,
+   "F9": 0,
+   "F10": 8,
+   "F11": 7,
+   "F12": 3,
+   "F13": 7,
+   "F14": 5
+  },
+  "cv_guard": "F7 CV=0.0123 -> 6.00 pts shared in group S | F9 CV=0.0000 -> 4.83 pts shared in group S",
+  "collinearity": [
+   "FF-14 F1|F5 rho=0.829: different feasibility groups \u2014 REVIEW",
+   "FF-14 F1|F6 rho=0.793: different feasibility groups \u2014 REVIEW",
+   "FF-14 F5|F6 rho=0.816: merged at the higher weight (16.80 pts)",
+   "FF-14 VIF(F5)=5.63 > 5: REVIEW",
+   "FF-14 VIF(F6)=5.45 > 5: REVIEW"
+  ],
+  "rni_breaks": [
+   0.402549566221699,
+   0.46564904984913924,
+   0.5117447496628751,
+   0.5590238850720334
+  ],
+  "rfi_breaks": [
+   0.462869394761865,
+   0.5122785624898687,
+   0.5508833764965892,
+   0.5908808314751259
+  ]
+ },
+ "range_x_phase": [
+  {
+   "range": "Dholwani",
+   "phase_code": 1,
+   "phase": "PHASE_1",
+   "blocks": 43,
+   "gross_ha": 295.35,
+   "net_ha": 264.35
+  },
+  {
+   "range": "Dholwani",
+   "phase_code": 2,
+   "phase": "PHASE_2",
+   "blocks": 84,
+   "gross_ha": 629.27,
+   "net_ha": 575.2
+  },
+  {
+   "range": "Dholwani",
+   "phase_code": 3,
+   "phase": "PHASE_3",
+   "blocks": 92,
+   "gross_ha": 783.22,
+   "net_ha": 707.3
+  },
+  {
+   "range": "Dholwani",
+   "phase_code": 4,
+   "phase": "PHASE_4",
+   "blocks": 106,
+   "gross_ha": 913.44,
+   "net_ha": 857.43
+  },
+  {
+   "range": "Dholwani",
+   "phase_code": 5,
+   "phase": "PHASE_5",
+   "blocks": 132,
+   "gross_ha": 1182.43,
+   "net_ha": 1075.2
+  },
+  {
+   "range": "Dholwani",
+   "phase_code": 6,
+   "phase": "PROTECTED",
+   "blocks": 685,
+   "gross_ha": 6477.33,
+   "net_ha": 0.0
+  },
+  {
+   "range": "Dholwani",
+   "phase_code": 7,
+   "phase": "EXCLUDED",
+   "blocks": 405,
+   "gross_ha": 3182.86,
+   "net_ha": 0.0
+  },
+  {
+   "range": "Raigadh",
+   "phase_code": 1,
+   "phase": "PHASE_1",
+   "blocks": 237,
+   "gross_ha": 1587.06,
+   "net_ha": 1476.44
+  },
+  {
+   "range": "Raigadh",
+   "phase_code": 2,
+   "phase": "PHASE_2",
+   "blocks": 308,
+   "gross_ha": 2452.63,
+   "net_ha": 2306.0
+  },
+  {
+   "range": "Raigadh",
+   "phase_code": 3,
+   "phase": "PHASE_3",
+   "blocks": 257,
+   "gross_ha": 2071.44,
+   "net_ha": 1975.29
+  },
+  {
+   "range": "Raigadh",
+   "phase_code": 4,
+   "phase": "PHASE_4",
+   "blocks": 200,
+   "gross_ha": 1661.41,
+   "net_ha": 1588.71
+  },
+  {
+   "range": "Raigadh",
+   "phase_code": 5,
+   "phase": "PHASE_5",
+   "blocks": 173,
+   "gross_ha": 1470.99,
+   "net_ha": 1407.58
+  },
+  {
+   "range": "Raigadh",
+   "phase_code": 6,
+   "phase": "PROTECTED",
+   "blocks": 189,
+   "gross_ha": 1633.0,
+   "net_ha": 0.0
+  },
+  {
+   "range": "Raigadh",
+   "phase_code": 7,
+   "phase": "EXCLUDED",
+   "blocks": 196,
+   "gross_ha": 1211.33,
+   "net_ha": 0.0
+  },
+  {
+   "range": "Vijaynagar",
+   "phase_code": 1,
+   "phase": "PHASE_1",
+   "blocks": 99,
+   "gross_ha": 670.16,
+   "net_ha": 636.05
+  },
+  {
+   "range": "Vijaynagar",
+   "phase_code": 2,
+   "phase": "PHASE_2",
+   "blocks": 185,
+   "gross_ha": 1379.6,
+   "net_ha": 1311.0
+  },
+  {
+   "range": "Vijaynagar",
+   "phase_code": 3,
+   "phase": "PHASE_3",
+   "blocks": 152,
+   "gross_ha": 1210.58,
+   "net_ha": 1128.29
+  },
+  {
+   "range": "Vijaynagar",
+   "phase_code": 4,
+   "phase": "PHASE_4",
+   "blocks": 148,
+   "gross_ha": 1221.15,
+   "net_ha": 1119.29
+  },
+  {
+   "range": "Vijaynagar",
+   "phase_code": 5,
+   "phase": "PHASE_5",
+   "blocks": 196,
+   "gross_ha": 1722.02,
+   "net_ha": 1578.74
+  },
+  {
+   "range": "Vijaynagar",
+   "phase_code": 6,
+   "phase": "PROTECTED",
+   "blocks": 698,
+   "gross_ha": 6285.27,
+   "net_ha": 0.0
+  },
+  {
+   "range": "Vijaynagar",
+   "phase_code": 7,
+   "phase": "EXCLUDED",
+   "blocks": 341,
+   "gross_ha": 2810.4,
+   "net_ha": 0.0
+  }
+ ]
+}
