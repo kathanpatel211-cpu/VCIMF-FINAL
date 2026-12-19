@@ -365,7 +365,7 @@ def body():
             t.append(f'<div class="sub"><span>{s_nm}</span><span class="p">{pg(s_k)}</span></div>')
     t.append("</div>")
     t.append('<h3 style="margin-top:14px">List of key figures and tables</h3><div class="toc">')
-    for nm, k in [("Figure 5.1 · FRPIM processing chain", "m1"), ("Table 5.3 · The 22 indicators and their weights", "m1"), ("Figure 5.3 · The 5 × 5 decision matrix", "m2"),
+    for nm, k in [("Figure 5.1 · FRPIM processing chain", "m1"), ("Table 5.3 · The 22 indicators and their weights", "m1"), ("Table 5.4 · Class ranges by sub-division", "m2"), ("Figure 5.3 · The 5 × 5 decision matrix", "m2"),
                   ("Table 5.6 · Worked calculation for one block", "m3"), ("Table 5.7 · Stratified sample allocation", "m4"), ("Figure 5.4 · VanDrishti approval workflow", "m5"),
                   ("Figures 6.1-6.3 · Maps 1, 2 and 3", "r1"), ("Table 6.2 · Area by range and phase", "r2"), ("Table 6.5 · 2027-28 field sites against FRPIM", "r5")]:
         t.append(f'<div class="sub" style="padding-left:0"><span>{nm}</span><span class="p">{pg(k)}</span></div>')
@@ -470,6 +470,14 @@ def body():
 <p>Before classification, blocks with tree canopy ≥ 40 % are set aside as <b>Protected (C1)</b>: protection and natural regeneration, not planting. Blocks where water, drains, slopes &gt; 45 %, built-up land, cropland or rock outcrop together cover more than 30 % are <b>Excluded (C2-C7)</b>. In Sub-division 2, 462 blocks are Protected and 803 Excluded; 3,824 blocks enter the decision matrix.</p>
 <h2>5.7 Classes and the decision matrix</h2>
 <p>RNI and RFI are each cut into five classes at the 20th, 40th, 60th and 80th percentiles of the 3,824 plantable blocks (RNI breaks 0.476, 0.518, 0.554, 0.597; RFI breaks 0.492, 0.534, 0.562, 0.592). The two classes are combined in a 5 × 5 matrix in which need dominates: feasibility moves a block by one or two phases at most. Within a phase, blocks are ranked by the Restoration Priority Score RPS = 0.6 · RNI + 0.4 · RFI.</p>
+<p><b>Class ranges differ by sub-division.</b> Plantation targets in Sabarkantha Division are allotted range-wise, and Sub-division 1 (Dholwani, Raigadh, Vijaynagar) is largely dense forest with scattered degraded patches, a different landscape from Sub-division 2. Each sub-division is therefore ranked within itself: the same indicators, marks method, formulas and decision matrix are used, but the class cut-offs are the 20th, 40th, 60th and 80th percentiles of that sub-division's own plantable blocks (adopted 19-12-2026). A single division-wide scale was also tested and set aside, because it placed most Sub-division 1 blocks in Phase 5.</p>
+<table class="t"><tr><th>Class</th><th>RNI · Sub-div. 2</th><th>RNI · Sub-div. 1</th><th>RFI · Sub-div. 2</th><th>RFI · Sub-div. 1</th></tr>
+<tr><td>Very Low</td><td>&lt; 0.476</td><td>&lt; 0.403</td><td>&lt; 0.492</td><td>&lt; 0.463</td></tr>
+<tr><td>Low</td><td>0.476 – 0.518</td><td>0.403 – 0.466</td><td>0.492 – 0.534</td><td>0.463 – 0.512</td></tr>
+<tr><td>Moderate</td><td>0.518 – 0.554</td><td>0.466 – 0.512</td><td>0.534 – 0.562</td><td>0.512 – 0.551</td></tr>
+<tr><td>High</td><td>0.554 – 0.597</td><td>0.512 – 0.559</td><td>0.562 – 0.592</td><td>0.551 – 0.591</td></tr>
+<tr><td>Very High</td><td>≥ 0.597</td><td>≥ 0.559</td><td>≥ 0.592</td><td>≥ 0.591</td></tr></table>
+<p class="tcap"><b>Table 5.4.</b> Class ranges adopted for each sub-division (Sub-division 1: 2,412 plantable blocks; Sub-division 2: 3,824). A phase is comparable within a sub-division, not across them.</p>
 {matrix_html()}
 <p class="small" style="text-align:center"><b style="color:#0f3d2a">Figure 5.3.</b> Decision matrix: priority phase for each combination of need class (rows) and feasibility class (columns).</p>
 <h2>5.8 Reliability (Monte Carlo)</h2>

@@ -797,7 +797,9 @@ def methods_page(A, pg, retained, weights):
          ", ".join(f"{k} {v:.1f}" for k, v in weights.items()) + "."),
         ("Classes and phases", f"Five classes per index at the 20th, 40th, 60th and 80th percentiles of the plantable blocks (RNI {p0['rni_breaks']}; "
          f"RFI {p0['rfi_breaks']}). A 5 x 5 matrix of need x feasibility gives Phase 1-5. Canopy of 40 % or more is Protected; more than 30 % "
-         "water, drains, slope > 45 %, built-up, cropland or rock is Excluded."),
+         "water, drains, slope > 45 %, built-up, cropland or rock is Excluded. Sabarkantha: each sub-division is ranked within "
+         "itself (targets are range-wise), so class ranges differ: Sub-division 2 RNI 0.476/0.518/0.554/0.597, RFI 0.492/0.534/0.562/0.592; "
+         "Sub-division 1 RNI 0.403/0.466/0.512/0.559, RFI 0.463/0.512/0.551/0.591."),
         ("Reliability", "All weights redrawn 500 times (Dirichlet, concentration 125, seed 2026) with class breaks recomputed each time; "
          "stability_p12 is the share of draws in which a block stays in Phase 1-2."),
         ("Data", "Sentinel-2 L2A with Cloud Score+, Landsat 5/7/8/9, FABDEM, Copernicus GLO-30, MERIT Hydro, Hydrography90m, CHIRPS, "
