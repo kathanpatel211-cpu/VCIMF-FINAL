@@ -1,4 +1,4 @@
-"""Data for the VanDrishti Sub-division 2 portal from the scored FRPIM blocks.
+"""Data for the VanDrishti portal (whole Sabarkantha Division, 7 ranges) from the scored FRPIM blocks.
 Usage: python build_sd2_data.py SCORED_BLOCKS.geojson OUT_DIR
 Writes blocks.json (one record per line), ranges.json (outlines + stats), samples.json (example work polygons)."""
 import json, sys, random
@@ -6,7 +6,8 @@ from collections import defaultdict
 from shapely.geometry import shape, mapping, Polygon, MultiPolygon
 from shapely.ops import unary_union
 
-RANGES = [("Poshina", "POS", "Poshina"), ("Rdf Poshina", "RPO", "RDF Poshina"), ("Rdf Khedbrahma", "RKB", "RDF Khedbrahma"), ("Vadali", "VAD", "Vadali")]
+RANGES = [("Poshina", "POS", "Poshina"), ("Rdf Poshina", "RPO", "RDF Poshina"), ("Rdf Khedbrahma", "RKB", "RDF Khedbrahma"), ("Vadali", "VAD", "Vadali"),
+          ("Dholwani", "DHO", "Dholwani"), ("Raigadh", "RAI", "Raigadh"), ("Vijaynagar", "VIJ", "Vijaynagar")]   # order = portal range index
 RXC = {"SMC_DROUGHT_HARDY": "S", "BLANK_AREA_PLANTATION": "B", "ANR_GAP_PLANTING": "A", "PROTECT_DENSE": "P", "NOT_PLANTABLE": "X",
        "SOIL_STABILISATION_FIRST": "T", "HYDRO_COMPATIBLE_PLANTING": "H", "INVASIVE_CLEAR_THEN_PLANT": "I", "FIRE_PROTECTION_FIRST": "F",
        "MIXED_NATIVE_PLANTATION": "M", "ROCKY_MICROSITE": "R"}
@@ -75,7 +76,10 @@ samples = []
 plan = {0: [(1, "Plantation with SMC", "PLANT_SMC"), (4, "Gap planting", "ANR")],
         1: [(2, "Blank-area plantation", "BLANK"), (5, "Plantation on low-priority land", "PLANT_SMC")],
         2: [(1, "Plantation with SMC", "PLANT_SMC"), (3, "ANR and gap planting", "ANR")],
-        3: [(2, "SMC and drought-hardy planting", "PLANT_SMC"), (5, "Catchment SMC", "SMC")]}
+        3: [(2, "SMC and drought-hardy planting", "PLANT_SMC"), (5, "Catchment SMC", "SMC")],
+        4: [(1, "Plantation with SMC", "PLANT_SMC"), (3, "ANR and gap planting", "ANR")],
+        5: [(2, "Blank-area plantation", "BLANK"), (4, "Gap planting", "ANR")],
+        6: [(1, "SMC and drought-hardy planting", "PLANT_SMC"), (2, "Plantation with SMC", "PLANT_SMC")]}
 for i, jobs in plan.items():
     pool = [(g, p) for r, g, p in geoms if r == i]
     for target, title, treat in jobs:

@@ -1,4 +1,5 @@
-<title>VanDrishti Sub-division 2</title>
+<title>VanDrishti Sabarkantha</title>
+<meta name="claude:search" content="A forest-works portal for a forest division: officers sign in by role, upload plantation site boundaries, and see each site checked against restoration need, feasibility and priority maps before approval. Dark command-centre look with a 3D field of map blocks, range cards, an inbox and a register of works. Also called a works approval dashboard or restoration planning portal.">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -391,21 +392,29 @@ html .leaflet-container { background: var(--deep); font-family: var(--font-ui); 
 <script>
 "use strict";
 /* =====================================================================
-   VanDrishti · Sub-division 2, Sabarkantha Forest Division, Himatnagar.
+   VanDrishti · Sabarkantha Forest Division, Himatnagar (all 7 ranges).
    RFO of each range proposes and certifies -> ACF scrutinises -> DCF
-   approves. Every KML is checked against FRPIM Maps 1-3 (5,089 blocks).
+   approves. Every KML is checked against FRPIM Maps 1-3 (10,015 blocks).
    Decision support: the officers decide.
    ===================================================================== */
-const APP = { name: "VanDrishti", deva: "वनदृष्टि", sub: "FRPIM Works Portal", org: "Sabarkantha Forest Division, Himatnagar", unit: "Sub-division 2", tagline: "Right land. Right treatment. Right order.", model: "FRPIM v2.2 (Sub-division 2 run, Nov 2026)" };
+const APP = { name: "VanDrishti", deva: "वनदृष्टि", sub: "FRPIM Works Portal", org: "Sabarkantha Forest Division, Himatnagar", get unit() { return ROLE === "ACF" && SUBDIV[SDV] ? SUBDIV[SDV].name : ROLE === "RFO" && RMETA[RIDX] ? SUBDIV[RMETA[RIDX].sd].name : "All 7 ranges"; }, tagline: "Right land. Right treatment. Right order.", model: "FRPIM v2.2 (Sub-division 2 run Nov 2026, Sub-division 1 run Dec 2026)" };
+/* Two sub-divisions: each is ranked within itself (targets are allotted range-wise), so their class ranges differ. */
+const SUBDIV = {
+  1: { name: "Sub-division 1", acf: "acf.subdivision1", ranges: "Dholwani, Raigadh and Vijaynagar", rni: "0.403 / 0.466 / 0.512 / 0.559", rfi: "0.463 / 0.512 / 0.551 / 0.591" },
+  2: { name: "Sub-division 2", acf: "acf.subdivision2", ranges: "Poshina, RDF Poshina, RDF Khedbrahma and Vadali", rni: "0.476 / 0.518 / 0.554 / 0.597", rfi: "0.492 / 0.534 / 0.562 / 0.592" }
+};
 const RMETA = [
-  { key: "Poshina", code: "POS", name: "Poshina", colour: "#f6c46a", rfo: "rfo.poshina" },
-  { key: "Rdf Poshina", code: "RPO", name: "RDF Poshina", colour: "#7cc6ff", rfo: "rfo.rdfposhina" },
-  { key: "Rdf Khedbrahma", code: "RKB", name: "RDF Khedbrahma", colour: "#9be3b6", rfo: "rfo.rdfkhedbrahma" },
-  { key: "Vadali", code: "VAD", name: "Vadali", colour: "#c3a6ff", rfo: "rfo.vadali" }
+  { key: "Poshina", code: "POS", name: "Poshina", colour: "#f6c46a", rfo: "rfo.poshina", sd: 2 },
+  { key: "Rdf Poshina", code: "RPO", name: "RDF Poshina", colour: "#7cc6ff", rfo: "rfo.rdfposhina", sd: 2 },
+  { key: "Rdf Khedbrahma", code: "RKB", name: "RDF Khedbrahma", colour: "#9be3b6", rfo: "rfo.rdfkhedbrahma", sd: 2 },
+  { key: "Vadali", code: "VAD", name: "Vadali", colour: "#c3a6ff", rfo: "rfo.vadali", sd: 2 },
+  { key: "Dholwani", code: "DHO", name: "Dholwani", colour: "#ff9e7a", rfo: "rfo.dholwani", sd: 1 },
+  { key: "Raigadh", code: "RAI", name: "Raigadh", colour: "#5fd3d0", rfo: "rfo.raigadh", sd: 1 },
+  { key: "Vijaynagar", code: "VIJ", name: "Vijaynagar", colour: "#b5d86a", rfo: "rfo.vijaynagar", sd: 1 }
 ];
 const ROLES = {
   RFO: { title: "Range Forest Officer", short: "RFO", colour: "#2f9a66", can: "Proposes works, uploads the KML, certifies the site and SMC" },
-  ACF: { id: "acf.subdivision2", title: "Assistant Conservator of Forests", short: "ACF", office: "Sub-division 2", colour: "#3f7fd6", can: "Scrutinises all four ranges and recommends to the DCF" },
+  ACF: { id: "acf.subdivision2", title: "Assistant Conservator of Forests", short: "ACF", office: "Sub-division", colour: "#3f7fd6", can: "Scrutinises the ranges of the sub-division and recommends to the DCF" },
   DCF: { id: "dcf.sabarkantha", title: "Deputy Conservator of Forests", short: "DCF", office: "Sabarkantha Forest Division", colour: "#d2861a", can: "Final approval authority" }
 };
 const DEMO_PASSWORD = "demo@123";
@@ -493,8 +502,13 @@ const ss = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { retu
 function fyNow() { const d = new Date(), y = d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1; return y + "-" + String(y + 1).slice(2); }
 function fyList() { const y0 = parseInt(fyNow()); const out = []; for (let y = y0 - 1; y <= y0 + 2; y++) out.push(y + "-" + String(y + 1).slice(2)); return out; }
 const reduceMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function userOf(role, r) { return role === "RFO" ? RMETA[r].rfo : ROLES[role].id; }
-function officeOf(role, r) { return role === "RFO" ? RMETA[r].name + " Range" : ROLES[role].office; }
+function userOf(role, r) { return role === "RFO" ? RMETA[r].rfo : role === "ACF" && SUBDIV[SDV] ? SUBDIV[SDV].acf : ROLES[role].id; }
+function officeOf(role, r) { return role === "RFO" ? RMETA[r].name + " Range" : role === "ACF" && SUBDIV[SDV] ? SUBDIV[SDV].name : ROLES[role].office; }
+/* what this officer sees: RFO one range, ACF the ranges of the sub-division, DCF the whole division */
+function inScope(i) { return ROLE === "RFO" ? i === RIDX : ROLE === "ACF" ? RMETA[i].sd === SDV : true; }
+function scopeIdx() { return RMETA.map((m, i) => i).filter(inScope); }
+function scopeName() { return ROLE === "ACF" && SUBDIV[SDV] ? SUBDIV[SDV].name : "Sabarkantha Division"; }
+function acfOf(r) { return SUBDIV[RMETA[r].sd].acf; }
 function avatar(role, cls) { return el("div", { class: cls || "av", style: "background:linear-gradient(140deg," + ROLES[role].colour + ",#06140d)", text: role }); }
 
 /* ---------------- data store: shared database, else this browser ---------------- */
@@ -548,9 +562,10 @@ async function loadData() {
   RANGES = rg; SAMPLES = sm;
   try { const cm = await fetch("campa.json").then((r) => (r.ok ? r.json() : []));
     CAMPA = cm.map((c) => Object.assign(c, { feature: { type: "Feature", properties: {}, geometry: c.geom }, bbox: turf.bbox(c.geom) })); } catch (e) { CAMPA = []; }
-  const sum = (k) => RANGES.reduce((s, r) => s + r[k], 0);
-  SD = { gross: sum("gross"), net: sum("net"), blocks: sum("blocks"), p12: RANGES.reduce((s, r) => s + r.phase[1] + r.phase[2], 0), robust: sum("robust"), p12n: sum("p12n") };
+  calcSD();
 }
+function calcSD() { const rs = RANGES.filter((R, i) => inScope(i)), sum = (k) => rs.reduce((s, r) => s + r[k], 0);
+  SD = { gross: sum("gross"), net: sum("net"), blocks: sum("blocks"), p12: rs.reduce((s, r) => s + r.phase[1] + r.phase[2], 0), robust: sum("robust"), p12n: sum("p12n"), n: rs.length }; }
 function parseCoords(text) { const out = []; for (const tup of text.trim().split(/\s+/)) { const p = tup.split(",").map(Number); if (p.length >= 2 && isFinite(p[0]) && isFinite(p[1])) out.push([p[0], p[1]]); } return out; }
 function closeRing(r) { if (r.length && (r[0][0] !== r[r.length - 1][0] || r[0][1] !== r[r.length - 1][1])) r.push([r[0][0], r[0][1]]); return r; }
 const kids = (n, name) => Array.from(n.children).filter((c) => c.localName === name);
@@ -624,7 +639,7 @@ function verdictOf(r, treat, claimed, rIdx) {
   const s12 = pct(p(1) + p(2), r.total), s45 = pct(p(4) + p(5), r.total), sPE = pct(p(6) + p(7), r.total), sOut = pct(r.outside, r.total);
   const own = rIdx == null ? r.inside : (r.byRange || {})[rIdx] || 0, sOther = pct(Math.max(0, r.inside - own), r.total);
   const reasons = []; let v;
-  if (sOut > 50) { v = "r"; reasons.push(fp(sOut) + " of the area lies outside the FRPIM blocks of Sub-division 2"); }
+  if (sOut > 50) { v = "r"; reasons.push(fp(sOut) + " of the area lies outside the FRPIM blocks of Sabarkantha Division"); }
   else if (sOther > 50) { v = "r"; reasons.push(fp(sOther) + " of the area lies in another range, not " + RMETA[rIdx].name); }
   else if (sPE > 40) { v = "r"; reasons.push(fp(sPE) + " falls on Protected dense forest or Excluded land (Red above 40 %)"); }
   else if (s45 > 50) { v = "r"; reasons.push(fp(s45) + " is in Phase 4-5 (low priority)"); }
@@ -1005,19 +1020,20 @@ function logoSVG(size, id) {
 function logoMark(size) { return el("img", { src: "logo.webp", alt: "VanDrishti logo", width: String(size), height: String(size), decoding: "async" }); }
 
 /* ---------------- session and routing ---------------- */
-let ROLE = null, RIDX = null, VIEW = { v: "dash" }, bigmap = null, SCENES = [], ANIMATE = true;
+let ROLE = null, RIDX = null, SDV = null, VIEW = { v: "dash" }, bigmap = null, SCENES = [], ANIMATE = true;
 function killScenes() { closeMapPanel(); SCENES.forEach((s) => s && s.destroy()); SCENES = []; if (bigmap) { bigmap.remove(); bigmap = null; } }
 let DIRTY = false;
 document.addEventListener("input", (e) => { if (e.target && e.target.closest && e.target.closest("main")) DIRTY = true; });
 function go(v) { VIEW = v; ANIMATE = true; DIRTY = false; render(); window.scrollTo(0, 0); }
 function me() { return userOf(ROLE, RIDX); }
 function trail(w, action, note) { (w.trail = w.trail || []).push({ at: new Date().toISOString(), role: ROLE, user: me(), action, note: note || "" }); w.updatedAt = new Date().toISOString(); }
-function scoped() { return ROLE === "RFO" ? Store.all().filter((w) => w.r === RIDX) : Store.all(); }
+function scoped() { return Store.all().filter((w) => inScope(w.r)); }
 function inboxOf(role) { return scoped().filter((w) => INBOX[role].includes(w.status)); }
 function sumHa(list) { return list.reduce((s, w) => s + (w.result ? w.result.total : 0), 0); }
 function render() {
   killScenes();
   const app = $("#app"); app.replaceChildren();
+  calcSD();
   if (!ROLE) { app.append(loginView()); ANIMATE = false; return; }
   app.append(shell());
   const main = el("main", { class: "gut" + (ANIMATE ? " rise" : "") }); app.append(main);
@@ -1059,7 +1075,7 @@ const big = (v, suf, dec) => el("b", { "data-count": String(v), "data-dec": Stri
 
 /* ---------------- login ---------------- */
 function loginView() {
-  let role = "RFO", r = null, scene = null;
+  let role = "RFO", r = null, sd = null, scene = null;
   const idIn = el("input", { id: "lg-id", autocomplete: "username", placeholder: "Choose your office above" });
   const pwIn = el("input", { id: "lg-pw", type: "password", autocomplete: "current-password", value: DEMO_PASSWORD });
   const msg = el("div", { class: "err", role: "alert" });
@@ -1067,27 +1083,33 @@ function loginView() {
   const rangeWrap = el("div", { class: "grid", style: "gap:8px" });
   const rangeBox = el("div", { class: "rangepick" });
   rangeWrap.append(el("div", { class: "steplabel", text: "2 · Your range" }), rangeBox);
+  const sdWrap = el("div", { class: "grid", style: "gap:8px" }), sdBox = el("div", { class: "rangepick" });
+  sdWrap.append(el("div", { class: "steplabel", text: "2 · Your sub-division" }), sdBox);
+  [1, 2].forEach((n) => sdBox.append(el("button", { type: "button", class: "rangebtn sdbtn", "data-sd": String(n), style: "--rc:" + ROLES.ACF.colour, onclick: () => { sd = n; sync(); } },
+    el("b", { text: SUBDIV[n].name }), el("small", { text: SUBDIV[n].ranges }))));
   function sync() {
     roleBox.querySelectorAll(".rolebtn").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.role === role)));
     rangeBox.querySelectorAll(".rangebtn").forEach((c) => c.setAttribute("aria-pressed", String(+c.dataset.r === r)));
-    rangeWrap.hidden = role !== "RFO";
-    idIn.value = role === "RFO" ? (r == null ? "" : RMETA[r].rfo) : ROLES[role].id;
+    sdBox.querySelectorAll(".sdbtn").forEach((c) => c.setAttribute("aria-pressed", String(+c.dataset.sd === sd)));
+    rangeWrap.hidden = role !== "RFO"; sdWrap.hidden = role !== "ACF";
+    idIn.value = role === "RFO" ? (r == null ? "" : RMETA[r].rfo) : role === "ACF" ? (sd == null ? "" : SUBDIV[sd].acf) : ROLES[role].id;
     if (scene) scene.setFocus(role === "RFO" ? r : null);
   }
-  for (const k of ["RFO", "ACF", "DCF"]) roleBox.append(el("button", { type: "button", class: "rolebtn", "data-role": k, onclick: () => { role = k; if (k !== "RFO") r = null; sync(); } },
+  for (const k of ["RFO", "ACF", "DCF"]) roleBox.append(el("button", { type: "button", class: "rolebtn", "data-role": k, onclick: () => { role = k; if (k !== "RFO") r = null; if (k !== "ACF") sd = null; sync(); } },
     el("div", { class: "av", style: "background:linear-gradient(140deg," + ROLES[k].colour + ",#06140d)", text: k }), el("b", { text: k === "RFO" ? "Range" : k === "ACF" ? "Sub-division" : "Division" }), el("small", { text: ROLES[k].title })));
   RANGES.forEach((R, i) => rangeBox.append(el("button", { type: "button", class: "rangebtn", "data-r": String(i), style: "--rc:" + RMETA[i].colour, onclick: () => { r = i; sync(); } },
-    el("b", { text: RMETA[i].name }), el("small", { text: ha(R.net) + " ha plantable · " + ha(R.phase[1] + R.phase[2]) + " ha in Phase 1-2" }))));
+    el("b", { text: RMETA[i].name }), el("small", { text: SUBDIV[RMETA[i].sd].name + " · " + ha(R.phase[1] + R.phase[2]) + " ha in Phase 1-2" }))));
   const form = el("form", { class: "signin", onsubmit: (e) => {
     e.preventDefault(); const id = idIn.value.trim().toLowerCase();
-    const ri = RMETA.findIndex((m) => m.rfo === id), rk = ri >= 0 ? "RFO" : Object.keys(ROLES).find((k) => ROLES[k].id === id);
-    if (!rk || pwIn.value !== DEMO_PASSWORD) { msg.textContent = role === "RFO" && r == null ? "Choose your range first." : "User ID or password is not correct."; return; }
-    ROLE = rk; RIDX = ri >= 0 ? ri : null; ss.set("vd_sd2_role", ROLE); ss.set("vd_sd2_r", RIDX == null ? null : String(RIDX)); go({ v: "dash" }); } },
+    const ri = RMETA.findIndex((m) => m.rfo === id), si = [1, 2].find((n) => SUBDIV[n].acf === id),
+      rk = ri >= 0 ? "RFO" : si ? "ACF" : Object.keys(ROLES).find((k) => k !== "ACF" && ROLES[k].id === id);
+    if (!rk || pwIn.value !== DEMO_PASSWORD) { msg.textContent = role === "RFO" && r == null ? "Choose your range first." : role === "ACF" && sd == null ? "Choose your sub-division first." : "User ID or password is not correct."; return; }
+    ROLE = rk; RIDX = ri >= 0 ? ri : null; SDV = si || null; ss.set("vd_sd2_role", ROLE); ss.set("vd_sd2_r", RIDX == null ? null : String(RIDX)); ss.set("vd_sd2_sd", SDV == null ? null : String(SDV)); go({ v: "dash" }); } },
     el("div", null, el("div", { class: "eyebrow", text: APP.unit + " · mock drill" }), el("h2", { style: "margin-top:6px", text: "Sign in to " + APP.name })),
-    el("div", { class: "steplabel", text: "1 · Your office" }), roleBox, rangeWrap,
+    el("div", { class: "steplabel", text: "1 · Your office" }), roleBox, rangeWrap, sdWrap,
     el("div", { class: "creds" }, el("label", { class: "field" }, "User ID", idIn), el("label", { class: "field" }, "Password", pwIn)), msg,
     el("button", { class: "go", type: "submit", text: "Sign in  →" }),
-    el("div", { class: "hint", text: "Six mock-drill accounts: one RFO for each range, the ACF and the DCF. The password for all is " + DEMO_PASSWORD + "." }));
+    el("div", { class: "hint", text: "Ten mock-drill accounts: one RFO for each of the 7 ranges, one ACF for each sub-division and the DCF. The password for all is " + DEMO_PASSWORD + "." }));
   const host = el("div", { id: "field-login", "aria-hidden": "true" });
   const view = el("div", { class: "login" }, host, el("div", { class: "veil" }),
     el("div", { class: "inner gut" },
@@ -1095,8 +1117,8 @@ function loginView() {
         el("div", { class: "wordmark" }, el("div", { class: "logo" }, logoMark(76)), el("div", null, el("b", { text: APP.name }), el("span", null, el("span", { class: "deva", text: APP.deva }), " · " + APP.sub))),
         el("div", { class: "grid", style: "gap:16px" }, el("div", { class: "eyebrow", text: APP.org + " · " + APP.unit }),
           el("h1", null, "Right land. Right treatment. ", el("span", { class: "grad", text: "Right order." })),
-          el("p", { text: "Every restoration work in Poshina, RDF Poshina, RDF Khedbrahma and Vadali is checked against the FRPIM need, feasibility and priority maps before a single pit is dug. The RFO proposes and certifies the site, the ACF scrutinises, the DCF approves." })),
-        el("div", { class: "statsrow" }, el("div", null, big(SD.gross), "ha of forest mapped"), el("div", null, big(SD.blocks), "blocks of 10 ha"), el("div", null, big(SD.p12), "ha in Phase 1-2"), el("div", null, big(4), "ranges")),
+          el("p", { text: "Every restoration work in the seven ranges of the division (Poshina, RDF Poshina, RDF Khedbrahma and Vadali in Sub-division 2; Dholwani, Raigadh and Vijaynagar in Sub-division 1) is checked against the FRPIM need, feasibility and priority maps before a single pit is dug. The RFO proposes and certifies the site, the ACF scrutinises, the DCF approves." })),
+        el("div", { class: "statsrow" }, el("div", null, big(SD.gross), "ha of forest mapped"), el("div", null, big(SD.blocks), "blocks of 10 ha"), el("div", null, big(SD.p12), "ha in Phase 1-2"), el("div", null, big(RMETA.length), "ranges")),
         el("div", { class: "flow3" }, el("span", null, el("i", { style: "background:" + ROLES.RFO.colour, text: "RFO" }), "Proposes + certifies"), el("b", { class: "arrow", text: "→" }),
           el("span", null, el("i", { style: "background:" + ROLES.ACF.colour, text: "ACF" }), "Scrutinises"), el("b", { class: "arrow", text: "→" }),
           el("span", null, el("i", { style: "background:" + ROLES.DCF.colour, text: "DCF" }), "Approves")),
@@ -1122,7 +1144,7 @@ function shell() {
       el("nav", { class: "navwrap", "aria-label": "Main" }, el("span", { class: "pill", "aria-hidden": "true" }), nav.map(([k, t]) => el("button", { type: "button", "aria-current": cur === k ? "page" : null,
         onclick: () => go({ v: k }) }, t, k === "inbox" && n ? el("span", { class: "count", text: String(n) }) : null))),
       el("div", { class: "who" }, avatar(ROLE), el("div", null, el("b", { text: ROLE === "RFO" ? "RFO · " + RMETA[RIDX].name : ROLES[ROLE].title }), el("small", { text: me() })),
-        el("button", { class: "ghostbtn", type: "button", onclick: () => { ROLE = null; RIDX = null; ss.set("vd_sd2_role", null); ss.set("vd_sd2_r", null); go({ v: "dash" }); }, text: "Sign out" }))));
+        el("button", { class: "ghostbtn", type: "button", onclick: () => { ROLE = null; RIDX = null; SDV = null; ss.set("vd_sd2_role", null); ss.set("vd_sd2_r", null); ss.set("vd_sd2_sd", null); go({ v: "dash" }); }, text: "Sign out" }))));
 }
 
 /* ---------------- shared dashboard pieces ---------------- */
@@ -1171,7 +1193,7 @@ function checkMix(all) {
 }
 function emptyWorks() {
   return el("div", { class: "card" }, el("div", { class: "empty" }, el("b", { text: "No works in the register yet" }),
-    el("span", { text: ROLE === "RFO" ? "Create a proposal and upload its treatment KML, or load the mock-drill set to see every stage across the four ranges." : "Proposals from the four RFOs appear here. For the mock drill, load the example set: two works in each range, at different stages." }),
+    el("span", { text: ROLE === "RFO" ? "Create a proposal and upload its treatment KML, or load the mock-drill set to see every stage across the ranges." : "Proposals from the RFOs appear here. For the mock drill, load the example set: two works in each range, at different stages." }),
     el("div", { class: "btns" }, ROLE === "RFO" ? el("button", { class: "btn gold", type: "button", onclick: () => go({ v: "new" }), text: "+ New proposal" }) : null,
       el("button", { class: "btn ghost", type: "button", onclick: loadDemo, text: "Load mock-drill examples" }))));
 }
@@ -1182,7 +1204,7 @@ function heroScene(focus, all, layerHost) {
   if (focus === "all") {
     const btn = (label, r, colour) => el("button", { type: "button", "aria-pressed": String(r == null), onclick: (e) => { chips.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget))); scene && scene.setFocus(r); } },
       colour ? el("i", { class: "rdot", style: "background:" + colour }) : null, label);
-    chips.append(btn("All ranges", null, null)); RMETA.forEach((m, i) => chips.append(btn(m.name, i, m.colour)));
+    chips.append(btn("All ranges", null, null)); RMETA.forEach((m, i) => inScope(i) && chips.append(btn(m.name, i, m.colour)));
   }
   const wrap = el("div", { class: "scene" }, host, el("div", { class: "overlay-tl" }, seg3((k) => { scene && scene.setLayer(k); legendBox.replaceChildren(legend3d(k)); }), chips), el("div", { class: "overlay-bl" }, legendBox), tip);
   requestAnimationFrame(() => { scene = makeField(host, { layer: "p", focus: focus === "all" ? null : focus, works: all, tip, onWork: (w) => go({ v: "work", id: w.id }), elev: 0.7, fitK: focus === "all" ? 0.95 : 0.85 });
@@ -1195,7 +1217,7 @@ function rangeDesk(main, r, drill) {
   const R = RANGES[r], M = RMETA[r], all = Store.all().filter((w) => w.r === r), mine = all.filter((w) => INBOX[ROLE].includes(w.status));
   const p12 = R.phase[1] + R.phase[2];
   if (drill) main.append(el("div", { class: "btns" }, el("button", { class: "btn ghost", type: "button", onclick: () => go({ v: "dash" }), text: "← Command centre" }),
-    RMETA.map((m, i) => i === r ? null : el("button", { class: "btn ghost", type: "button", onclick: () => go({ v: "range", r: i }) }, el("i", { class: "rdot", style: "background:" + m.colour + ";margin-right:7px" }), m.name))));
+    RMETA.map((m, i) => i === r || !inScope(i) ? null : el("button", { class: "btn ghost", type: "button", onclick: () => go({ v: "range", r: i }) }, el("i", { class: "rdot", style: "background:" + m.colour + ";margin-right:7px" }), m.name))));
   const hero = el("section", { class: "hero", style: "--rc:" + M.colour },
     el("div", { class: "txt" }, el("div", { class: "eyebrow", text: (drill ? "Range view · " : "Range desk · ") + APP.unit + " · FY " + fyNow() }),
       el("h1", null, el("span", { class: "rn", text: M.name }), " Range"),
@@ -1228,13 +1250,13 @@ function rangeDesk(main, r, drill) {
 
 /* ---------------- ACF / DCF command centre ---------------- */
 function commandView(main) {
-  const all = Store.all(), mine = inboxOf(ROLE);
+  const all = scoped(), mine = inboxOf(ROLE);
   const hero = el("section", { class: "hero" },
     el("div", { class: "txt" }, el("div", { class: "eyebrow", text: (ROLE === "ACF" ? "Sub-division command centre" : "Division review") + " · FY " + fyNow() }),
-      el("h1", null, "Sub-division 2", el("br"), el("span", { class: "grad", text: "in one view" })),
+      el("h1", null, scopeName(), el("br"), el("span", { class: "grad", text: "in one view" })),
       el("p", { text: (mine.length ? mine.length + " work" + (mine.length > 1 ? "s are" : " is") + " waiting for your " + (ROLE === "ACF" ? "scrutiny" : "decision") + ". " : "Nothing is waiting for you right now. ") + "Pick a range on the map to fly to it; the works float above their land, coloured by stage." }),
       el("div", { class: "facts" },
-        el("div", { class: "fact" }, big(SD.gross), el("span", { text: "ha of forest, 4 ranges" })), el("div", { class: "fact" }, big(SD.net), el("span", { text: "ha net plantable" })),
+        el("div", { class: "fact" }, big(SD.gross), el("span", { text: "ha of forest, " + SD.n + " ranges" })), el("div", { class: "fact" }, big(SD.net), el("span", { text: "ha net plantable" })),
         el("div", { class: "fact" }, big(SD.p12), el("span", { text: "ha in Phase 1-2" })), el("div", { class: "fact" }, big(Math.round(100 * SD.robust / SD.p12n), " %"), el("span", { text: "Phase 1-2 blocks robust" }))),
       el("div", { class: "btns" }, el("button", { class: "btn gold big", type: "button", onclick: () => go({ v: "inbox" }), text: "Open inbox" + (mine.length ? " (" + mine.length + ")" : "") }),
         el("button", { class: "btn ghost big", type: "button", onclick: () => go({ v: "works" }), text: "Register" }))),
@@ -1242,7 +1264,7 @@ function commandView(main) {
   main.append(hero);
   // range cards
   const cards = el("div", { class: "rcards" });
-  RANGES.forEach((R, i) => {
+  RANGES.forEach((R, i) => { if (!inScope(i)) return;
     const l = all.filter((w) => w.r === i), pend = l.filter((w) => INBOX[ROLE].includes(w.status)).length, ph = Object.assign({}, R.phase, { 6: R.prot, 7: R.excl }), tot = R.net + R.prot + R.excl;
     cards.append(el("button", { type: "button", class: "rcard", style: "--rc:" + RMETA[i].colour, onclick: () => go({ v: "range", r: i }) },
       el("div", { class: "nm" }, el("b", { text: RMETA[i].name }), pend ? el("span", { class: "chip c-x", text: pend + " for you" }) : el("span", { class: "hint", text: RMETA[i].rfo })),
@@ -1257,7 +1279,7 @@ function commandView(main) {
   // range league
   const tb = el("tbody");
   let T = { n: 0, ha: 0, g: 0, ap: 0, pend: 0 };
-  RANGES.forEach((R, i) => { const l = all.filter((w) => w.r === i), g = l.filter((w) => w.verdict === "g").length, ap = sumHa(approvedOf(l)), open = l.filter((w) => !["APPROVED", "APPROVED_DEV", "REJECTED"].includes(w.status));
+  RANGES.forEach((R, i) => { if (!inScope(i)) return; const l = all.filter((w) => w.r === i), g = l.filter((w) => w.verdict === "g").length, ap = sumHa(approvedOf(l)), open = l.filter((w) => !["APPROVED", "APPROVED_DEV", "REJECTED"].includes(w.status));
     const age = open.length ? Math.round(open.reduce((s, w) => s + daysAgo(w.updatedAt || w.createdAt), 0) / open.length) : null;
     T.n += l.length; T.ha += sumHa(l); T.g += g; T.ap += ap; T.pend += open.length;
     tb.append(el("tr", { class: "click", tabindex: "0", onclick: () => go({ v: "range", r: i }), onkeydown: (e) => { if (e.key === "Enter") go({ v: "range", r: i }); } },
@@ -1265,7 +1287,7 @@ function commandView(main) {
       el("td", { class: "n", text: l.length ? fp(pct(g, l.length)) : "-" }), el("td", { class: "n", text: ha(ap) }), el("td", { class: "n", text: l.length ? fp(alignOf(l)) : "-" }), el("td", { class: "n", text: String(open.length) }), el("td", { class: "n", text: age == null ? "-" : age + " d" }))); });
   main.append(el("div", { class: "card" }, el("h2", null, "Range league", el("small", { text: "click a range to open it" })),
     el("div", { class: "tw" }, el("table", { class: "t" }, el("thead", null, el("tr", null, ["Range", "Works", "ha proposed", "Green", "ha approved", "Approved in P1-2", "Open", "Avg. age"].map((h, i) => el("th", { class: i ? "n" : null, text: h })))), tb,
-      el("tfoot", null, el("tr", null, el("td", { text: "Sub-division 2" }), el("td", { class: "n", text: String(T.n) }), el("td", { class: "n", text: ha(T.ha) }), el("td", { class: "n", text: T.n ? fp(pct(T.g, T.n)) : "-" }), el("td", { class: "n", text: ha(T.ap) }), el("td", { class: "n", text: fp(alignOf(all)) }), el("td", { class: "n", text: String(T.pend) }), el("td")))))));
+      el("tfoot", null, el("tr", null, el("td", { text: scopeName() }), el("td", { class: "n", text: String(T.n) }), el("td", { class: "n", text: ha(T.ha) }), el("td", { class: "n", text: T.n ? fp(pct(T.g, T.n)) : "-" }), el("td", { class: "n", text: ha(T.ap) }), el("td", { class: "n", text: fp(alignOf(all)) }), el("td", { class: "n", text: String(T.pend) }), el("td")))))));
   main.append(el("div", { class: "grid g2" }, checkMix(all), activity(all)));
   if (mine.length) main.append(el("div", { class: "card action" }, el("h2", null, "Your inbox", el("small", { text: mine.length + " works waiting" })), workList(mine.slice(0, 6))));
   demoCard(main);
@@ -1303,21 +1325,21 @@ function workList(list) {
 function inboxView(main) {
   const list = inboxOf(ROLE);
   main.append(el("div", { class: "pagehead" }, el("div", null, el("div", { class: "eyebrow", text: officeOf(ROLE, RIDX) }), el("h1", { text: ROLE === "RFO" ? "Drafts and returned works" : "Inbox" }),
-    el("p", { text: ROLE === "RFO" ? "Complete your drafts and revise the works the ACF returned." : ROLE === "ACF" ? "Proposals from the four RFOs waiting for your scrutiny and recommendation." : "Proposals recommended by the ACF, waiting for your decision." }))));
+    el("p", { text: ROLE === "RFO" ? "Complete your drafts and revise the works the ACF returned." : ROLE === "ACF" ? "Proposals from the RFOs of " + scopeName() + " waiting for your scrutiny and recommendation." : "Proposals recommended by the ACF, waiting for your decision." }))));
   if (ROLE !== "RFO") { const by = el("div", { class: "rcards" });
-    RMETA.forEach((m, i) => { const l = list.filter((w) => w.r === i); by.append(el("div", { class: "rcard", style: "--rc:" + m.colour + ";cursor:default" }, el("div", { class: "nm" }, el("b", { text: m.name }), el("span", { class: "chip " + (l.length ? "c-x" : "c-s"), text: l.length + " waiting" })), el("div", { class: "hint", text: ha(sumHa(l)) + " ha" }))); });
+    RMETA.forEach((m, i) => { if (!inScope(i)) return; const l = list.filter((w) => w.r === i); by.append(el("div", { class: "rcard", style: "--rc:" + m.colour + ";cursor:default" }, el("div", { class: "nm" }, el("b", { text: m.name }), el("span", { class: "chip " + (l.length ? "c-x" : "c-s"), text: l.length + " waiting" })), el("div", { class: "hint", text: ha(sumHa(l)) + " ha" }))); });
     main.append(by); }
   main.append(el("div", { class: "card" }, workList(list)));
 }
 function worksView(main) {
-  const head = el("div", { class: "pagehead" }, el("div", null, el("div", { class: "eyebrow", text: officeOf(ROLE, RIDX) }), el("h1", { text: "Register of works" }), el("p", { text: ROLE === "RFO" ? "Every proposal of " + RMETA[RIDX].name + " Range." : "Every proposal of the four ranges of Sub-division 2." })),
+  const head = el("div", { class: "pagehead" }, el("div", null, el("div", { class: "eyebrow", text: officeOf(ROLE, RIDX) }), el("h1", { text: "Register of works" }), el("p", { text: ROLE === "RFO" ? "Every proposal of " + RMETA[RIDX].name + " Range." : "Every proposal of the " + SD.n + " ranges of " + scopeName() + "." })),
     el("div", { class: "btns" }, el("button", { class: "btn ghost", type: "button", onclick: () => exportCSV(filtered()), text: "Export register (CSV)" })));
   main.append(head);
   const sel = (id, opts, lab) => el("select", { id, "aria-label": lab }, opts.map(([v, t]) => el("option", { value: v, text: t })));
   const fs = sel("w-status", [["", "All statuses"]].concat(Object.entries(STATUS).map(([k, v]) => [k, v[0]])), "Status");
   if (VIEW.status && VIEW.status.includes(",")) fs.append(el("option", { value: VIEW.status, text: "Selected stage" }));
   fs.value = VIEW.status || "";
-  const fr = sel("w-range", [["", "All ranges"]].concat(RMETA.map((m, i) => [String(i), m.name])), "Range");
+  const fr = sel("w-range", [["", "All ranges"]].concat(RMETA.map((m, i) => [String(i), m.name]).filter((x) => inScope(+x[0]))), "Range");
   if (ROLE === "RFO") { fr.value = String(RIDX); fr.disabled = true; }
   const fv = sel("w-verdict", [["", "All FRPIM checks"], ["g", "Green"], ["a", "Amber"], ["r", "Red"], ["campa", "On CAMPA land"], ["campax", "CAMPA land, non-CAMPA model"]], "FRPIM check");
   const fsc = sel("w-model", [["", "All plantation models"]].concat(Object.entries(MODELS).map(([k, m]) => [k, m.name])), "Plantation model");
@@ -1349,10 +1371,10 @@ function mapView(main) {
   let scene = null, blocksLayer = null;
   const layerSeg = seg3((k) => { layer = k; if (scene) scene.setLayer(k); if (blocksLayer) blocksLayer.setStyle(style); draw(); });
   const chips = el("div", { class: "rangechips" });
-  const works = Store.all();
+  const works = scoped();
   const setFocus = (r) => { focus = r; chips.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.r === String(r)))); if (scene) scene.setFocus(r); if (bigmap) fit(); if (blocksLayer) blocksLayer.setStyle(style); };
   if (ROLE !== "RFO") { chips.append(el("button", { type: "button", "data-r": "null", "aria-pressed": String(focus == null), onclick: () => setFocus(null), text: "All ranges" }));
-    RMETA.forEach((m, i) => chips.append(el("button", { type: "button", "data-r": String(i), "aria-pressed": String(focus === i), onclick: () => setFocus(i) }, el("i", { class: "rdot", style: "background:" + m.colour }), m.name))); }
+    RMETA.forEach((m, i) => inScope(i) && chips.append(el("button", { type: "button", "data-r": String(i), "aria-pressed": String(focus === i), onclick: () => setFocus(i) }, el("i", { class: "rdot", style: "background:" + m.colour }), m.name))); }
   main.append(el("div", { class: "pagehead" }, el("div", null, el("div", { class: "eyebrow", text: focus == null ? APP.unit : RMETA[focus].name + " Range" }), el("h1", { text: "FRPIM maps and works" }),
     el("p", { text: mode === "3d" ? "Drag to turn, scroll to zoom. Each column is a 10 ha block; floating slabs are works, coloured by stage; magenta rings are the CAMPA land bank. Click a slab to open the work." : "Every block on the FRPIM maps with the works drawn on top. Magenta outlines are the CAMPA land bank (hover for the plot). Click a work to open its file, or a block for its values." })),
     el("div", { class: "btns" }, modeSeg, layerSeg)));
@@ -1601,7 +1623,7 @@ function acfCard(w) {
 }
 function workView(main, id) {
   const w = Store.get(id);
-  if (!w || (ROLE === "RFO" && w.r !== RIDX)) { main.append(el("div", { class: "card", text: "This work is not in your register." })); return; }
+  if (!w || !inScope(w.r)) { main.append(el("div", { class: "card", text: "This work is not in your register." })); return; }
   const M = rOf(w);
   main.append(el("div", { class: "pagehead" }, el("div", null, el("div", { class: "eyebrow num", text: M.name + " Range · " + dispId(w.id) + (w.demo ? " · mock-drill example" : "") }), el("h1", { text: w.name }),
     el("div", { class: "btns", style: "margin-top:10px" }, el("span", { class: "chip " + STATUS[w.status][1], text: STATUS[w.status][0] }), el("span", { class: "chip c-" + w.verdict, text: "FRPIM " + VERDICT[w.verdict][0] }), el("span", { class: "chip c-s", text: ha(w.result.total) + " ha" }), el("span", { class: "chip c-s" }, el("i", { class: "rdot", style: "background:" + M.colour }), M.name), campaChip(w))),
@@ -1655,7 +1677,7 @@ function actionBox(w) {
     const insp = el("input", { type: "checkbox", id: "ac-insp" }), inspOn = el("input", { type: "date", id: "ac-insp-on", style: "max-width:190px" });
     const ng = w.verdict !== "g";
     const rem = el("textarea", { id: "acf-rem", maxlength: "1000", placeholder: ng ? "Why the deviation from FRPIM is needed and why this plantation is required here (required to send to the DCF)" : "Optional: your remarks for the DCF, or what the RFO should review" });
-    const acf = () => ({ checks: boxes.map((b) => b.checked), inspected: insp.checked, inspectedOn: insp.checked ? inspOn.value || null : null, remarks: rem.value.trim(), just: ng ? rem.value.trim() : "", at: new Date().toISOString(), by: ROLES.ACF.id });
+    const acf = () => ({ checks: boxes.map((b) => b.checked), inspected: insp.checked, inspectedOn: insp.checked ? inspOn.value || null : null, remarks: rem.value.trim(), just: ng ? rem.value.trim() : "", at: new Date().toISOString(), by: me() });
     const box = el("div", { class: "card action" }, el("h2", null, "ACF scrutiny", el("small", { text: "choose one of the two actions" })));
     if (w.status === "RET_ACF") { const last = (w.trail || []).filter((t) => t.role === "DCF").pop(); if (last) box.append(el("div", { class: "banner r" }, el("b", { text: "Returned by the DCF: " }), last.note || "re-examine the proposal")); }
     box.append(el("div", { class: "hint", text: ng ? "FRPIM check " + VERDICT[w.verdict][0] + ". The RFO has recorded why the site is needed (below). To send it to the DCF, write why the deviation is needed; the checks stay optional." : "The RFO has certified the site and SMC suitability (below). Tick what you checked and add remarks if you wish; both are optional." }),
@@ -1689,8 +1711,8 @@ function helpView(main) {
   main.append(el("div", { class: "pagehead" }, el("div", null, el("div", { class: "eyebrow", text: APP.tagline }), el("h1", { text: "How " + APP.name + " works" }), el("p", { text: "Decision support: the officers decide, FRPIM informs, and every step is on record." }))));
   const step = (role, title, body) => el("div", { class: "card" }, el("div", { style: "display:flex;gap:10px;align-items:center" }, avatar(role), el("h2", { text: title })), el("div", { style: "color:#c6d8cc", text: body }));
   main.append(el("div", { class: "flowcards" },
-    step("RFO", "1 · RFO proposes and certifies", "Each of the four RFOs signs in to their own range. They upload the treatment KML from the phone or computer, see the FRPIM check on all three maps at once, and certify the site: boundary walked, area, legal status, species, and SMC suitability with the works proposed and the water source."),
-    step("ACF", "2 · ACF scrutinises", "The ACF sees all four ranges in one command centre. For each proposal the ACF reviews the RFO's certification and the FRPIM findings, may tick checks and add remarks (both optional), then sends it to the DCF or returns it to the RFO."),
+    step("RFO", "1 · RFO proposes and certifies", "Each of the seven RFOs signs in to their own range. They upload the treatment KML from the phone or computer, see the FRPIM check on all three maps at once, and certify the site: boundary walked, area, legal status, species, and SMC suitability with the works proposed and the water source."),
+    step("ACF", "2 · ACF scrutinises", "Each ACF sees the ranges of their sub-division in one command centre; the DCF sees the whole division. For each proposal the ACF reviews the RFO's certification and the FRPIM findings, may tick checks and add remarks (both optional), then sends it to the DCF or returns it to the RFO."),
     step("DCF", "3 · DCF approves", "The DCF takes the final decision: approve, approve with a recorded deviation from FRPIM, return to the ACF, or not approve. Every deviation is documented with the reason, so the record shows when and why the model was overridden.")));
   main.append(el("div", { class: "grid g2" },
     el("div", { class: "card" }, el("h2", { text: "The FRPIM check" }), el("div", { class: "list" },
@@ -1698,10 +1720,11 @@ function helpView(main) {
       el("div", null, el("span", { class: "chip c-a", text: "Amber" }), " mixed priority: review in the field before approval."),
       el("div", null, el("span", { class: "chip c-campa", text: "CAMPA land" }), " " + CAMPA.length + " CAMPA land-bank plots (" + Math.round(CAMPA.reduce((s, c) => s + c.ha, 0)).toLocaleString("en-IN") + " ha) are outlined in magenta on every map; the FRPIM colours inside stay visible. If a KML falls on CAMPA land and the plantation model is not a CAMPA model, the RFO is warned at once and must write a reason before submitting; the ACF and DCF see the warning and the reason on the file."),
       el("div", null, el("span", { class: "chip c-r", text: "Red" }), " more than 40 % protected or excluded land (ANR in protected landscapes stays Amber below that), more than half in Phase 4-5, or mostly outside the range.")),
-      el("div", { class: "hint", text: "Areas are measured on the " + SD.blocks.toLocaleString("en-IN") + " FRPIM blocks of 10 ha of Sub-division 2. The check also compares the proposed treatment with FRPIM's recommendation, the estimate area with the KML area, and the RFO's SMC assessment with FRPIM's SMC need." })),
+      el("div", { class: "hint", text: "Areas are measured on the " + BLOCKS.length.toLocaleString("en-IN") + " FRPIM blocks of 10 ha of the division. Need and feasibility classes are ranked within each sub-division, because targets are allotted range-wise: Sub-division 2 RNI breaks " + SUBDIV[2].rni + ", RFI " + SUBDIV[2].rfi + "; Sub-division 1 RNI " + SUBDIV[1].rni + ", RFI " + SUBDIV[1].rfi + ". The check also compares the proposed treatment with FRPIM's recommendation, the estimate area with the KML area, and the RFO's SMC assessment with FRPIM's SMC need." })),
     el("div", { class: "card" }, el("h2", { text: "Mock-drill accounts" }), el("div", { class: "tw" }, el("table", { class: "t" }, el("tbody", null,
       RMETA.map((m) => el("tr", null, el("td", null, avatar("RFO")), el("td", null, el("b", { text: "RFO · " + m.name }), el("div", { class: "hint", text: m.name + " Range" })), el("td", { class: "num", text: m.rfo }))),
-      ["ACF", "DCF"].map((k) => el("tr", null, el("td", null, avatar(k)), el("td", null, el("b", { text: ROLES[k].title }), el("div", { class: "hint", text: ROLES[k].office })), el("td", { class: "num", text: ROLES[k].id })))))),
+      [1, 2].map((n) => el("tr", null, el("td", null, avatar("ACF")), el("td", null, el("b", { text: ROLES.ACF.title }), el("div", { class: "hint", text: SUBDIV[n].name + " · " + SUBDIV[n].ranges })), el("td", { class: "num", text: SUBDIV[n].acf }))),
+      el("tr", null, el("td", null, avatar("DCF")), el("td", null, el("b", { text: ROLES.DCF.title }), el("div", { class: "hint", text: ROLES.DCF.office })), el("td", { class: "num", text: ROLES.DCF.id }))))),
       el("div", { class: "hint", text: "Password for all six: " + DEMO_PASSWORD + ". These accounts demonstrate the workflow; they are not a security system." }),
       el("div", { class: "btns" }, el("button", { class: "btn ghost", type: "button", onclick: loadDemo, text: "Load mock-drill examples" }),
         Store.all().some((w) => w.demo) ? confirmButton("Remove examples", "Remove all mock-drill examples?", async () => { for (const w of Store.all().filter((x) => x.demo)) await Store.remove(w.id); toast("Examples removed"); go({ v: "help" }); }) : null))));
@@ -1747,20 +1770,21 @@ async function saveReport(w) {
 
 /* ---------------- mock-drill examples ---------------- */
 async function loadDemo() {
-  if (Store.all().some((w) => w.demo)) { toast("The mock-drill examples are already loaded"); return; }
+  const have = new Set(Store.all().map((w) => w.id)); let added = 0;
   const year = fyNow(), now = Date.now(), day = 864e5;
-  const stages = [["APPROVED", "ACF"], ["DCF", "RET_RFO"], ["APPROVED", "DCF"], ["ACF", "APPROVED_DEV"]];
+  const stages = [["APPROVED", "ACF"], ["DCF", "RET_RFO"], ["APPROVED", "DCF"], ["ACF", "APPROVED_DEV"], ["APPROVED", "ACF"], ["DCF", "RET_RFO"], ["ACF", "APPROVED"]];
   const demoModels = ["M10", "M02", "M16", "M03"];
   const smcSets = [["Suitable", ["Continuous contour trenches (CCT)", "Pits with saucers"], "Tank / check dam within 1 km"], ["Partly suitable", ["Staggered trenches", "Gully plugs / loose boulder checks"], "Well or borewell"],
     ["Suitable", ["Pits with saucers"], "Tanker only"], ["Suitable", ["Continuous contour trenches (CCT)", "Gully plugs / loose boulder checks", "Percolation pits / farm ponds"], "Rain-fed only"]];
   const iso = (d) => new Date(now - d * day).toISOString();
-  const count = [0, 0, 0, 0];
+  const count = RMETA.map(() => 0);
   for (const s of SAMPLES) {
     const k = count[s.r]++, stage = stages[s.r][k] || "ACF", rfo = RMETA[s.r].rfo, ago = [26 - s.r * 3 - k * 7, 22 - s.r * 3 - k * 7, 14 - s.r * 2 - k * 5, 8 - s.r - k * 3].map((x) => Math.max(1, x));
-    const mk = (role, action, note, d) => ({ at: iso(d), role, user: role === "RFO" ? rfo : ROLES[role].id, action, note });
+    const mk = (role, action, note, d) => ({ at: iso(d), role, user: role === "RFO" ? rfo : role === "ACF" ? acfOf(s.r) : ROLES[role].id, action, note });
     const features = [{ type: "Feature", properties: { name: s.name }, geometry: { type: "Polygon", coordinates: [s.coords] } }];
     const result = analyse(features), est = +(result.total * (k ? 0.97 : 1)).toFixed(2), vd = verdictOf(result, s.treat, est, s.r), smc = smcSets[(s.r + k) % 4];
     const id = RMETA[s.r].code + "-" + year + "-" + String(901 + k);
+    if (have.has(id)) continue; added++;
     const w = { id, demo: true, r: s.r, range: RMETA[s.r].name, name: s.name, beat: s.beat, plModel: demoModels[(s.r + k) % 4], scheme: MODELS[demoModels[(s.r + k) % 4]].campa ? "CAMPA" : "", year, treat: s.treat, estArea: est, estCost: +(est * 0.52).toFixed(2), seedlings: s.treat === "SMC" ? null : Math.round(est * 1100),
       remarks: "Mock-drill example.", fileName: "example_" + RMETA[s.r].code.toLowerCase() + "_" + (k + 1) + ".kml", geom: { type: "FeatureCollection", features }, result, verdict: vd.v, reasons: vd.reasons, s12: vd.s12, s45: vd.s45, sPE: vd.sPE, sOut: vd.sOut, sOther: vd.sOther, matchPct: vd.matchPct,
       createdAt: iso(ago[0]), createdBy: rfo, model: APP.model, trail: [],
@@ -1770,25 +1794,26 @@ async function loadDemo() {
     w.trail.push(mk("RFO", "Certified and submitted to ACF", "FRPIM " + VERDICT[vd.v][0] + ", " + fp(vd.s12) + " in Phase 1-2 · SMC: " + smc[0] + " (" + smc[1].join(", ") + ")", ago[1]));
     const ok = ACF_CHECKS.map(() => true);
     if (["APPROVED", "DCF", "APPROVED_DEV"].includes(stage)) {
-      w.acf = { checks: ok, inspected: k === 0, inspectedOn: k === 0 ? iso(ago[2] + 1) : null, just: vd.v !== "g" ? "Site inspected. The RFO's reason holds: the work protects the village tank catchment and links two existing plantations. Recommended despite lower FRPIM priority." : "", remarks: stage === "APPROVED_DEV" ? "Low FRPIM priority, but SMC here protects the catchment of the village tank downstream. RFO's SMC assessment confirmed at site." : "RFO certification checked. Phase 1-2 land; SMC works and rates in order.", at: iso(ago[2]), by: ROLES.ACF.id };
+      w.acf = { checks: ok, inspected: k === 0, inspectedOn: k === 0 ? iso(ago[2] + 1) : null, just: vd.v !== "g" ? "Site inspected. The RFO's reason holds: the work protects the village tank catchment and links two existing plantations. Recommended despite lower FRPIM priority." : "", remarks: stage === "APPROVED_DEV" ? "Low FRPIM priority, but SMC here protects the catchment of the village tank downstream. RFO's SMC assessment confirmed at site." : "RFO certification checked. Phase 1-2 land; SMC works and rates in order.", at: iso(ago[2]), by: acfOf(s.r) };
       w.trail.push(mk("ACF", "Recommended to DCF", w.acf.remarks, ago[2]));
       if (stage === "APPROVED") { w.dcf = { decision: "Approved", remarks: "Approved. Take up SMC before the monsoon.", at: iso(ago[3]) }; w.trail.push(mk("DCF", "Approved by DCF", w.dcf.remarks, ago[3])); }
       if (stage === "APPROVED_DEV") { w.dcf = { decision: "Approved with recorded deviation", remarks: "Approved as catchment treatment for the village tank; deviation from FRPIM priority recorded.", at: iso(ago[3]) }; w.trail.push(mk("DCF", "Approved by DCF with recorded deviation", w.dcf.remarks, ago[3])); }
     }
     if (stage === "RET_RFO") {
-      w.acf = { checks: [true, false, false], inspected: true, inspectedOn: iso(ago[2] + 1), remarks: "Most of this boundary is low-priority land. Shift it to the Phase 1-2 blocks of the same beat and resubmit.", at: iso(ago[2]), by: ROLES.ACF.id };
+      w.acf = { checks: [true, false, false], inspected: true, inspectedOn: iso(ago[2] + 1), remarks: "Most of this boundary is low-priority land. Shift it to the Phase 1-2 blocks of the same beat and resubmit.", at: iso(ago[2]), by: acfOf(s.r) };
       w.trail.push(mk("ACF", "Returned to RFO for further review", w.acf.remarks, ago[2]));
     }
     w.status = stage; w.updatedAt = w.trail[w.trail.length - 1].at;
     await Store.put(w);
   }
-  toast("Mock-drill examples loaded: two works in each range"); go({ v: VIEW.v === "help" ? "help" : "dash" });
+  toast(added ? "Mock-drill examples loaded: two works in each range" : "The mock-drill examples are already loaded"); go({ v: VIEW.v === "help" ? "help" : "dash" });
 }
 
 /* ---------------- boot ---------------- */
 async function boot() {
   ROLE = ss.get("vd_sd2_role"); if (ROLE && !ROLES[ROLE]) ROLE = null;
-  const rr = ss.get("vd_sd2_r"); RIDX = rr == null || rr === "" ? null : parseInt(rr); if (ROLE === "RFO" && !(RIDX >= 0 && RIDX < 4)) ROLE = null;
+  const rr = ss.get("vd_sd2_r"); RIDX = rr == null || rr === "" ? null : parseInt(rr); if (ROLE === "RFO" && !(RIDX >= 0 && RIDX < RMETA.length)) ROLE = null;
+  const sv = ss.get("vd_sd2_sd"); SDV = sv ? parseInt(sv) : null; if (ROLE === "ACF" && !SUBDIV[SDV]) SDV = 2;
   try { await loadData(); } catch (e) { $("#app").replaceChildren(el("div", { class: "gut", style: "padding-block:40px" }, el("div", { class: "banner r", text: "The FRPIM blocks could not be loaded. Reload the page." }))); return; }
   render();
   Store.on(() => { if (!ROLE) return; const typing = document.activeElement && /TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName);

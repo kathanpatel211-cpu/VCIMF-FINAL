@@ -1,6 +1,6 @@
-# VanDrishti Sub-division 2: deployment package
+# VanDrishti Sabarkantha Forest Division: deployment package
 
-This is the complete VanDrishti portal for Sub-division 2, Sabarkantha (four ranges: Poshina, RDF Poshina, RDF Khedbrahma and Vadali), packaged to run on any server.
+This is the complete VanDrishti portal for the whole Sabarkantha Forest Division (seven ranges: Poshina, RDF Poshina, RDF Khedbrahma and Vadali in Sub-division 2; Dholwani, Raigadh and Vijaynagar in Sub-division 1), packaged to run on any server.
 
 - **Design and behaviour are final.** Please do not edit `public/index.html`, the data files or the styling.
 - It needs only **Node.js 18 or newer**. There are no packages to install, no database to set up and no build step.
@@ -84,11 +84,11 @@ To start with an empty register, stop the server, delete `data/works.json` and `
 
 ## 4. Logins and security
 
-- The portal has six mock-drill accounts:
-  - One RFO for each of the four ranges
-  - The ACF
-  - The DCF
-- All six use the password `demo@123`. This password is checked in the browser only; it is a role picker, not real security.
+- The portal has ten mock-drill accounts:
+  - One RFO for each of the seven ranges (`rfo.poshina`, `rfo.rdfposhina`, `rfo.rdfkhedbrahma`, `rfo.vadali`, `rfo.dholwani`, `rfo.raigadh`, `rfo.vijaynagar`)
+  - One ACF for each sub-division (`acf.subdivision1`, `acf.subdivision2`); each sees only the ranges of their sub-division
+  - The DCF (`dcf.sabarkantha`), who sees the whole division
+- All ten use the password `demo@123`. This password is checked in the browser only; it is a role picker, not real security.
 - **Before putting the portal on the internet, set `VD_PASSWORD`.** This puts real password protection, checked by the server, on the whole site and the API.
 - Use HTTPS (Nginx, Caddy or the hosting platform's TLS), so the password is not sent in clear text.
 - Proper per-officer accounts would need a login system added to `server.js`. That is a future step; it is not needed for a pilot.
