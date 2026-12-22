@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>0.0180 Ha CA Proposal kml.kml</name>
+	<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1155"></atom:link>
+	<StyleMap id="m_ylw-pushpin">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#s_ylw-pushpin</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#s_ylw-pushpin_hl</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="m_ylw-pushpin11">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#s_ylw-pushpin62</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#s_ylw-pushpin_hl10</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Style id="s_ylw-pushpin">
+		<IconStyle>
+			<scale>1.1</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+		<LineStyle>
+			<color>ff00ff00</color>
+			<width>2.5</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<Style id="s_ylw-pushpin62">
+		<IconStyle>
+			<scale>1.1</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+	</Style>
+	<Style id="s_ylw-pushpin_hl">
+		<IconStyle>
+			<scale>1.3</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+		<LineStyle>
+			<color>ff00ff00</color>
+			<width>2.5</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<Style id="s_ylw-pushpin_hl10">
+		<IconStyle>
+			<scale>1.3</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+	</Style>
+	<Placemark>
+		<name>0.0180 Ha CA Proposal kml</name>
+		<styleUrl>#m_ylw-pushpin</styleUrl>
+		<Polygon>
+			<tessellate>1</tessellate>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						72.83575423940178,23.90083090793031,0 72.83623281599716,23.90010890874907,0 72.8372091921471,23.90059604622913,0 72.83682448050355,23.90109065595083,0 72.83666893355473,23.90131996740687,0 72.83575423940178,23.90083090793031,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark>
+		<name>23°54&apos;4.74&quot;N 72°50&apos;12.00&quot;E</name>
+		<LookAt>
+			<longitude>72.83668400561349</longitude>
+			<latitude>23.90117728106915</latitude>
+			<altitude>0</altitude>
+			<heading>4.912486234105516e-05</heading>
+			<tilt>18.7498683401524</tilt>
+			<range>87.26583464988086</range>
+			<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+		</LookAt>
+		<styleUrl>#m_ylw-pushpin11</styleUrl>
+		<Point>
+			<gx:drawOrder>1</gx:drawOrder>
+			<coordinates>72.83666666666666,23.90131666666666,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark>
+		<name>23°54&apos;2.14&quot;N 72°50&apos;13.95&quot;E</name>
+		<LookAt>
+			<longitude>72.8370976986335</longitude>
+			<latitude>23.9006880479329</latitude>
+			<altitude>0</altitude>
+			<heading>0.0002167345395029873</heading>
+			<tilt>18.74987422948471</tilt>
+			<range>89.30547814628517</range>
+			<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+		</LookAt>
+		<styleUrl>#m_ylw-pushpin11</styleUrl>
+		<Point>
+			<gx:drawOrder>1</gx:drawOrder>
+			<coordinates>72.83720833333332,23.90059444444444,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark>
+		<name>23°54&apos;0.39&quot;N 72°50&apos;10.44&quot;E</name>
+		<LookAt>
+			<longitude>72.83644249204558</longitude>
+			<latitude>23.90028067263957</latitude>
+			<altitude>0</altitude>
+			<heading>-4.872226083880363e-05</heading>
+			<tilt>18.74987867919885</tilt>
+			<range>90.84654561150089</range>
+			<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+		</LookAt>
+		<styleUrl>#m_ylw-pushpin11</styleUrl>
+		<Point>
+			<gx:drawOrder>1</gx:drawOrder>
+			<coordinates>72.83623333333333,23.90010833333333,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark>
+		<name>23°54&apos;2.99&quot;N 72°50&apos;8.72&quot;E</name>
+		<LookAt>
+			<longitude>72.83595393145228</longitude>
+			<latitude>23.90082164036724</latitude>
+			<altitude>0</altitude>
+			<heading>-0.0002466606136085196</heading>
+			<tilt>18.74987574299423</tilt>
+			<range>89.82964954250552</range>
+			<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+		</LookAt>
+		<styleUrl>#m_ylw-pushpin11</styleUrl>
+		<Point>
+			<gx:drawOrder>1</gx:drawOrder>
+			<coordinates>72.83575555555555,23.90083055555555,0</coordinates>
+		</Point>
+	</Placemark>
+</Document>
+</kml>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>Nana baval he-20 Campa</name>
+	<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.6.10201"></atom:link>
+	<gx:CascadingStyle kml:id="__managed_style_04039A5DB841B64700C8_highlight">
+		<styleUrl>https://earth.google.com/balloon_components/base/1.1.0.0/card_template.kml#main</styleUrl>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2f2fd3</color>
+				<width>4.36364</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_04039A5DB841B64700C8_normal">
+		<styleUrl>https://earth.google.com/balloon_components/base/1.1.0.0/card_template.kml#main</styleUrl>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2f2fd3</color>
+				<width>2.90909</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>00ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_04039A5DB841B64700C8">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_04039A5DB841B64700C8_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_04039A5DB841B64700C8_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Placemark id="008ABFCB1841B646E1EA">
+		<name>Untitled measurement</name>
+		<LookAt>
+			<longitude>73.02212400029721</longitude>
+			<latitude>24.18258608946254</latitude>
+			<altitude>261.7866212827809</altitude>
+			<heading>322.8273660867777</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>2224.094806865032</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_04039A5DB841B64700C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						73.02067185990171,24.17998502242937,0 73.02307834996978,24.17972276663133,0 73.02661931625235,24.18073660049281,0 73.02819884381842,24.18015975337907,0 73.02966366546903,24.18078066712001,0 73.03095746243335,24.18113847992219,0 73.031038467672,24.18189536810215,0 73.03160114516476,24.18230300537874,0 73.03147086624486,24.18292436429621,0 73.03071694008507,24.18356404640343,0 73.03078347674972,24.18486648597287,0 73.0303454420086,24.18515717306277,0 73.02950711128891,24.18500268055284,0 73.02971789612224,24.18479498019151,0 73.02970144363648,24.18444038666311,0 73.02922260584903,24.18433157898555,0 73.0294915800409,24.18459314461143,0 73.02928960806383,24.18495592049563,0 73.02907158496427,24.18498076694325,0 73.02850588719768,24.18439309811968,0 73.02839053654967,24.18455069843431,0 73.02778926636029,24.18450065081541,0 73.02771091984243,24.18430239993608,0 73.02743303915008,24.18434084504163,0 73.02714301464023,24.18443476813247,0 73.0266737333986,24.18421179359388,0 73.0267601026827,24.18378071179226,0 73.02657374606989,24.1835784301454,0 73.02618236837696,24.18388199832403,0 73.02605939769845,24.18374232143218,0 73.02635160113917,24.18344145046196,0 73.02638630540633,24.18327746602164,0 73.02607463396444,24.1832898481416,0 73.02604673378073,24.1830567260767,0 73.02586175341631,24.18291319594922,0 73.02546635945204,24.18352498699345,0 73.02520047781513,24.18333084998511,0 73.02508317060042,24.18357454609103,0 73.02495620471808,24.18360548887241,0 73.02476748824304,24.1833376272403,0 73.02451048433852,24.18336997040033,0 73.02440182518247,24.18321848147894,0 73.0244211747237,24.18248238557981,0 73.02414705821217,24.18226625593706,0 73.02466950594533,24.18207534926697,0 73.02463896811494,24.18191968274263,0 73.02399015228383,24.1818774126642,0 73.02346800020356,24.18238161789122,0 73.02333951258078,24.18231000634879,0 73.02332926165693,24.18262822409454,0 73.02296218646821,24.18266792279542,0 73.02209438718185,24.18269000687529,0 73.02067185990171,24.17998502242937,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+</Document>
+</kml>

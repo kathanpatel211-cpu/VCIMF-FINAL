@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>Itavadi Campa CA 2026-27 Ha. 46.00.kml</name>
+	<open>1</open>
+	<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1155"></atom:link>
+	<Style id="inline">
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>2.7</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<Style id="inline0">
+		<LineStyle>
+			<color>ff0000ff</color>
+			<width>2.7</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<StyleMap id="inline1">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#inline0</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#inline</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="m_ylw-pushpin">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#s_ylw-pushpin</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#s_ylw-pushpin_hl</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Style id="s_ylw-pushpin">
+		<IconStyle>
+			<scale>1.1</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+	</Style>
+	<Style id="s_ylw-pushpin_hl">
+		<IconStyle>
+			<scale>1.3</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+	</Style>
+	<Placemark>
+		<name>Itavadi Campa CA 2026-27 Ha. 46.00</name>
+		<styleUrl>#inline1</styleUrl>
+		<Polygon>
+			<tessellate>1</tessellate>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						73.28784705709563,23.8867792200587,0 73.28839574172424,23.8874334237508,0 73.28743117620094,23.88800447839093,0 73.28772089252524,23.88958153354248,0 73.28822618176713,23.88990870019676,0 73.28790921449968,23.89016325479233,0 73.28827660495827,23.89029616104941,0 73.28924613749597,23.89175231846821,0 73.28951094758634,23.8932387575021,0 73.28910890642547,23.89339693271014,0 73.28870489815296,23.8940255944434,0 73.28884510075356,23.89530336373802,0 73.28871296424589,23.8955531455762,0 73.28741433649,23.89572305570682,0 73.28405364296283,23.89580637537906,0 73.28260784874077,23.89288539573779,0 73.28324553367814,23.89260355354939,0 73.28400041107797,23.89124017827552,0 73.2838539106818,23.89036931494888,0 73.28373578681335,23.89023176899455,0 73.28365147144007,23.88964793694656,0 73.28367782745893,23.88930999248289,0 73.28382104707858,23.88897461117655,0 73.28413363726126,23.88873129726483,0 73.28440760203155,23.88862121085656,0 73.28461888812988,23.88850599188507,0 73.28487929424635,23.88842097945723,0 73.28510099759578,23.88833296728506,0 73.28526323402474,23.88816613886922,0 73.28546234830785,23.88792549971243,0 73.28563210889851,23.88773796181507,0 73.28601090895721,23.88715237348901,0 73.28617744288877,23.88696133048758,0 73.28636455820916,23.88680268696083,0 73.28784705709563,23.8867792200587,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark>
+		<name> 23.892876° 73.282617°</name>
+		<LookAt>
+			<longitude>73.28356094467112</longitude>
+			<latitude>23.89356939564951</latitude>
+			<altitude>0</altitude>
+			<heading>-0.0002335846837250437</heading>
+			<tilt>60.00347771832359</tilt>
+			<range>447.0446818179074</range>
+			<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+		</LookAt>
+		<styleUrl>#m_ylw-pushpin</styleUrl>
+		<Point>
+			<gx:drawOrder>1</gx:drawOrder>
+			<coordinates>73.282617,23.892876,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark>
+		<name> 23.895785° 73.284052°</name>
+		<LookAt>
+			<longitude>73.28399561347065</longitude>
+			<latitude>23.89503871453369</latitude>
+			<altitude>0</altitude>
+			<heading>-5.752196831139347e-05</heading>
+			<tilt>60.00284883147938</tilt>
+			<range>366.205213744924</range>
+			<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+		</LookAt>
+		<styleUrl>#m_ylw-pushpin</styleUrl>
+		<Point>
+			<gx:drawOrder>1</gx:drawOrder>
+			<coordinates>73.284052,23.895785,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark>
+		<name> 23.893209° 73.289488°</name>
+		<LookAt>
+			<longitude>73.28744889832086</longitude>
+			<latitude>23.89410247060475</latitude>
+			<altitude>0</altitude>
+			<heading>0.001341301586909443</heading>
+			<tilt>60.0049212538085</tilt>
+			<range>632.6098292635999</range>
+			<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+		</LookAt>
+		<styleUrl>#m_ylw-pushpin</styleUrl>
+		<Point>
+			<gx:drawOrder>1</gx:drawOrder>
+			<coordinates>73.28948800000001,23.893209,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark>
+		<name>  23.887426°  73.288391°</name>
+		<LookAt>
+			<longitude>73.28844937096761</longitude>
+			<latitude>23.88751164861387</latitude>
+			<altitude>0</altitude>
+			<heading>0.001746501056221662</heading>
+			<tilt>60.00067310224313</tilt>
+			<range>86.35688048857884</range>
+			<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+		</LookAt>
+		<styleUrl>#m_ylw-pushpin</styleUrl>
+		<Point>
+			<gx:drawOrder>1</gx:drawOrder>
+			<coordinates>73.288391,23.887426,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark>
+		<name> 23.886800° 73.286368°</name>
+		<LookAt>
+			<longitude>73.28673081097097</longitude>
+			<latitude>23.88718101118734</latitude>
+			<altitude>0</altitude>
+			<heading>0.001050548385771908</heading>
+			<tilt>60.00135763534372</tilt>
+			<range>174.2926814430718</range>
+			<gx:altitudeMode>relativeToSeaFloor</gx:altitudeMode>
+		</LookAt>
+		<styleUrl>#m_ylw-pushpin</styleUrl>
+		<Point>
+			<gx:drawOrder>1</gx:drawOrder>
+			<coordinates>73.286368,23.8868,0</coordinates>
+		</Point>
+	</Placemark>
+</Document>
+</kml>
