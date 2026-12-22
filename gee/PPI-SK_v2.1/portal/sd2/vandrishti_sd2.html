@@ -4,7 +4,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Devanagari:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Gujarati:wght@600&display=swap">
 <style>
 /* Layout concept: a night-forest command centre. The sub-division is a live 3D field of pixel
    columns (one per 10 ha block); everything else sits on quiet glass panels around it.
@@ -20,7 +20,7 @@
   --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
   --font-ui: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-num: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  --font-deva: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
+  --font-deva: "Noto Sans Gujarati", "Nirmala UI", "Shruti", sans-serif;
   --r: 18px; --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
 }
 * { box-sizing: border-box; }
@@ -397,7 +397,7 @@ html .leaflet-container { background: var(--deep); font-family: var(--font-ui); 
    approves. Every KML is checked against FRPIM Maps 1-3 (10,015 blocks).
    Decision support: the officers decide.
    ===================================================================== */
-const APP = { name: "VanDrishti", deva: "वनदृष्टि", sub: "FRPIM Works Portal", org: "Sabarkantha Forest Division, Himatnagar", get unit() { return ROLE === "ACF" && SUBDIV[SDV] ? SUBDIV[SDV].name : ROLE === "RFO" && RMETA[RIDX] ? SUBDIV[RMETA[RIDX].sd].name : "All 7 ranges"; }, tagline: "Right land. Right treatment. Right order.", model: "FRPIM v2.2 (Sub-division 2 run Nov 2026, Sub-division 1 run Dec 2026)" };
+const APP = { name: "VanDrishti", deva: "વનદૃષ્ટિ", sub: "FRPIM Works Portal", org: "Sabarkantha Forest Division, Himatnagar", get unit() { return ROLE === "ACF" && SUBDIV[SDV] ? SUBDIV[SDV].name : ROLE === "RFO" && RMETA[RIDX] ? SUBDIV[RMETA[RIDX].sd].name : "All 7 ranges"; }, tagline: "Right land. Right treatment. Right order.", model: "FRPIM v2.2 (Sub-division 2 run Nov 2026, Sub-division 1 run Dec 2026)" };
 /* Two sub-divisions: each is ranked within itself (targets are allotted range-wise), so their class ranges differ. */
 const SUBDIV = {
   1: { name: "Sub-division 1", acf: "acf.subdivision1", ranges: "Dholwani, Raigadh and Vijaynagar", rni: "0.403 / 0.466 / 0.512 / 0.559", rfi: "0.463 / 0.512 / 0.551 / 0.591" },
@@ -1219,7 +1219,7 @@ function rangeDesk(main, r, drill) {
   if (drill) main.append(el("div", { class: "btns" }, el("button", { class: "btn ghost", type: "button", onclick: () => go({ v: "dash" }), text: "← Command centre" }),
     RMETA.map((m, i) => i === r || !inScope(i) ? null : el("button", { class: "btn ghost", type: "button", onclick: () => go({ v: "range", r: i }) }, el("i", { class: "rdot", style: "background:" + m.colour + ";margin-right:7px" }), m.name))));
   const hero = el("section", { class: "hero", style: "--rc:" + M.colour },
-    el("div", { class: "txt" }, el("div", { class: "eyebrow", text: (drill ? "Range view · " : "Range desk · ") + APP.unit + " · FY " + fyNow() }),
+    el("div", { class: "txt" }, el("div", { class: "eyebrow", text: (drill ? "Range view · " : "Range desk · ") + APP.unit }),
       el("h1", null, el("span", { class: "rn", text: M.name }), " Range"),
       el("p", { text: drill ? "What FRPIM says about this range and every work its RFO has proposed. Hover a column for its block, click a floating slab to open a work." :
         mine.length ? mine.length + " work" + (mine.length > 1 ? "s are" : " is") + " waiting for you. FRPIM points first to the Phase 1-2 blocks: the tallest red columns." : "FRPIM points first to the Phase 1-2 blocks: the tallest red columns. Upload a treatment KML to check a proposal against them." }),
@@ -1252,7 +1252,7 @@ function rangeDesk(main, r, drill) {
 function commandView(main) {
   const all = scoped(), mine = inboxOf(ROLE);
   const hero = el("section", { class: "hero" },
-    el("div", { class: "txt" }, el("div", { class: "eyebrow", text: (ROLE === "ACF" ? "Sub-division command centre" : "Division review") + " · FY " + fyNow() }),
+    el("div", { class: "txt" }, el("div", { class: "eyebrow", text: (ROLE === "ACF" ? "Sub-division command centre" : "Division review") }),
       el("h1", null, scopeName(), el("br"), el("span", { class: "grad", text: "in one view" })),
       el("p", { text: (mine.length ? mine.length + " work" + (mine.length > 1 ? "s are" : " is") + " waiting for your " + (ROLE === "ACF" ? "scrutiny" : "decision") + ". " : "Nothing is waiting for you right now. ") + "Pick a range on the map to fly to it; the works float above their land, coloured by stage." }),
       el("div", { class: "facts" },
