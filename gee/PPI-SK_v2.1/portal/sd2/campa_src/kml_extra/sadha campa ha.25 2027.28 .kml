@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>Sadha CAMPA Ha.25 2027.28 .kmz</name>
+	<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1155"></atom:link>
+	<StyleMap id="m_ylw-pushpin">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#s_ylw-pushpin</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#s_ylw-pushpin_hl</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Style id="s_ylw-pushpin">
+		<IconStyle>
+			<scale>1.1</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+		<LineStyle>
+			<color>ff00ff55</color>
+			<width>3</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<Style id="s_ylw-pushpin_hl">
+		<IconStyle>
+			<scale>1.3</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+		<LineStyle>
+			<color>ff00ff55</color>
+			<width>3</width>
+		</LineStyle>
+		<PolyStyle>
+			<fill>0</fill>
+		</PolyStyle>
+	</Style>
+	<Placemark>
+		<name>Sadha CAMPA Ha.25 2027.28</name>
+		<styleUrl>#m_ylw-pushpin</styleUrl>
+		<Polygon>
+			<tessellate>1</tessellate>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						73.13472750740664,23.57559319986148,0 73.13519345688735,23.57578783734473,0 73.13649284355924,23.57587552757051,0 73.13612459309587,23.57850854049893,0 73.13727231956507,23.57890126081633,0 73.1382740316742,23.579302329339,0 73.13872309992711,23.57931220010571,0 73.1385321325062,23.57739478558628,0 73.13853654226668,23.5759403761476,0 73.13869246081985,23.5746294130097,0 73.13906693301971,23.57411404674949,0 73.13982114098384,23.5744897485888,0 73.14020233537595,23.57644810320739,0 73.14031503660682,23.5769632547177,0 73.14163803941153,23.57765018326577,0 73.14244359406163,23.57732351584723,0 73.14346521766626,23.57744680720538,0 73.143515386187,23.57818287977079,0 73.14327028323586,23.5789516614327,0 73.14099212302294,23.58193043229364,0 73.13972597461976,23.58131925603517,0 73.13817369836426,23.58087460880294,0 73.13597219076456,23.58033905140553,0 73.13475043552053,23.5801413101879,0 73.13377348765896,23.58000331717644,0 73.13352670224948,23.57947857349499,0 73.13167341502447,23.57833590961905,0 73.13158208183461,23.57787026759137,0 73.13192640745724,23.57757159073052,0 73.1324000276648,23.57745969595773,0 73.13278611472542,23.57737774495835,0 73.13292953828451,23.57705395764394,0 73.13280608078642,23.57686245098768,0 73.13300685378611,23.57662266039633,0 73.13400640443166,23.57684360412039,0 73.13428091090472,23.5754602476512,0 73.13472750740664,23.57559319986148,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+</Document>
+</kml>

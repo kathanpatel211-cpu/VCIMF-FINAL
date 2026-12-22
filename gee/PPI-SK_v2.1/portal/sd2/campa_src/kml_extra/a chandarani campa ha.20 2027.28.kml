@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document id="document">
+	<name>chandarni campa</name>
+	<gx:CascadingStyle kml:id="__managed_style_0E8A0DF9B43F6564EFE8_highlight">
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2.18182</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0E8A0DF9B43F6564EFE8_normal">
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>1.45455</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_0E8A0DF9B43F6564EFE8">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0E8A0DF9B43F6564EFE8_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0E8A0DF9B43F6564EFE8_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Placemark id="0749A35EE63F6564EFD6">
+		<name>chandarni campa</name>
+		<LookAt>
+			<longitude>73.14044886177561</longitude>
+			<latitude>23.65664691934775</latitude>
+			<altitude>199.9969232213431</altitude>
+			<heading>111.2527824676727</heading>
+			<tilt>0</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>4281.926124537131</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0E8A0DF9B43F6564EFE8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						73.14246625493895,23.65594390026822,0 73.14491935910357,23.65530240879245,0 73.145715004461,23.65384693565207,0 73.14784802851349,23.65414446105515,0 73.15142267785279,23.65638673169988,0 73.15079564300828,23.6591352414591,0 73.149349626298,23.65882196738738,0 73.14715474318395,23.65809161338866,0 73.14678944149902,23.65721481719906,0 73.1456228071596,23.65696590221245,0 73.14541802017577,23.65603576837169,0 73.14496525787193,23.65634916149735,0 73.14432977106934,23.65650424959635,0 73.14323704388302,23.6584129037132,0 73.14178593344933,23.65904910166656,0 73.14181739905884,23.65993366275561,0 73.14084170327047,23.66032883956942,0 73.13975236783125,23.66005131340338,0 73.14012312036978,23.65932613764006,0 73.14097453636037,23.65900228740916,0 73.14042802796195,23.65658171333093,0 73.14246625493895,23.65594390026822,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+</Document>
+</kml>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>khapareta campa.kml</name>
+	<StyleMap id="__managed_style_0857341E693F66144BC6">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#default</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#default0</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Style id="default">
+		<IconStyle>
+			<Icon>
+				<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+			</Icon>
+			<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+		</IconStyle>
+		<BalloonStyle>
+			<displayMode>hide</displayMode>
+		</BalloonStyle>
+		<LineStyle>
+			<color>ff2dc0fb</color>
+			<width>2.5</width>
+		</LineStyle>
+		<PolyStyle>
+			<color>40ffffff</color>
+			<fill>0</fill>
+		</PolyStyle>
+		<gx:IconStackStyle>
+		</gx:IconStackStyle>
+	</Style>
+	<Style id="default0">
+		<IconStyle>
+			<scale>1.2</scale>
+			<Icon>
+				<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+			</Icon>
+			<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+		</IconStyle>
+		<BalloonStyle>
+			<displayMode>hide</displayMode>
+		</BalloonStyle>
+		<LineStyle>
+			<color>ff2dc0fb</color>
+			<width>2.5</width>
+		</LineStyle>
+		<PolyStyle>
+			<color>40ffffff</color>
+			<fill>0</fill>
+		</PolyStyle>
+		<gx:IconStackStyle>
+		</gx:IconStackStyle>
+	</Style>
+	<Placemark id="046718457D3F66144BB8">
+		<name>khapareta campa</name>
+		<visibility>0</visibility>
+		<LookAt>
+			<longitude>73.16152080437764</longitude>
+			<latitude>23.72777354098001</latitude>
+			<altitude>249.0654634701546</altitude>
+			<heading>0.9801604881407243</heading>
+			<tilt>0.2434222332715413</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1515.267450521642</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0857341E693F66144BC6</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						73.16332133768385,23.72567935636336,0 73.16370169938372,23.72466698980248,0 73.1645299845834,23.72599392936538,0 73.16470010952332,23.72643662982343,0 73.16478918858556,23.72735528228118,0 73.16587982024866,23.72828010145998,0 73.1656557613051,23.72971318958862,0 73.16555585199511,23.7300728968242,0 73.16597936213056,23.73125472638231,0 73.16602146059253,23.73360663608645,0 73.1642835734031,23.73392058846064,0 73.16124681125773,23.73195244777901,0 73.16118366960306,23.73057666832504,0 73.16184113163428,23.72857597167394,0 73.16277822876677,23.72585210438402,0 73.16332133768385,23.72567935636336,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+		<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1155"></atom:link>
+	</Placemark>
+</Document>
+</kml>
