@@ -1,4 +1,4 @@
-import openpyxl,json,re,fitz
+import openpyxl,json,re,fitz,os
 from shapely.geometry import shape,Point
 d=json.load(open('../pkg/FRPIM_v22_Sabarkantha_Division_Atlas_Data/01_blocks/FRPIM_v22_blocks_SBK_DIVISION_scored.geojson'));G={f['properties']['block_id']:f for f in d['features']}
 wb=openpyxl.load_workbook('wl/out/Work_Lists_2027-28_All_Ranges.xlsx');n=bad=0;ids=set();T={}
@@ -18,5 +18,5 @@ for k in sorted(glob.glob('wl/out/*.kml')):
     t=etree.parse(k);print(k[21:],len(t.findall('.//{*}Placemark')),end='; ')
 for k in glob.glob('wl/out/*.pdf'):
     t=''.join(p.get_text() for p in fitz.open(k))
-    for w in('Kathan','gmail','v2.2','None','nan','—'):
+    for w in [*filter(None,os.environ.get('FORBIDDEN_WORDS','').split(',')),'v2.2','None','nan','—']:
         if w in t: print(k,w)

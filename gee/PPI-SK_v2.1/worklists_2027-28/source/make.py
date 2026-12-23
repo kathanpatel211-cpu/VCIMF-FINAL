@@ -14,7 +14,7 @@ gps=lambda b:f'<a href="https://maps.google.com/?q={b["lat"]:.5f},{b["lon"]:.5f}
 hal='style="paint-order:stroke;stroke:#fff;stroke-width:1.1;stroke-linejoin:round"'
 chip=lambda p:f'<span style="display:inline-block;width:4mm;height:3.3mm;background:{PHASE[p-1]};color:#fff;font:700 7pt/3.3mm A;text-align:center">{p}</span>'
 fn=lambda r:nm(r).replace(' ','_')
-CS='''.wl td{white-space:nowrap;padding:.75mm 1mm;font-size:7.9pt;line-height:10pt;vertical-align:middle}.wl th{padding:.9mm 1mm;font-size:7.7pt;line-height:9.6pt}.wl a{color:inherit;text-decoration:none}.wl .bt td{padding-top:2.2mm;font-weight:640;font-size:9pt;border-bottom:.25mm solid #15191B}.bx{display:inline-block;width:3mm;height:3mm;border:.25mm solid #15191B}.kf{border-top:.3mm solid #15191B;padding-top:1.6mm}.kf b{display:block;font:640 21pt/23pt A;font-stretch:82%}.kf span{font:410 8.2pt/11pt A;color:#59636A}'''
+CS='''.wl td{white-space:nowrap;padding:.6mm 1mm;font-size:7.9pt;line-height:10pt;vertical-align:middle}.wl th{padding:.9mm 1mm;font-size:7.7pt;line-height:9.6pt}.wl a{color:inherit;text-decoration:none}.wl .bt td{padding-top:2.2mm;font-weight:640;font-size:9pt;border-bottom:.25mm solid #15191B}.bx{display:inline-block;width:3mm;height:3mm;border:.25mm solid #15191B}.kf{border-top:.3mm solid #15191B;padding-top:1.6mm}.kf b{display:block;font:640 21pt/23pt A;font-stretch:82%}.kf span{font:410 8.2pt/11pt A;color:#59636A}'''
 def pdf(r):
     L_=[b for b in B if b['range']==r and not b['why']];al=[b for b in B if b['range']==r];s=S[r];pg=[];W,H=178,172
     Z=[b for b in L_ if b['g'].centroid.y>2590000];bb=unary_union([b['g'].envelope for b in Z]).bounds;b_=M.fit(bb,W/H,.05);out=len(L_)-len(Z)
@@ -69,7 +69,7 @@ def pdf(r):
         ln.append(('h',a,len(q2),len(q)));ln+=[('b',b) for b in q2]
     pp=[];cur=[];u=0.;CAP=236.
     for i,x in enumerate(ln):
-        h_=7.9 if x[0]=='h' else 5.22
+        h_=7.9 if x[0]=='h' else 4.92
         if u+h_+(16 if x[0]=='h' else 0)>CAP-(17 if not pp else 0):
             pp.append(cur);cur=[];u=0.
             if x[0]=='b': hh=[y for y in ln[:i] if y[0]=='h'][-1];cur.append(('h',hh[1]+', continued',None,None));u=7.9
