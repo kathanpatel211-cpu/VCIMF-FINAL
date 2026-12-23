@@ -1,0 +1,7 @@
+const { chromium } = require('playwright');const http=require('http'),fs=require('fs');const W=__dirname+'/w3/';
+const [,,name,w,h,q,N,out]=process.argv;const TY={js:'text/javascript',html:'text/html',json:'application/json',png:'image/png',jpg:'image/jpeg',ttf:'font/ttf'};
+const sv=http.createServer((r0,r)=>{fs.readFile(W+r0.url.slice(1).split('?')[0],(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':TY[r0.url.split('?')[0].split('.').pop()]||'application/octet-stream'});r.end(d)})}).listen(0,async()=>{
+ const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage();const er=new Set();p.on('console',m=>{const s=m.text();if(!/GPU stall|GL Driver|non-indexed/.test(s))er.add(s.slice(0,500))});p.on('pageerror',e=>er.add('PE '+e.message));
+ await p.goto(`http://localhost:${sv.address().port}/still.html?w=${w}&h=${h}&q=${q}`);try{await p.waitForFunction('window.ready',null,{timeout:90000})}catch(e){console.log([...er]);process.exit(1)}
+ for(const n of name.split(',')){const t=Date.now();const [d,pts]=await p.evaluate(([n,N])=>window.shot(n,N),[n,+N]);fs.writeFileSync(`${__dirname}/img3/${out||''}${n}.png`,Buffer.from(d.split(',')[1],'base64'));fs.writeFileSync(`${__dirname}/img3/${out||''}${n}.json`,JSON.stringify(pts));console.log(n,Date.now()-t)}
+ if(er.size)console.log([...er].slice(0,4));await b.close();process.exit()});

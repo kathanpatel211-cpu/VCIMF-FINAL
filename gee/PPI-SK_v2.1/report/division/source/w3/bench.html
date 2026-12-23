@@ -1,0 +1,7 @@
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script><canvas id=c></canvas>
+<script type="module">import * as THREE from 'three';
+const r=new THREE.WebGLRenderer({canvas:c,preserveDrawingBuffer:true});r.setSize(1920,1080);const g=r.getContext();window.info=[g.getParameter(g.MAX_TEXTURE_SIZE),g.getParameter(g.MAX_VERTEX_TEXTURE_IMAGE_UNITS),!!r.extensions.get('EXT_color_buffer_float'),!!r.extensions.get('OES_texture_float_linear')];
+const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,16/9,.1,500);cam.position.set(0,60,120);cam.lookAt(0,0,0);
+const geo=new THREE.PlaneGeometry(102.4,163.8,640,1024);geo.rotateX(-Math.PI/2);const tx=await new THREE.TextureLoader().loadAsync('green.jpg');tx.anisotropy=8;const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tx}));s.add(m);
+r.render(s,cam);const px=new Uint8Array(4);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);
+let t=performance.now();for(let i=0;i<6;i++){cam.position.x=i;r.render(s,cam);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px)}window.ms=(performance.now()-t)/6;window.done=1</script>
