@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><body style="margin:0"><script type="module">
+import * as T from './three.module.js';
+const W=2400,H=1010,R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.NoToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;document.body.append(R.domElement);
+const S=new T.Scene();const bg=new T.Color('#E8EBE9');S.background=bg;
+const cam=new T.PerspectiveCamera(20,W/H,.1,200);cam.position.set(0,3.1,21);cam.lookAt(0,1.62,0);
+const ld=new T.TextureLoader();const tx=await Promise.all(['r_desk','f_acf','h_dcf'].map(n=>ld.loadAsync('S_'+n+'.png')));tx.forEach(t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;t.generateMipmaps=true});
+const es=new T.Scene();es.background=new T.Color(.62,.64,.64);const bx=(x,y,z,a,b,i)=>{const m=new T.Mesh(new T.PlaneGeometry(a,b),new T.MeshBasicMaterial({color:new T.Color(i,i,i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};bx(-6,5,4,5,5,5);bx(7,3,3,2,6,3);bx(0,8,0,8,8,2.4);bx(0,-6,0,14,14,.35);
+const env=new T.PMREMGenerator(R).fromScene(es,.03).texture;
+const rr=(w,h,r)=>{const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return s};
+const w=4.55,h=w*756/1080;const pads=[];
+tx.forEach((t,i)=>{const g=new T.Group();const b=.11;
+ const body=new T.Mesh(new T.ExtrudeGeometry(rr(w+2*b,h+2*b,.24),{depth:.07,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:5,curveSegments:32}),new T.MeshStandardMaterial({color:'#c9cdce',metalness:1,roughness:.32,envMap:env}));body.castShadow=true;body.position.z=-.09;g.add(body);
+ const fr=new T.Mesh(new T.ShapeGeometry(rr(w+2*b,h+2*b,.24),32),new T.MeshStandardMaterial({color:'#070809',roughness:.25,metalness:.1,envMap:env,envMapIntensity:.35}));fr.position.z=.004;g.add(fr);
+ const sg=new T.ShapeGeometry(rr(w,h,.09),24);const p=sg.attributes.position,u=sg.attributes.uv;for(let k=0;k<p.count;k++)u.setXY(k,(p.getX(k)+w/2)/w,(p.getY(k)+h/2)/h);
+ const sc=new T.Mesh(sg,new T.MeshBasicMaterial({map:t}));sc.position.z=.009;g.add(sc);
+ g.position.y=0;const o=new T.Group();g.position.set(0,(h+2*b)/2,0);const tl=new T.Group();tl.add(g);tl.rotation.x=-.17;o.add(tl);
+ o.position.set([-5.05,0,5.05][i],.02,[.35,-.35,.35][i]);o.rotation.y=[.17,0,-.17][i];
+ const lg=new T.Mesh(new T.BoxGeometry(1.7,2.0,.04),new T.MeshStandardMaterial({color:'#aeb3b3',metalness:.2,roughness:.6,envMap:env}));lg.position.set(0,.93,-1.0);lg.rotation.x=.42;lg.castShadow=true;o.add(lg);S.add(o);pads.push(o)});
+const fl=new T.Mesh(new T.PlaneGeometry(200,200),new T.ShadowMaterial({opacity:.40}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;S.add(fl);
+S.add(new T.HemisphereLight(0xffffff,0xbbbbbb,.6));const L=new T.DirectionalLight(0xffffff,1.2);L.castShadow=true;L.shadow.mapSize.set(2048,2048);Object.assign(L.shadow.camera,{left:-10,right:10,top:9,bottom:-9,near:1,far:50});L.shadow.bias=-.0004;S.add(L);S.add(L.target);
+// average many lights for a soft studio shadow
+const N=48,ac=document.createElement('canvas');ac.width=W;ac.height=H;const A=new Float32Array(W*H*3);const cx=ac.getContext('2d',{willReadFrequently:true});
+for(let n=0;n<N;n++){const a=n*2.39996,r=Math.sqrt((n+.5)/N)*7;L.position.set(-5+Math.cos(a)*r,15,7+Math.sin(a)*r);cam.setViewOffset(W,H,(n%7)/7-.5,(n*3%11)/11-.5,W,H);R.render(S,cam);cx.drawImage(R.domElement,0,0);const d=cx.getImageData(0,0,W,H).data;for(let i=0,j=0;i<d.length;i+=4,j+=3){A[j]+=d[i];A[j+1]+=d[i+1];A[j+2]+=d[i+2]}}
+const im=cx.createImageData(W,H);for(let i=0,j=0;j<A.length;i+=4,j+=3){im.data[i]=A[j]/N+.5;im.data[i+1]=A[j+1]/N+.5;im.data[i+2]=A[j+2]/N+.5;im.data[i+3]=255}cx.putImageData(im,0,0);
+window.out=ac.toDataURL('image/png');window.done=1;
+</script>
